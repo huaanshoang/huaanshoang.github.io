@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Learn English by Youtube</title>
+<title>Học tiếng Anh qua Youtube</title>
 <style>
 :root{
   --bg:#eef1ec; --ink:#1b2a2f; --muted:#5d6b6f; --card:#fbfcfa; --line:#d3dad4;
@@ -59,6 +59,7 @@ section:last-of-type{margin-bottom:20px}
 </style>
 </head>
 <body>
+<h1>Học tiếng Anh qua Youtube</h1>
 
 <!-- Phần 1: video -->
 <div class="video"><div class="ratio">
@@ -95,9 +96,11 @@ section:last-of-type{margin-bottom:20px}
 // Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
 // ví dụ: 'https://ten-ban.workers.dev/?url='
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
-const MY_PROXY_CFG = 'https://huaanshoang-github-io.huaanshoang.workers.dev';  // tùy chọn: proxy riêng đã triển khai, vd. 'https://ten-ban.workers.dev/?url='
+const MY_PROXY_CFG = 'https://huaanshoang-github-io.huaanshoang.workers.dev';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
 // Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
-const MY_PROXY = MY_PROXY_CFG || (location.port === '8787' ? location.origin + '/?url=' : '');
+const MY_PROXY_BASE = MY_PROXY_CFG ? MY_PROXY_CFG.trim().split('?')[0].replace(/\/+$/, '')
+                                   : (location.port === '8787' ? location.origin : '');
+const MY_PROXY = MY_PROXY_BASE ? MY_PROXY_BASE + '/?url=' : '';
 const PROXIES = [
   ...(MY_PROXY ? [['proxy riêng', u => MY_PROXY + encodeURIComponent(u)]] : []),
   ['allorigins', u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)],
