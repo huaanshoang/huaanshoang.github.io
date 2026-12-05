@@ -237,12 +237,12 @@ async function getTracks(videoId){
     const t = await viaProxy('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({videoId, context:{client:{clientName:'ANDROID', clientVersion:'20.10.38', androidSdkVersion:30, hl:'en'}}})
-    }, x => x.includes('playabilityStatus'));
+    }, x => x.includes('"playability' + 'Status"'));
     const tr = JSON.parse(t)?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
     if(tr?.length) return tr;
   }catch{}
   // Cách 2: đọc trang xem video
-  const html = await viaProxy('https://www.youtube.com/watch?v=' + videoId, undefined, x => x.includes('ytInitialPlayerResponse'));
+  const html = await viaProxy('https://www.youtube.com/watch?v=' + videoId, undefined, x => x.includes('ytInitialPlayer' + 'Response ='));
   const m = html.match(/"captionTracks":(\[.*?\])(?:,"audioTracks"|,"translationLanguages")/) || html.match(/"captionTracks":(\[.*?\])/);
   if(!m) return [];
   return JSON.parse(m[1]);
@@ -285,6 +285,8 @@ async function fetchCaptions(videoId){
   if(MY_PROXY){
     try{
       const r = await fetch(MY_PROXY.split('?')[0] + '?captions=' + videoId);
+      if(!(r.headers.get('content-type') || '').includes('json'))
+        throw new Error('địa chỉ này không phải Worker proxy (nó trả về một trang web, không phải dữ liệu JSON). Hãy tạo Worker riêng từ worker.js rồi điền địa chỉ của Worker đó');
       const j = await r.json();
       if(j.lines?.length) return j;
       diag.push('Worker → ' + (j.details || ['không có dữ liệu']).join('; '));
@@ -346,3 +348,10 @@ loadChannels();
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
