@@ -1,75 +1,311 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <title>Streamlines</title>
-  <link rel="stylesheet" href="index.css">
-  </head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Học tiếng Anh qua Youtube</title>
+<style>
+:root{
+  --bg:#eef1ec; --ink:#1b2a2f; --muted:#5d6b6f; --card:#fbfcfa; --line:#d3dad4;
+  --accent:#0f6b63; --mark:#ffe08a; --err:#b3261e;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121a1c; --ink:#e6ece8; --muted:#97a6a4; --card:#1a2527; --line:#2c3b3d;
+        --accent:#5fd1c4; --mark:#5a4a12; --err:#ff8a80; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width:720px; margin:0 auto;
+}
+h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 14px 10px}
+.video{position:sticky; top:env(safe-area-inset-top,0); z-index:5; background:#000}
+.ratio{position:relative; aspect-ratio:16/9}
+.ratio iframe,.ratio #player{position:absolute; inset:0; width:100%; height:100%; border:0}
+.ph{position:absolute; inset:0; display:grid; place-items:center; color:#9fb0ad; font-size:.95rem; text-align:center; padding:12px}
+section{margin:12px 12px 0}
+.sub{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.sub-head{display:flex; align-items:center; justify-content:space-between; padding:8px 8px 8px 12px; border-bottom:1px solid var(--line)}
+.sub-head b{font-size:.95rem}
+.sub-head small{color:var(--muted); margin-left:6px}
+button{font:inherit; border:1px solid var(--line); background:transparent; color:var(--accent); border-radius:8px; padding:6px 12px; min-height:36px}
+button:active{background:var(--line)}
+#subs{height:132px; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative; transition:height .25s ease}
+#subs.open{height:52vh}
+.line{display:flex; gap:10px; padding:7px 12px; font:1.05rem/1.4 Georgia,"Times New Roman",serif; cursor:pointer}
+.line time{flex:none; width:3em; font:.78rem/1.9 -apple-system,sans-serif; color:var(--muted)}
+.line.on{background:var(--mark)}
+.msg{padding:14px 12px; color:var(--muted)}
+.msg.err{color:var(--err)}
+label{display:block; font-size:.85rem; color:var(--muted); margin:0 0 4px 2px}
+select{
+  width:100%; font-size:16px; /* 16px để iPhone không tự phóng to */
+  padding:11px 12px; color:var(--ink); background:var(--card);
+  border:1px solid var(--line); border-radius:10px; min-height:44px;
+}
+select:disabled{opacity:.6}
+.note{margin:6px 2px 0; font-size:.8rem; color:var(--err); word-break:break-word}
+.note:empty{display:none}
+section:last-of-type{margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){#subs{transition:none}}
+</style>
+</head>
 <body>
-<header class="fixed-header">
-    <div class="strCuon">
-        <image src="./images/tuhoc.png" id="listen-icon"/>
-        <a>New American Streamline :
-        <input type="radio" id="Sl_mot" onclick="chonSlso()" name="Slso" value=slso checked>   
-        <label for="Sl_mot">1</label>
-        <input type="radio" id="Sl_hai" onclick="chonSlso()" name="Slso" value=slso>  
-        <label for="Sl_hai">2</label>
-        <input type="radio" id="Sl_ba" onclick="chonSlso()" name="Slso" value=slso>
-        <label for="Sl_ba">3</label>
-        </a>
-    </div>
-    <div class="tenbai";>
-        <br>
-        <label for="unit_so">Unit :</label>
-        <select name="chonunit" id="unit_so">
-                    
-        </select>
-        <a>&ensp;</a>
-        <input type="radio" id="Pa_mot" onclick="chonSlpart()" name="Slpa" value="1" checked> 
-        <label for="Pa_mot">Video</label>
-    
-        <input type="radio" id="Pa_hai" onclick="chonSlpart()" name="Slpa" value="2">   
-        <label for="Pa_hai">Listening</label>
-        
-        <input type="radio" id="Pa_ba" onclick="chonSlpart()" name="Slpa" value="3">   
-        <label for="Pa_ba">Speaking</label>
-    </div>
-    <br>
 
-    <div class="button" id="circlein">
-        <img src="https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-25-512.png" alt="mic-icon" class="mic-icon"/>
-    </div>
-    <nav>
-    <a class="repeat">Repeat: 
-        <input type="radio" id="mot" onclick="checkButton()" name="slan" value="1" checked>
-        <label for="mot">1</label>
-        <input type="radio" id="ba" onclick="checkButton()" name="slan" value="3">
-        <label for="ba">3</label>
-        <input type="radio" id="nam" onclick="checkButton()" name="slan" value="5">
-        <label for="nam">5</label>
-    </a>
-    
-    <p>    <img onclick="robotIconClicked()" src="./images/robot.png" alt="robot-icon" id="robot-icon"/>
-        <a id="ntalking">&ensp;</a> 
-        <img onclick="userIconClicked()" src="./images/user.png" alt="user-icon" id="user-icon"/></p>
-    
-    </nav>
-    <hr>
-    <p id="words"></p>
+<!-- Phần 1: video -->
+<div class="video"><div class="ratio">
+  <div id="player"></div>
+  <div class="ph" id="ph">Chọn kênh và video bên dưới để bắt đầu học</div>
+</div></div>
 
-</header>
-<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-<div id="divActive" class="cangiua-divActive">
+<!-- Phần 2: phụ đề -->
+<section class="sub">
+  <div class="sub-head">
+    <span><b>Phụ đề</b><small id="subinfo"></small></span>
+    <button id="toggle" type="button" aria-expanded="false">Mở rộng</button>
+  </div>
+  <div id="subs"><div class="msg">Phụ đề sẽ hiện ở đây. Chạm vào một câu để tua tới câu đó.</div></div>
+</section>
 
+<!-- Phần 3: 5 video mới nhất -->
+<section>
+  <label for="videoSel">5 video mới nhất của kênh</label>
+  <select id="videoSel" disabled><option>Chọn kênh trước</option></select>
+  <p class="note" id="note" role="status"></p>
+</section>
 
-</div>
-<br><br><br>
-<div class="footer">
-    <sub><br>Website created from tiensg89@gmail.com for learning English</sub>
-</div>
-<script src="index.js" ></script>
+<!-- Phần 4: kênh -->
+<section>
+  <label for="chanSel">Kênh Youtube</label>
+  <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
+</section>
 
-</body> 
+<script>
+/* ---------- Cấu hình ---------- */
+// Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
+// Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
+// ví dụ: 'https://ten-ban.workers.dev/?url='
+const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
+const MY_PROXY = '';     // tùy chọn: proxy riêng, vd. 'https://ten-ban.workers.dev/?url='
+const PROXIES = [
+  ...(MY_PROXY ? [['proxy riêng', u => MY_PROXY + encodeURIComponent(u)]] : []),
+  ['allorigins', u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)],
+  ['codetabs',   u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)],
+  ['corsproxy',  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)]
+];
+const FALLBACK_CHANNELS = [
+  {name:'For Refined Minds', id:'UCFfinPB9xvedvsi-PlMYeyA'},
+  {name:'GoEnglo English',   id:'UCSvXq7iQYJkwfKuyRIhnF4w'}
+];
+
+const $ = id => document.getElementById(id);
+const chanSel = $('chanSel'), videoSel = $('videoSel'), subsBox = $('subs');
+const cache = {feed:new Map(), subs:new Map()};
+let lines = [], activeIdx = -1, lastTouch = 0, player = null, apiReady = false, pending = null, token = 0;
+
+/* ---------- Proxy ---------- */
+// Thử lần lượt từng proxy; chỉ nhận phản hồi khi nội dung hợp lệ (valid) để không bị trang lỗi đánh lừa.
+async function viaProxy(url, opts, valid){
+  const errs = [];
+  for (const [name, build] of PROXIES){
+    try{
+      const r = await fetch(build(url), opts);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      if(valid && !valid(t)) throw new Error('phản hồi không hợp lệ');
+      return t;
+    }catch(e){ errs.push(name + ': ' + e.message); }
+  }
+  throw new Error(errs.join(' | '));
+}
+
+// 5 video mới nhất: API key -> rss2json (có CORS, không cần proxy) -> RSS qua proxy
+async function fetchLatest(channelId){
+  const errs = [];
+  const feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + channelId;
+  if(YT_API_KEY){
+    try{
+      const r = await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=5&playlistId=UU'
+        + channelId.slice(2) + '&key=' + YT_API_KEY);
+      const j = await r.json();
+      if(!r.ok) throw new Error(j.error?.message || 'HTTP ' + r.status);
+      return j.items.map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title}));
+    }catch(e){ errs.push('API: ' + e.message); }
+  }
+  try{
+    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed));
+    const j = await r.json();
+    if(j.status !== 'ok') throw new Error(j.message || 'HTTP ' + r.status);
+    const idOf = i => (String((i.link||'') + ' ' + (i.guid||'') + ' ' + (i.thumbnail||'') + ' ' + (i.enclosure?.link||''))
+      .match(/(?:[?&]v=|yt:video:|\/vi\/)([\w-]{11})/) || [])[1];
+    const v = (j.items||[]).slice(0,5).map(i => ({id:idOf(i), title:i.title})).filter(x => x.id);
+    if(!v.length) throw new Error('không đọc được video (số mục: ' + (j.items||[]).length + ', link đầu: ' + ((j.items||[])[0]?.link || 'trống') + ')');
+    return v;
+  }catch(e){ errs.push('rss2json: ' + e.message); }
+  try{
+    const t = await viaProxy(feed, undefined, x => x.includes('<entry'));
+    const xml = new DOMParser().parseFromString(t, 'text/xml');
+    const v = [...xml.getElementsByTagName('entry')].slice(0,5).map(e => ({
+      id: e.getElementsByTagNameNS('*','videoId')[0].textContent,
+      title: e.getElementsByTagName('title')[0].textContent
+    }));
+    if(v.length) return v;
+  }catch(e){ errs.push(e.message); }
+  throw new Error(errs.join(' | '));
+}
+
+/* ---------- Kênh ---------- */
+async function loadChannels(){
+  let list;
+  try{
+    const r = await fetch('kenh_yt.json', {cache:'no-store'});
+    if(!r.ok) throw 0;
+    list = await r.json();
+  }catch{ list = FALLBACK_CHANNELS; }   // mở file trực tiếp (file://) sẽ dùng danh sách dự phòng
+  chanSel.innerHTML = '<option value="">Chọn kênh…</option>' +
+    list.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+chanSel.addEventListener('change', async () => {
+  const id = chanSel.value, note = $('note');
+  note.textContent = ''; videoSel.disabled = true;
+  if(!id){ videoSel.innerHTML = '<option>Chọn kênh trước</option>'; return; }
+  videoSel.innerHTML = '<option>Đang tìm video mới nhất…</option>';
+  try{
+    let vids = cache.feed.get(id);
+    if(!vids){ vids = await fetchLatest(id); cache.feed.set(id, vids); }
+    videoSel.innerHTML = '<option value="">Chọn video…</option>' +
+      vids.map(v => `<option value="${v.id}">${esc(v.title)}</option>`).join('');
+    videoSel.disabled = false;
+  }catch(e){
+    videoSel.innerHTML = '<option>Không tải được danh sách video</option>';
+    note.textContent = 'Lỗi: ' + e.message;
+  }
+});
+
+/* ---------- Video ---------- */
+window.onYouTubeIframeAPIReady = () => { apiReady = true; if(pending){ playVideo(pending); pending = null; } };
+const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+
+function playVideo(id){
+  $('ph').style.display = 'none';
+  if(!apiReady){ pending = id; return; }
+  if(player && player.loadVideoById){ player.loadVideoById(id); return; }
+  player = new YT.Player('player', {
+    videoId: id,
+    playerVars: {playsinline:1, rel:0, modestbranding:1, cc_load_policy:0}
+  });
+}
+
+videoSel.addEventListener('change', () => {
+  const id = videoSel.value; if(!id) return;
+  playVideo(id);
+  loadSubtitles(id);
+});
+
+/* ---------- Phụ đề ---------- */
+async function getTracks(videoId){
+  // Cách 1: InnerTube (client Android) – thường cho link phụ đề dùng được
+  try{
+    const t = await viaProxy('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({videoId, context:{client:{clientName:'ANDROID', clientVersion:'20.10.38', androidSdkVersion:30, hl:'en'}}})
+    }, x => x.includes('playabilityStatus'));
+    const tr = JSON.parse(t)?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+    if(tr?.length) return tr;
+  }catch{}
+  // Cách 2: đọc trang xem video
+  const html = await viaProxy('https://www.youtube.com/watch?v=' + videoId, undefined, x => x.includes('ytInitialPlayerResponse'));
+  const m = html.match(/"captionTracks":(\[.*?\])(?:,"audioTracks"|,"translationLanguages")/) || html.match(/"captionTracks":(\[.*?\])/);
+  if(!m) return [];
+  return JSON.parse(m[1]);
+}
+
+function pickTrack(tracks){
+  const en = tracks.filter(t => (t.languageCode||'').startsWith('en'));
+  return en.find(t => t.kind !== 'asr') || en[0] || tracks[0];
+}
+
+function parseCaptions(text){
+  try{                                    // định dạng json3
+    const j = JSON.parse(text);
+    return j.events.filter(e => e.segs).map(e => ({
+      t: e.tStartMs/1000,
+      text: e.segs.map(s => s.utf8).join('').replace(/\s*\n\s*/g,' ').trim()
+    })).filter(l => l.text);
+  }catch{                                 // dự phòng: XML
+    const x = new DOMParser().parseFromString(text, 'text/xml');
+    const d = document.createElement('textarea');
+    return [...x.getElementsByTagName('text')].map(n => {
+      d.innerHTML = n.textContent;
+      return {t:+n.getAttribute('start'), text:d.value.replace(/\s+/g,' ').trim()};
+    }).filter(l => l.text);
+  }
+}
+
+async function loadSubtitles(videoId){
+  const my = ++token;
+  lines = []; activeIdx = -1; $('subinfo').textContent = '';
+  subsBox.innerHTML = '<div class="msg">Đang tải phụ đề…</div>';
+  try{
+    let res = cache.subs.get(videoId);
+    if(!res){
+      const tracks = await getTracks(videoId);
+      if(!tracks.length) throw new Error('Video này không có phụ đề.');
+      const tr = pickTrack(tracks);
+      const url = tr.baseUrl + (tr.baseUrl.includes('fmt=') ? '' : '&fmt=json3');
+      const parsed = parseCaptions(await viaProxy(url, undefined, x => x.trim().length > 0));
+      if(!parsed.length) throw new Error('Không đọc được nội dung phụ đề.');
+      res = {lines:parsed, label:(tr.kind==='asr' ? 'tự động' : 'có sẵn') + ' · ' + (tr.languageCode||'')};
+      cache.subs.set(videoId, res);
+    }
+    if(my !== token) return;              // người dùng đã chọn video khác
+    lines = res.lines;
+    $('subinfo').textContent = res.label;
+    subsBox.innerHTML = lines.map((l,i) =>
+      `<div class="line" data-i="${i}"><time>${fmt(l.t)}</time><span>${esc(l.text)}</span></div>`).join('');
+  }catch(e){
+    if(my !== token) return;
+    subsBox.innerHTML = `<div class="msg err">${esc(e.message || 'Không tải được phụ đề.')} Hãy thử video khác hoặc kiểm tra proxy.</div>`;
+  }
+}
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+
+subsBox.addEventListener('click', e => {
+  const el = e.target.closest('.line'); if(!el || !player?.seekTo) return;
+  player.seekTo(lines[+el.dataset.i].t, true); player.playVideo();
+});
+['touchstart','wheel'].forEach(ev => subsBox.addEventListener(ev, () => lastTouch = Date.now(), {passive:true}));
+
+$('toggle').addEventListener('click', () => {
+  const open = subsBox.classList.toggle('open');
+  $('toggle').textContent = open ? 'Thu gọn' : 'Mở rộng';
+  $('toggle').setAttribute('aria-expanded', open);
+});
+
+/* Tô sáng câu đang phát và tự cuộn tới câu đó */
+setInterval(() => {
+  if(!lines.length || !player?.getCurrentTime) return;
+  const now = player.getCurrentTime();
+  let lo = 0, hi = lines.length - 1, idx = -1;
+  while(lo <= hi){ const m = (lo+hi)>>1; if(lines[m].t <= now){ idx = m; lo = m+1; } else hi = m-1; }
+  if(idx === activeIdx) return;
+  const els = subsBox.children;
+  els[activeIdx]?.classList.remove('on');
+  activeIdx = idx;
+  const el = els[idx]; if(!el) return;
+  el.classList.add('on');
+  if(Date.now() - lastTouch > 4000)       // không giành quyền cuộn khi người dùng đang tự lướt
+    subsBox.scrollTo({top: el.offsetTop - subsBox.clientHeight/2 + el.clientHeight/2, behavior:'smooth'});
+}, 250);
+
+loadChannels();
+</script>
+</body>
 </html>
