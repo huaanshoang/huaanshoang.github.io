@@ -71,7 +71,10 @@ section:last-of-type{margin-bottom:20px}
 <div class="video" id="video"><div id="v">
   <div id="player"></div>
   <img class="poster" id="poster" alt="" src="https://i.ytimg.com/vi_webp/SyJlbqiZABQ/hq720.webp">
-  <div class="ph" id="ph">Chọn kênh và video bên dưới để bắt đầu học</div>
+  <div class="ph" id="ph" style="color: #FFA500; font-weight: bold;">
+    Trình Học Tiếng Anh qua YT và AI<br>
+    (Chọn kênh và video bên dưới để bắt đầu học)
+  </div>
 </div></div>
 
 <!-- Phần 2: phụ đề -->
@@ -84,13 +87,15 @@ section:last-of-type{margin-bottom:20px}
 </section>
 
 <!-- Phần 3: 5 video mới nhất -->
+<br><br> 
 <section>
-  <label for="videoSel">5 video mới nhất của kênh</label>
-  <select id="videoSel" disabled><option>Chọn kênh trước</option></select>
+  <label for="videoSel">Vài video mới nhất của kênh</label>
+  <select id="videoSel" disabled><option>Chọn video (sau khi đã chọn 1 kênh bên dưới)</option></select>
   <p class="note" id="note" role="status"></p>
 </section>
 
 <!-- Phần 4: kênh -->
+<br> 
 <section>
   <label for="chanSel">Kênh Youtube</label>
   <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
