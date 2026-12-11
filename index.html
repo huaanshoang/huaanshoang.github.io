@@ -103,7 +103,7 @@ section:last-of-type{margin-bottom:20px}
 <!-- Phần 3: 5 video mới nhất -->
  <br><br>
 <section>
-  <label for="videoSel">Video mới nhất của kênh</label>
+  <label for="videoSel">🔸Video mới nhất của kênh</label>
   <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
   <p class="note" id="note" role="status"></p>
 </section>
@@ -121,7 +121,7 @@ section:last-of-type{margin-bottom:20px}
 
 <!-- Phần 4: kênh -->
 <section>
-  <label for="chanSel">Kênh Youtube</label>
+  <label for="chanSel">🔹Kênh Youtube</label>
   <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
 </section>
 
@@ -231,7 +231,7 @@ async function loadChannels(){
     list = await r.json();
   }catch{ list = FALLBACK_CHANNELS; }   // mở file trực tiếp (file://) sẽ dùng danh sách dự phòng
   chanSel.innerHTML = '<option value="">Chọn kênh…</option>' +
-    list.map((c, index) => `<option value="${c.id}">${index + 1}🔸 ${esc(c.name)}</option>`).join('');
+    list.map((c, index) => `<option value="${c.id}">${index + 1}🔹${esc(c.name)}</option>`).join('');
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -247,7 +247,7 @@ chanSel.addEventListener('change', async () => {
       vids = classify(list, shorts, longs); cache.feed.set(id, vids);
     }
     videoSel.innerHTML = '<option value="">Chọn video…</option>' +
-      vids.map((v, index) => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${index+1}🔹 ${esc(v.title)}</option>`).join('');
+      vids.map((v, index) => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${index+1}🔸${esc(v.title)}</option>`).join('');
     videoSel.disabled = false;
   }catch(e){
     videoSel.innerHTML = '<option>Không tải được danh sách video</option>';
@@ -579,4 +579,14 @@ loadChannels();
 </script>
 </body>
 </html>
+<!--
+1. Sửa lại mã lấy phụ đề: Nếu trong thư mục Phu-de-co-san có tệp phụ đề dạng video_id.txt, nếu không thì lấy như cũ.
 
+2. Thêm mã js/html ngay bên dưới khung phụ đề cho việc sử dụng AI Groq vói
+ý tường như sau :
+-có 1 hàng nút : Tóm tắt, Đọc theo, Hỏi AI, AI hỏi
+.với Tóm tắt: AI căn cứ phụ đề để tóm tắt nội dung video bằng tiếng Anh và tiếng Việt.
+.với Đọc theo: có 3 nút : Nghe (máy đọc tóm tắt tiếng Anh để ta nghe), Chậm (đọc chậm), Tắt (ngưng đọc)
+.với Hỏi AI: người dùng hỏi những câu liên quan với nội dung video, sau đó AI trả lời liên quan nội dung video.
+.với AI hỏi: AI hỏi những câu liên quan với nội dung video, người dùng trả lời liên quan nội dung video, và AI có thể có ý kiến.
+-->
