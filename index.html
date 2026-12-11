@@ -130,6 +130,7 @@ section:last-of-type{margin-bottom:20px}
 // Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
 // Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
 // ví dụ: 'https://ten-ban.workers.dev/?url='
+const NVIDEO = 10;
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
 const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
 // Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
@@ -203,7 +204,7 @@ async function feedItems(feed, playlistId, n){
 }
 const plist = (prefix, ch) => ({feed:'https://www.youtube.com/feeds/videos.xml?playlist_id=' + prefix + ch.slice(2), pid: prefix + ch.slice(2)});
 async function fetchLatest(ch){            // 5 video mới nhất của kênh (gồm cả Shorts lẫn video thường)
-  return feedItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch, 'UU' + ch.slice(2), 5);
+  return feedItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch, 'UU' + ch.slice(2), NVIDEO);
 }
 async function idSet(prefix, ch){          // tập mã video của một danh sách phát; null = không lấy được
   const {feed, pid} = plist(prefix, ch);
@@ -230,7 +231,7 @@ async function loadChannels(){
     list = await r.json();
   }catch{ list = FALLBACK_CHANNELS; }   // mở file trực tiếp (file://) sẽ dùng danh sách dự phòng
   chanSel.innerHTML = '<option value="">Chọn kênh…</option>' +
-    list.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+    list.map((c, index) => `<option value="${c.id}">${index + 1}🔸 ${esc(c.name)}</option>`).join('');
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -246,7 +247,7 @@ chanSel.addEventListener('change', async () => {
       vids = classify(list, shorts, longs); cache.feed.set(id, vids);
     }
     videoSel.innerHTML = '<option value="">Chọn video…</option>' +
-      vids.map(v => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${esc(v.title)}</option>`).join('');
+      vids.map((v, index) => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${index+1}🔹 ${esc(v.title)}</option>`).join('');
     videoSel.disabled = false;
   }catch(e){
     videoSel.innerHTML = '<option>Không tải được danh sách video</option>';
@@ -578,3 +579,4 @@ loadChannels();
 </script>
 </body>
 </html>
+
