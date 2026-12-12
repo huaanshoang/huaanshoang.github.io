@@ -153,10 +153,13 @@ async function getSub() {
 // Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
 // Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
 // ví dụ: 'https://ten-ban.workers.dev/?url='
+
 const NVIDEO = 10;
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
+
 //const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
-const MY_PROXY_CFG = 'https://sub-proxy.huaanshoang.workers.dev';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+
+const MY_PROXY_CFG = 'https://sub-proxy.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
 
 // Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
 const MY_PROXY_BASE = MY_PROXY_CFG ? MY_PROXY_CFG.trim().split('?')[0].replace(/\/+$/, '')
@@ -605,14 +608,3 @@ loadChannels();
 </script>
 </body>
 </html>
-<!--
-1. Sửa lại mã lấy phụ đề: Nếu trong thư mục Phu-de-co-san có tệp phụ đề dạng video_id.txt, nếu không thì lấy như cũ.
-
-2. Thêm mã js/html ngay bên dưới khung phụ đề cho việc sử dụng AI Groq vói
-ý tường như sau :
--có 1 hàng nút : Tóm tắt, Đọc theo, Hỏi AI, AI hỏi
-.với Tóm tắt: AI căn cứ phụ đề để tóm tắt nội dung video bằng tiếng Anh và tiếng Việt.
-.với Đọc theo: có 3 nút : Nghe (máy đọc tóm tắt tiếng Anh để ta nghe), Chậm (đọc chậm), Tắt (ngưng đọc)
-.với Hỏi AI: người dùng hỏi những câu liên quan với nội dung video, sau đó AI trả lời liên quan nội dung video.
-.với AI hỏi: AI hỏi những câu liên quan với nội dung video, người dùng trả lời liên quan nội dung video, và AI có thể có ý kiến.
--->
