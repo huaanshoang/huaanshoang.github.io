@@ -70,6 +70,20 @@ section:last-of-type{margin-bottom:20px}
   display: none; /* Ẩn hẳn và không chiếm chỗ */
 }
 
+/* Học với AI Groq */
+#aiBar{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+#aiBar button{padding:8px 2px; font-size:.85rem; min-height:44px}
+#aiBar button.on{background:var(--accent); color:var(--card); border-color:var(--accent)}
+#aiPanel{margin-top:10px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow-wrap:break-word}
+#aiPanel:empty{display:none}
+#aiPanel h3{font-size:.95rem; margin:8px 0 4px}
+#aiPanel p{margin:6px 0}
+#aiPanel audio{width:100%; margin-top:6px}
+#aiPanel textarea{width:100%; font:16px/1.4 inherit; font-family:inherit; margin:6px 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink)}
+#aiPanel button:disabled{opacity:.45}
+.airow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
+.aiq{font:700 1.15rem/1.4 Georgia,serif}
+.ainote{color:var(--muted); font-size:.9rem}
 </style>
 </head>
 <body>
@@ -123,6 +137,18 @@ section:last-of-type{margin-bottom:20px}
 <section>
   <label for="chanSel">🔹Kênh Youtube</label>
   <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
+</section>
+
+<!-- Phần 5: học với AI Groq -->
+ <br>
+<section>
+  <div id="aiBar">
+    <button type="button" data-t="sum">Tóm tắt</button>
+    <button type="button" data-t="read">Đọc theo</button>
+    <button type="button" data-t="quiz">Groq hỏi</button>
+    <button type="button" data-t="ask">Hỏi Groq</button>
+  </div>
+  <div id="aiPanel" aria-live="polite"></div>
 </section>
 
 <script>
@@ -420,6 +446,7 @@ async function fetchCaptions(videoId){
 
 async function loadSubtitles(videoId){
   const my = ++token;
+  aiReset(videoId);
   lines = []; activeIdx = -1; $('subinfo').textContent = '';
   stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
   subsBox.innerHTML = '<div class="msg">Đang tải phụ đề…</div>';
@@ -612,6 +639,225 @@ function lookup(w, sen){
     q('.ytm-dfs').innerHTML = e.meanings.slice(0,3).map(m => '<div class="ytm-df"><span class="ytm-pos">' + esc(m.partOfSpeech) + '</span> ' + esc(m.definitions[0].definition) + '</div>').join('');
   });
 }
+
+/* ========== Học tiếng Anh với AI Groq ========== */
+const GROQ_WORKER = 'https://groq-proxy.huaanshoang.workers.dev'; // đổi thành địa chỉ Worker Groq của bạn
+const MAX_CHARS = 14000;   // giới hạn phụ đề gửi đi để không vượt hạn mức gói miễn phí
+let aiVideo = '', aiTab = '', summary = null, sumJob = null, rec = null, recUrl = '';
+const panel = $('aiPanel');
+
+function aiReset(id){                 // gọi khi chọn video khác
+  aiVideo = id; summary = null; sumJob = null; aiTab = '';
+  stopRec(true); stopSpeech(); panel.innerHTML = '';
+  document.querySelectorAll('#aiBar button').forEach(b => b.classList.remove('on'));
+}
+function quiet(){                     // dừng video + giọng đọc để nghe/nói cho rõ
+  if(vmode === 'vi') setVMode('en');
+  try{ player.pauseVideo(); }catch(_){}
+  stopSpeech(); try{ speechSynthesis.resume(); }catch(_){}
+}
+function sayEn(text, rate){           // đọc từng câu (tránh bị ngắt giữa chừng với đoạn dài)
+  quiet();
+  (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(s => {
+    const u = new SpeechSynthesisUtterance(s.trim()); u.lang = 'en-US'; u.rate = rate;
+    const v = speechSynthesis.getVoices().find(v => v.lang.replace('_','-') === 'en-US'); if(v) u.voice = v;
+    act.add(u); u.onend = u.onerror = () => act.delete(u);
+    speechSynthesis.speak(u);
+  });
+}
+function el(tag, cls, text){
+  const n = document.createElement(tag); if(cls) n.className = cls; if(text !== undefined) n.textContent = text; return n;
+}
+function button(parent, label, fn){
+  const b = el('button', '', label); b.type = 'button'; b.onclick = () => fn(b); parent.appendChild(b); return b;
+}
+function listenRow(parent, text){
+  const row = el('div', 'airow'); parent.appendChild(row);
+  button(row, '🔊 Nghe', () => sayEn(text, 1));
+  button(row, '🐢 Chậm', () => sayEn(text, .65));
+  button(row, '⏹ Ngưng', () => stopSpeech());
+}
+
+async function groqFetch(path, opts){
+  let r, j;
+  try{ r = await fetch(GROQ_WORKER + path, opts); j = await r.json(); }
+  catch(_){ throw new Error('Không kết nối được Worker Groq. Kiểm tra địa chỉ GROQ_WORKER.'); }
+  if(!r.ok) throw new Error(r.status === 429 ? 'Groq đang quá hạn mức, đợi khoảng 1 phút rồi thử lại.' : (j.error?.message || j.error || 'HTTP ' + r.status));
+  return j;
+}
+async function askGroq(system, user){  // luôn nhận về JSON
+  const j = await groqFetch('/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({messages:[{role:'system', content: system + ' Reply with one valid JSON object only.'}, {role:'user', content:user}]})});
+  return JSON.parse(j.choices[0].message.content);
+}
+function transcript(){
+  const all = lines.map(l => l.text);
+  const len = all.join(' ').length;
+  if(len <= MAX_CHARS) return all.join(' ');
+  const step = Math.ceil(len / MAX_CHARS);          // video dài: lấy các đoạn rải đều từ đầu đến cuối
+  return all.filter((_, i) => Math.floor(i / 8) % step === 0).join(' ').slice(0, MAX_CHARS);
+}
+function getSummary(){
+  if(summary) return Promise.resolve(summary);
+  if(sumJob) return sumJob;
+  const id = aiVideo;
+  try{ const s = JSON.parse(localStorage.getItem('sum_' + id)); if(s){ summary = s; return Promise.resolve(s); } }catch(_){}
+  return sumJob = askGroq(
+    'You help Vietnamese learners of English. Summarize the video transcript in simple English (B1 level), 90-130 words, then translate that summary into natural Vietnamese. JSON keys: "en", "vi".',
+    transcript()
+  ).then(s => {
+    if(!s.en || !s.vi) throw new Error('Groq trả về thiếu dữ liệu, hãy bấm lại.');
+    if(id === aiVideo){ summary = s; try{ localStorage.setItem('sum_' + id, JSON.stringify(s)); }catch(_){} }
+    return s;
+  }).finally(() => { sumJob = null; });
+}
+
+/* ----- Micro ----- */
+function stopRec(drop){
+  if(!rec) return;
+  if(drop) rec.drop = true;
+  if(rec.state !== 'inactive') rec.stop();
+}
+function micBox(parent, onText){      // nút ghi âm -> nghe lại -> Whisper chuyển thành chữ
+  const row = el('div', 'airow'), out = el('div'); parent.append(row, out);
+  button(row, '🎤 Ghi âm', async b => {
+    if(rec){ stopRec(); return; }
+    quiet();
+    let stream;
+    try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+    catch(_){ out.textContent = 'Không dùng được micro. Hãy cho phép quyền micro và mở trang bằng https.'; return; }
+    if(!b.isConnected || rec){ stream.getTracks().forEach(t => t.stop()); return; }
+    const chunks = [], r = rec = new MediaRecorder(stream), my = token;
+    const limit = setTimeout(() => { if(rec === r) stopRec(); }, 90000);
+    r.ondataavailable = e => chunks.push(e.data);
+    r.onstop = async () => {
+      clearTimeout(limit); stream.getTracks().forEach(t => t.stop()); rec = null; b.textContent = '🎤 Ghi âm lại';
+      if(r.drop || my !== token) return;
+      const type = r.mimeType || chunks[0]?.type || 'audio/webm';
+      const blob = new Blob(chunks, {type});
+      if(recUrl) URL.revokeObjectURL(recUrl);
+      recUrl = URL.createObjectURL(blob);
+      const au = el('audio'); au.controls = true; au.src = recUrl;
+      const note = el('p', 'ainote', 'Đang nhận dạng giọng nói…');
+      out.replaceChildren(au, note);
+      try{
+        const fd = new FormData();
+        fd.append('file', blob, 'speech.' + (type.includes('mp4') ? 'mp4' : type.includes('ogg') ? 'ogg' : 'webm'));
+        const j = await groqFetch('/stt', {method:'POST', body:fd});
+        if(!out.isConnected) return;
+        const text = (j.text || '').trim();
+        note.textContent = text ? 'Máy nghe được: ' + text : 'Không nghe thấy gì, hãy ghi âm lại.';
+        onText(text);
+      }catch(e){ note.textContent = e.message; }
+    };
+    r.start(); b.textContent = '⏺ Đang ghi, bấm để dừng'; onText('');
+  });
+}
+function busy(b, box, job){           // khóa nút khi chờ Groq, hiện lỗi nếu có
+  b.disabled = true; box.textContent = 'Groq đang xử lý…';
+  return job().catch(e => { box.textContent = 'Lỗi: ' + e.message; }).finally(() => { b.disabled = false; });
+}
+function showResult(box, rows){
+  box.replaceChildren(...rows.filter(r => r[1] !== undefined && r[1] !== '').map(([k, v]) => {
+    const p = el('p'); p.append(el('b', '', k + ': '), String(Array.isArray(v) ? v.join('; ') : v)); return p;
+  }));
+}
+function wordMatch(target, said){     // % số từ trong bài mà máy nghe được đúng thứ tự
+  const words = s => s.toLowerCase().match(/[a-z0-9']+/g) || [];
+  const a = words(target.replace(/’/g, "'")), b = words(said.replace(/’/g, "'"));
+  let prev = new Array(b.length + 1).fill(0);
+  for(const x of a){
+    const cur = [0];
+    b.forEach((y, j) => cur.push(x === y ? prev[j] + 1 : Math.max(cur[j], prev[j + 1])));
+    prev = cur;
+  }
+  return a.length ? Math.round(prev[b.length] / a.length * 100) : 0;
+}
+
+/* ----- 4 mục ----- */
+const views = {
+  sum(s){
+    panel.append(el('h3', '', 'English'), el('p', '', s.en));
+    listenRow(panel, s.en);
+    panel.append(el('h3', '', 'Tiếng Việt'), el('p', '', s.vi));
+  },
+  read(s){
+    panel.append(el('p', '', s.en));
+    listenRow(panel, s.en);
+    let said = '';
+    const result = el('div');
+    micBox(panel, t => { said = t; grade.disabled = !t; result.textContent = ''; });
+    const grade = button(panel, '✅ Groq chấm điểm', b => busy(b, result, async () => {
+      const match = wordMatch(s.en, said);
+      const r = await askGroq(
+        'You are an English reading coach for Vietnamese learners. Compare the ORIGINAL text with what speech recognition HEARD when the learner read it aloud. Missing or wrong words suggest reading or pronunciation problems. JSON keys: "score" (0-100), "comment" (Vietnamese), "practice" (array of up to 8 English words to practise).',
+        'ORIGINAL: ' + s.en + '\nHEARD: ' + said);
+      showResult(result, [['Điểm', r.score + '/100'], ['Tỉ lệ từ khớp', match + '%'], ['Nhận xét', r.comment], ['Cần luyện', r.practice]]);
+    }));
+    grade.disabled = true;
+    panel.appendChild(result);
+  },
+  quiz(s){
+    const asked = [], area = el('div');
+    const start = button(panel, '❓ Groq đặt câu hỏi', b => busy(b, area, async () => {
+      stopRec(true);
+      const q = await askGroq(
+        'Ask ONE short, open comprehension question in simple English about this video. Do not repeat earlier questions. JSON key: "question".',
+        'SUMMARY: ' + s.en + '\nTRANSCRIPT: ' + transcript() + '\nEARLIER QUESTIONS: ' + asked.join(' | '));
+      if(!area.isConnected) return;
+      asked.push(q.question);
+      area.replaceChildren(el('p', 'aiq', q.question));
+      listenRow(area, q.question);
+      let said = '';
+      const result = el('div');
+      micBox(area, t => { said = t; grade.disabled = !t; result.textContent = ''; });
+      const grade = button(area, '✅ Groq đánh giá', g => busy(g, result, async () => {
+        const r = await askGroq(
+          'Evaluate a Vietnamese learner\'s spoken English answer (transcribed by speech recognition) to a question about a video. Judge content and grammar. JSON keys: "score" (0-100), "comment" (Vietnamese), "corrected" (the answer corrected, in English), "sample" (a good model answer in English).',
+          'SUMMARY: ' + s.en + '\nQUESTION: ' + q.question + '\nANSWER: ' + said);
+        showResult(result, [['Điểm', r.score + '/100'], ['Nhận xét', r.comment], ['Câu đã sửa', r.corrected], ['Câu trả lời mẫu', r.sample]]);
+      }));
+      grade.disabled = true;
+      area.appendChild(result);
+      sayEn(q.question, .9);
+      b.textContent = '❓ Câu hỏi khác';
+    }));
+    panel.appendChild(area);
+  },
+  ask(s){
+    panel.append(el('p', 'ainote', 'Bấm ghi âm và hỏi bằng tiếng Anh về video. Bạn cũng có thể gõ hoặc sửa câu hỏi.'));
+    const input = el('textarea'); input.rows = 2; input.placeholder = 'Your question…';
+    micBox(panel, t => { input.value = t; });
+    const result = el('div');
+    panel.appendChild(input);
+    button(panel, '💬 Gửi câu hỏi', b => {
+      const q = input.value.trim(); if(!q){ result.textContent = 'Hãy nói hoặc gõ câu hỏi trước.'; return; }
+      busy(b, result, async () => {
+        const r = await askGroq(
+          'A Vietnamese learner asks a question about a video. Answer in simple English using the transcript; say so if the video does not cover it. JSON keys: "answer" (English), "vi" (Vietnamese translation of the answer), "corrected" (the learner question with correct grammar), "tip" (short note in Vietnamese about the question).',
+          'TRANSCRIPT: ' + transcript() + '\nQUESTION: ' + q);
+        if(!result.isConnected) return;
+        showResult(result, [['Câu hỏi đúng', r.corrected], ['Góp ý', r.tip], ['Trả lời', r.answer], ['Tiếng Việt', r.vi]]);
+        listenRow(result, r.answer);
+        sayEn(r.answer, .9);
+      });
+    });
+    panel.appendChild(result);
+  }
+};
+document.querySelectorAll('#aiBar button').forEach(tab => tab.onclick = async () => {
+  stopRec(true); stopSpeech();
+  document.querySelectorAll('#aiBar button').forEach(b => b.classList.toggle('on', b === tab));
+  const name = aiTab = tab.dataset.t, my = token;
+  if(!lines.length){ panel.textContent = 'Hãy chọn video và đợi phụ đề tải xong.'; return; }
+  try{ speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(_){}   // iPhone: mở khóa giọng đọc
+  panel.textContent = 'Groq đang tóm tắt video…';
+  try{
+    const s = await getSummary();
+    if(my !== token || name !== aiTab) return;
+    panel.textContent = ''; views[name](s);
+  }catch(e){ if(my === token && name === aiTab) panel.textContent = 'Lỗi: ' + e.message; }
+});
 
 loadChannels();
 </script>
