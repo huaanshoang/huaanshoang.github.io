@@ -1,299 +1,612 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trình phát YouTube & Phụ đề đồng bộ</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 850px;
-      margin: 24px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1f2937;
-      background-color: #f8fafc;
-    }
-    .control-panel {
-      background: white;
-      padding: 16px 20px;
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      margin-bottom: 20px;
-    }
-    .form-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-end;
-    }
-    .form-group {
-      flex: 1;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-    button {
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      height: 39px;
-    }
-    button:hover { background-color: #1d4ed8; }
-    button:disabled { background-color: #93c5fd; cursor: not-allowed; }
-    #status {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .error { color: #dc2626; }
-    .success { color: #16a34a; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Học tiếng Anh qua Youtube</title>
+<style>
+:root{
+  --short-h:440px;   /* chiều cao tối đa của khung Shorts (9:16) */
+  --bg:#eef1ec; --ink:#1b2a2f; --muted:#5d6b6f; --card:#fbfcfa; --line:#d3dad4;
+  --accent:#0f6b63; --mark:#ffe08a; --err:#b3261e;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121a1c; --ink:#e6ece8; --muted:#97a6a4; --card:#1a2527; --line:#2c3b3d;
+        --accent:#5fd1c4; --mark:#5a4a12; --err:#ff8a80; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width:720px; margin:0 auto;
+}
+h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 14px 10px}
+/* Khung video: ngang 16:9 (rộng tối đa 720px) hoặc dọc 9:16 của Shorts (cao tối đa --short-h), tự đổi theo video */
+.video{padding:8px 12px 6px; background:var(--bg)}
+.video:not(.vert){position:sticky; top:env(safe-area-inset-top,0); z-index:5}   /* video ngang dính trên cùng khi cuộn; Shorts thì không */
+#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden}
+.video.vert #v{aspect-ratio:9/16; width:min(100%, calc(var(--short-h) * 9 / 16))}
+#v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0}
+.poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; background:#000}
+.ph{position:absolute; inset:0; z-index:2; display:grid; place-items:end center; pointer-events:none;
+    color:#fff; font-size:.95rem; text-align:center; padding:0 12px 10px;
+    background:linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.72))}
+section{margin:12px 12px 0}
+.sub{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.sub-head{display:flex; align-items:center; justify-content:space-between; padding:8px 8px 8px 12px; border-bottom:1px solid var(--line)}
+.sub-head b{font-size:.95rem}
+.sub-head small{color:var(--muted); margin-left:6px}
+button{font:inherit; border:1px solid var(--line); background:transparent; color:var(--accent); border-radius:8px; padding:6px 12px; min-height:36px}
+button:active{background:var(--line)}
+#subs{height:132px; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative; transition:height .25s ease}
+#subs.open{height:52vh}
+.line{display:flex; gap:10px; padding:7px 12px; font:1.05rem/1.4 Georgia,"Times New Roman",serif; cursor:pointer}
+.line time{flex:none; width:3em; font:.78rem/1.9 -apple-system,sans-serif; color:var(--accent); text-decoration:underline dotted; cursor:pointer}
+.w{border-radius:3px; cursor:pointer}
+.w.sel{background:var(--accent); color:#fff}
+@media (hover:hover){.w:hover{background:var(--accent); color:#fff}}
+.vibar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; padding:6px 8px; border-bottom:1px solid var(--line)}
+#lang span{opacity:.55}#lang span.on{opacity:1; font-weight:700; text-decoration:underline}
+#spd{display:flex; align-items:center; gap:6px}#spd button{padding:6px 12px}#rv{min-width:3.2em; text-align:center}
+.line.on{background:var(--mark)}
+.msg{padding:14px 12px; color:var(--muted); word-break:break-word; white-space:pre-line}
+.msg.err{color:var(--err)}
+label{display:block; font-size:.85rem; color:var(--muted); margin:0 0 4px 2px}
+select{
+  width:100%; font-size:16px; /* 16px để iPhone không tự phóng to */
+  padding:11px 12px; color:var(--ink); background:var(--card);
+  border:1px solid var(--line); border-radius:10px; min-height:44px;
+}
+select:disabled{opacity:.6}
+.note{margin:6px 2px 0; font-size:.8rem; color:var(--err); word-break:break-word}
+.note:empty{display:none}
+section:last-of-type{margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){#subs{transition:none}}
+#frameSel {
+  display: none; /* Ẩn hẳn và không chiếm chỗ */
+}
 
-    #player-wrapper {
-      display: none;
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #000;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      margin-bottom: 16px;
-    }
-    #player-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    #transcript-box {
-      display: none;
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px;
-      height: 320px;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .line-item {
-      padding: 10px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .line-item:hover { background-color: #f1f5f9; }
-    .line-item.active {
-      background-color: #dbeafe;
-      color: #1e3a8a;
-      font-weight: 600;
-      border-left: 4px solid #2563eb;
-    }
-    .timestamp {
-      font-family: monospace;
-      font-size: 13px;
-      color: #64748b;
-      min-width: 52px;
-      user-select: none;
-    }
-    .line-item.active .timestamp { color: #2563eb; }
-  </style>
+</style>
 </head>
 <body>
+<input id="url" placeholder="Dán link YouTube">
+<button onclick="getSub()">Lấy phụ đề</button>
+<pre id="out"></pre>
 
-  <div class="control-panel">
-    <div class="form-row">
-      <div class="form-group">
-        <label for="videoUrl">Link YouTube:</label>
-        <input type="text" id="videoUrl" value="https://youtube.com" placeholder="https://youtube.com..." />
-      </div>
-      <button id="loadBtn" onclick="startApp()">Tải Video & Phụ đề</button>
-    </div>
-    <div id="status"></div>
+<script>
+const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
+
+async function getSub() {
+  const url = document.getElementById("url").value;
+  const res = await fetch(`${WORKER}?url=${encodeURIComponent(url)}`);
+  const data = await res.json();
+  if (!res.ok) return (out.textContent = JSON.stringify(data));
+
+  // offset tính bằng mili-giây
+  out.textContent = data.content
+    .map(s => `[${(s.offset / 1000).toFixed(1)}s] ${s.text}`)
+    .join("\n");
+}
+</script>
+
+<!--<h1>Hoc En qua Youtube</h1>-->
+
+<!-- Phần 1: video -->
+<div class="video" id="video"><div id="v">
+  <div id="player"></div>
+  <img class="poster" id="poster" alt="" src="https://i.ytimg.com/vi_webp/SyJlbqiZABQ/hq720.webp">
+  <div class="ph" id="ph">Học Tiếng Anh Qua Youtube và AI<br>(Chọn kênh và video bên dưới để bắt đầu học)</div>
+</div></div>
+
+<!-- Phần 2: phụ đề -->
+<section class="sub">
+  <div class="sub-head">
+    <span><b>Phụ đề</b><small id="subinfo"></small></span>
+    <button id="lang" type="button" title="Phụ đề + giọng đọc tiếng Việt (tắt tiếng video gốc)"><span class="on" data-m="en">EN</span> / <span data-m="vi">VI</span></button>
+    <button id="eye" type="button" title="Hiện/ẩn chữ tiếng Việt (vẫn đọc khi ẩn)">🙈 VI</button>
+    <div id="spd">🔊<button id="rm" type="button" aria-label="Đọc chậm hơn">−</button><b id="rv">1.0×</b><button id="rp" type="button" aria-label="Đọc nhanh hơn">+</button></div>
+    <button id="toggle" type="button" aria-expanded="false">Mở rộng</button>
   </div>
+  <!-- Đọc phụ đề bằng tiếng Việt: EN/VI, ẩn/hiện chữ Việt, tốc độ đọc -->
+  <!--<div class="vibar">
+    <button id="lang" type="button" title="Phụ đề + giọng đọc tiếng Việt (tắt tiếng video gốc)"><span class="on" data-m="en">EN</span> / <span data-m="vi">VI</span></button>
+    <button id="eye" type="button" title="Hiện/ẩn chữ tiếng Việt (vẫn đọc khi ẩn)">🙈 VI</button>
+    <div id="spd">🔊<button id="rm" type="button" aria-label="Đọc chậm hơn">−</button><b id="rv">1.0×</b><button id="rp" type="button" aria-label="Đọc nhanh hơn">+</button></div>
+  </div>-->
+  <div id="subs"><div class="msg">Phụ đề sẽ hiện ở đây. Chạm vào giờ để tua, chạm vào một từ để tra nghĩa.</div></div>
+</section>
 
-  <div id="player-wrapper">
-    <div id="yt-player"></div>
-  </div>
+<!-- Phần 3: 5 video mới nhất -->
+ <br><br>
+<section>
+  <label for="videoSel">🔸Video mới nhất của kênh</label>
+  <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
+  <p class="note" id="note" role="status"></p>
+</section>
 
-  <div id="transcript-box"></div>
+<!-- Khung video: tự động hoặc chọn tay -->
+<br>
+<section>
+  <!--<label for="frameSel">Khung video</label>-->
+  <select id="frameSel">
+    <option value="auto">Tự động (Shorts dọc / video ngang)</option>
+    <!--<option value="vert">Dọc 9:16</option>-->
+    <!--<option value="wide">Ngang 16:9</option>-->
+  </select>
+</section>
 
-  <script src="https://youtube.com"></script>
+<!-- Phần 4: kênh -->
+<section>
+  <label for="chanSel">🔹Kênh Youtube</label>
+  <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
+</section>
 
-  <script>
-    // DÁN ĐỊA CHỈ CLOUDFLARE WORKER CỦA BẠN VÀO ĐÂY
-    const WORKER_URL = "https://huaanshoangyt.huaanshoang.workers.dev";
+<script>
+/* ---------- Cấu hình ---------- */
+// Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
+// Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
+// ví dụ: 'https://ten-ban.workers.dev/?url='
+const NVIDEO = 10;
+const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
+const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+// Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
+const MY_PROXY_BASE = MY_PROXY_CFG ? MY_PROXY_CFG.trim().split('?')[0].replace(/\/+$/, '')
+                                   : (location.port === '8787' ? location.origin : '');
+const MY_PROXY = MY_PROXY_BASE ? MY_PROXY_BASE + '/?url=' : '';
+const PROXIES = [
+  ...(MY_PROXY ? [['proxy riêng', u => MY_PROXY + encodeURIComponent(u)]] : []),
+  ['allorigins', u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)],
+  ['codetabs',   u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)],
+  ['corsproxy',  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)]
+];
+const FALLBACK_CHANNELS = [
+  {name:'For Refined Minds', id:'UCFfinPB9xvedvsi-PlMYeyA'},
+  {name:'GoEnglo English',   id:'UCSvXq7iQYJkwfKuyRIhnF4w'}
+];
 
-    let player = null;
-    let subtitles = [];
-    let syncTimer = null;
-    let currentActiveIndex = -1;
+const $ = id => document.getElementById(id);
+const chanSel = $('chanSel'), videoSel = $('videoSel'), subsBox = $('subs');
+const cache = {feed:new Map(), subs:new Map()};
+let lines = [], activeIdx = -1, lastTouch = 0, player = null, apiReady = false, pending = null, token = 0;
 
-    function extractVideoId(url) {
-      const match = url.match(/(?:v=|\/|youtu\.be\/)([0-9A-Za-z_-]{11})/);
-      return match ? match[1] : null;
+/* ---------- Proxy ---------- */
+// Thử lần lượt từng proxy; chỉ nhận phản hồi khi nội dung hợp lệ (valid) để không bị trang lỗi đánh lừa.
+async function viaProxy(url, opts, valid){
+  const errs = [];
+  for (const [name, build] of PROXIES){
+    try{
+      const r = await fetch(build(url), opts);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      if(valid && !valid(t)) throw new Error('phản hồi không hợp lệ');
+      return t;
+    }catch(e){ errs.push(name + ': ' + e.message); }
+  }
+  throw new Error(errs.join(' | '));
+}
+
+// Lấy video từ một nguồn cấp (RSS): API key -> rss2json (có CORS, không cần proxy) -> RSS qua proxy
+async function feedItems(feed, playlistId, n){
+  const errs = [];
+  if(YT_API_KEY){
+    try{
+      const r = await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=' + n + '&playlistId=' + playlistId + '&key=' + YT_API_KEY);
+      const j = await r.json();
+      if(!r.ok) throw new Error(j.error?.message || 'HTTP ' + r.status);
+      return j.items.map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title}));
+    }catch(e){ errs.push('API: ' + e.message); }
+  }
+  try{
+    const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed));
+    const j = await r.json();
+    if(j.status !== 'ok') throw new Error(j.message || 'HTTP ' + r.status);
+    const idOf = i => (String((i.link||'') + ' ' + (i.guid||'') + ' ' + (i.thumbnail||'') + ' ' + (i.enclosure?.link||''))
+      .match(/(?:[?&]v=|yt:video:|\/vi\/|\/shorts\/)([\w-]{11})/) || [])[1];
+    const v = (j.items||[]).slice(0,n).map(i => ({id:idOf(i), title:i.title, short:/\/shorts\//.test(i.link||'') ? true : undefined})).filter(x => x.id);
+    if(!v.length) throw new Error('không đọc được video (số mục: ' + (j.items||[]).length + ', link đầu: ' + ((j.items||[])[0]?.link || 'trống') + ')');
+    return v;
+  }catch(e){ errs.push('rss2json: ' + e.message); }
+  try{
+    const t = await viaProxy(feed, undefined, x => x.includes('<entry'));
+    const xml = new DOMParser().parseFromString(t, 'text/xml');
+    const v = [...xml.getElementsByTagName('entry')].slice(0,n).map(e => ({
+      id: e.getElementsByTagNameNS('*','videoId')[0].textContent,
+      title: e.getElementsByTagName('title')[0].textContent,
+      short: /\/shorts\//.test((e.getElementsByTagName('link')[0]||{getAttribute(){return ''}}).getAttribute('href')||'') ? true : undefined
+    }));
+    if(v.length) return v;
+  }catch(e){ errs.push(e.message); }
+  throw new Error(errs.join(' | '));
+}
+const plist = (prefix, ch) => ({feed:'https://www.youtube.com/feeds/videos.xml?playlist_id=' + prefix + ch.slice(2), pid: prefix + ch.slice(2)});
+async function fetchLatest(ch){            // 5 video mới nhất của kênh (gồm cả Shorts lẫn video thường)
+  return feedItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch, 'UU' + ch.slice(2), NVIDEO);
+}
+async function idSet(prefix, ch){          // tập mã video của một danh sách phát; null = không lấy được
+  const {feed, pid} = plist(prefix, ch);
+  try{ return new Set((await feedItems(feed, pid, 50)).map(x => x.id)); }catch(e){ return null; }
+}
+// YouTube không cho biết hướng video, nhưng mỗi kênh có 2 danh sách phát riêng:
+//   UUSH… = chỉ Shorts (dọc 9:16)   |   UULF… = chỉ video thường (ngang 16:9)
+function classify(vids, shorts, longs){
+  for(const v of vids){
+    if(shorts && shorts.has(v.id)) v.short = true;                  // có trong danh sách Shorts
+    else if(longs && longs.has(v.id)) v.short = false;              // có trong danh sách video thường
+    else if(shorts && longs === null) v.short = false;              // chỉ lấy được danh sách Shorts mà video không có trong đó
+    // còn lại: giữ gợi ý từ link /shorts/ (nếu có), nếu không thì dùng khung mặc định
+  }
+  return vids;
+}
+
+/* ---------- Kênh ---------- */
+async function loadChannels(){
+  let list;
+  try{
+    const r = await fetch('kenh_yt.json', {cache:'no-store'});
+    if(!r.ok) throw 0;
+    list = await r.json();
+  }catch{ list = FALLBACK_CHANNELS; }   // mở file trực tiếp (file://) sẽ dùng danh sách dự phòng
+  chanSel.innerHTML = '<option value="">Chọn kênh…</option>' +
+    list.map((c, index) => `<option value="${c.id}">${index + 1}🔹${esc(c.name)}</option>`).join('');
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+chanSel.addEventListener('change', async () => {
+  const id = chanSel.value, note = $('note');
+  note.textContent = ''; videoSel.disabled = true;
+  if(!id){ videoSel.innerHTML = '<option>Chọn kênh trước</option>'; return; }
+  videoSel.innerHTML = '<option>Đang tìm video mới nhất…</option>';
+  try{
+    let vids = cache.feed.get(id);
+    if(!vids){
+      const [list, shorts, longs] = await Promise.all([fetchLatest(id), idSet('UUSH', id), idSet('UULF', id)]);
+      vids = classify(list, shorts, longs); cache.feed.set(id, vids);
     }
+    videoSel.innerHTML = '<option value="">Chọn video…</option>' +
+      vids.map((v, index) => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${index+1}🔸${esc(v.title)}</option>`).join('');
+    videoSel.disabled = false;
+  }catch(e){
+    videoSel.innerHTML = '<option>Không tải được danh sách video</option>';
+    note.textContent = 'Lỗi: ' + e.message;
+  }
+});
 
-    function formatTime(seconds) {
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
+/* ---------- Video ---------- */
+window.onYouTubeIframeAPIReady = () => { apiReady = true; if(pending){ startPlayer(pending); pending = null; } };
+const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
 
-    function loadYouTubePlayer(videoId) {
-      document.getElementById("player-wrapper").style.display = "block";
+/* ---------- Khung video tự đổi: dọc 9:16 (Shorts) hoặc ngang 16:9 ---------- */
+const DEFAULT_VERTICAL = true;   // mặc định khi chưa biết: khung dọc của Shorts (đổi thành false nếu muốn mặc định 16:9)
+let curHint;                     // true = Shorts, false = video thường, undefined = chưa biết
+async function J(url, ms){       // fetch có giới hạn thời gian, trả về JSON
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try{ const r = await fetch(url, {signal:c.signal}); if(!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+function applyFrame(){           // ô "Khung video": Tự động / Dọc / Ngang
+  const m = $('frameSel').value;
+  $('video').classList.toggle('vert', m === 'vert' ? true : m === 'wide' ? false : (curHint === undefined ? DEFAULT_VERTICAL : curHint));
+}
+$('frameSel').addEventListener('change', applyFrame);
 
-      if (player && typeof player.loadVideoById === "function") {
-        player.loadVideoById(videoId);
-      } else {
-        player = new YT.Player("yt-player", {
-          videoId: videoId,
-          playerVars: { playsinline: 1, rel: 0 },
-          events: { onStateChange: onPlayerStateChange }
-        });
+let posterTimer;
+function showPoster(id){
+  const p = $('poster');
+  p.onerror = () => { p.onerror = null; p.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+  p.src = `https://i.ytimg.com/vi_webp/${id}/hq720.webp`;
+  p.style.display = 'block';
+  $('ph').textContent = 'Đang tải video…'; $('ph').style.display = 'grid';
+  clearTimeout(posterTimer); posterTimer = setTimeout(hidePoster, 6000);  // phòng khi iPhone không tự phát
+}
+function hidePoster(){ clearTimeout(posterTimer); $('poster').style.display = 'none'; $('ph').style.display = 'none'; }
+
+function playVideo(id, hint){
+  curHint = hint; //applyFrame();
+  showPoster(id);
+  startPlayer(id);
+}
+function startPlayer(id){
+  if(!apiReady){ pending = id; return; }
+  if(player && player.loadVideoById){ player.loadVideoById(id); return; }
+  player = new YT.Player('player', {
+    videoId: id,
+    playerVars: {playsinline:1, rel:0, modestbranding:1, cc_load_policy:0},
+    events: {
+      onReady: () => { if(vmode === 'vi'){ try{ player.mute(); }catch(_){} } },
+      onStateChange: e => {
+        if([1,3,5].includes(e.data)) hidePoster();
+        if(vmode !== 'vi' || ov) return;                 // đang tra từ (ov = hộp thoại mở): không dừng/tiếp tục giọng đọc
+        if(e.data === 1) speechSynthesis.resume(); else if(e.data === 2) speechSynthesis.pause();   // video chạy/dừng thì giọng đọc theo
       }
     }
+  });
+}
 
-    function onPlayerStateChange(event) {
-      if (event.data === YT.PlayerState.PLAYING) {
-        startSyncLoop();
-      } else {
-        stopSyncLoop();
-      }
-    }
+videoSel.addEventListener('change', () => {
+  const id = videoSel.value; if(!id) return;
+  const opt = videoSel.selectedOptions[0], sh = opt ? opt.dataset.short : '';
+  playVideo(id, sh === '1' ? true : sh === '0' ? false : undefined);
+  loadSubtitles(id);
+});
 
-    function startSyncLoop() {
-      stopSyncLoop();
-      syncTimer = setInterval(() => {
-        if (!player || typeof player.getCurrentTime !== "function" || subtitles.length === 0) return;
+/* ---------- Phụ đề ---------- */
+async function getTracks(videoId){
+  // Cách 1: InnerTube (client Android) – thường cho link phụ đề dùng được
+  try{
+    const t = await viaProxy('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({videoId, context:{client:{clientName:'ANDROID', clientVersion:'20.10.38', androidSdkVersion:30, hl:'en'}}})
+    }, x => x.includes('"playability' + 'Status"'));
+    const tr = JSON.parse(t)?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+    if(tr?.length) return tr;
+  }catch{}
+  // Cách 2: đọc trang xem video
+  const html = await viaProxy('https://www.youtube.com/watch?v=' + videoId, undefined, x => x.includes('ytInitialPlayer' + 'Response ='));
+  const m = html.match(/"captionTracks":(\[.*?\])(?:,"audioTracks"|,"translationLanguages")/) || html.match(/"captionTracks":(\[.*?\])/);
+  if(!m) return [];
+  return JSON.parse(m[1]);
+}
 
-        const currentTime = player.getCurrentTime();
-        let activeIdx = -1;
+function pickTrack(tracks){
+  const en = tracks.filter(t => (t.languageCode||'').startsWith('en'));
+  return en.find(t => t.kind !== 'asr') || en[0] || tracks[0];
+}
 
-        for (let i = 0; i < subtitles.length; i++) {
-          if (currentTime >= subtitles[i].start) {
-            activeIdx = i;
-          } else {
-            break;
-          }
-        }
+function parseCaptions(text){
+  try{                                    // định dạng json3
+    const j = JSON.parse(text);
+    return j.events.filter(e => e.segs).map(e => ({
+      t: e.tStartMs/1000,
+      text: e.segs.map(s => s.utf8).join('').replace(/\s*\n\s*/g,' ').trim()
+    })).filter(l => l.text);
+  }catch{                                 // dự phòng: XML
+    const x = new DOMParser().parseFromString(text, 'text/xml');
+    const d = document.createElement('textarea');
+    return [...x.getElementsByTagName('text')].map(n => {
+      d.innerHTML = n.textContent;
+      return {t:+n.getAttribute('start'), text:d.value.replace(/\s+/g,' ').trim()};
+    }).filter(l => l.text);
+  }
+}
 
-        if (activeIdx !== -1 && activeIdx !== currentActiveIndex) {
-          highlightSubtitle(activeIdx);
-        }
-      }, 200);
-    }
+/* Lấy phụ đề: ưu tiên Worker riêng (thử nhiều cách), dự phòng thử từ trình duyệt qua proxy */
+async function captionsClientSide(videoId){
+  const tracks = await getTracks(videoId);
+  if(!tracks.length) throw new Error('không tìm thấy bản phụ đề nào');
+  const tr = pickTrack(tracks);
+  const url = tr.baseUrl + (tr.baseUrl.includes('fmt=') ? '' : '&fmt=json3');
+  const parsed = parseCaptions(await viaProxy(url, undefined, x => x.trim().length > 0));
+  if(!parsed.length) throw new Error('phụ đề rỗng');
+  return {lines:parsed, label:(tr.kind==='asr' ? 'tự động' : 'có sẵn') + ' · ' + (tr.languageCode||'')};
+}
+async function fetchCaptions(videoId){
+  const diag = [];
+  if(MY_PROXY){
+    try{
+      const r = await fetch(MY_PROXY.split('?')[0] + '?captions=' + videoId);
+      if(!(r.headers.get('content-type') || '').includes('json'))
+        throw new Error('địa chỉ này không phải Worker proxy (nó trả về một trang web, không phải dữ liệu JSON). Hãy tạo Worker riêng từ worker.js rồi điền địa chỉ của Worker đó');
+      const j = await r.json();
+      if(j.lines?.length) return j;
+      diag.push('Worker → ' + (j.details || ['không có dữ liệu']).join('; '));
+    }catch(e){ diag.push('Worker → ' + e.message); }
+  }
+  try{ return await captionsClientSide(videoId); }
+  catch(e){ diag.push('Proxy → ' + e.message); }
+  throw new Error(diag.join('\n'));
+}
 
-    function stopSyncLoop() {
-      if (syncTimer) {
-        clearInterval(syncTimer);
-        syncTimer = null;
-      }
-    }
+async function loadSubtitles(videoId){
+  const my = ++token;
+  lines = []; activeIdx = -1; $('subinfo').textContent = '';
+  stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
+  subsBox.innerHTML = '<div class="msg">Đang tải phụ đề…</div>';
+  try{
+    let res = cache.subs.get(videoId);
+    if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
+    if(my !== token) return;              // người dùng đã chọn video khác
+    lines = res.lines;
+    $('subinfo').textContent = res.label;
+    lines.forEach((l, i) => { ORIG[i] = wrapWords(l.text); });
+    subsBox.innerHTML = lines.map((l,i) =>
+      `<div class="line" data-i="${i}"><time>${fmt(l.t)}</time><span class="tx">${ORIG[i]}</span></div>`).join('');
+    if(vmode === 'vi') prefetch(0);       // đang ở chế độ VI: dịch trước toàn bộ phụ đề
+  }catch(e){
+    if(my !== token) return;
+    subsBox.innerHTML = `<div class="msg err">${esc(e.message || 'Không tải được phụ đề.')} Hãy thử video khác hoặc kiểm tra proxy.</div>`;
+  }
+}
+function wrapWords(t){               // bọc từng từ tiếng Anh trong <span class="w">; thoát ký tự HTML từng đoạn riêng (không làm hỏng "&")
+  const re = /[A-Za-z]+(?:['’][A-Za-z]+)*/g; let out = '', last = 0, m;
+  while((m = re.exec(t))){ out += esc(t.slice(last, m.index)) + '<span class="w">' + m[0] + '</span>'; last = m.index + m[0].length; }
+  return out + esc(t.slice(last));
+}
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
 
-    function highlightSubtitle(index) {
-      const box = document.getElementById("transcript-box");
-      const prevEl = box.querySelector(".line-item.active");
-      if (prevEl) prevEl.classList.remove("active");
+subsBox.addEventListener('click', e => {
+  const w = e.target.closest('.w');
+  if(w){                               // chạm vào một từ: tra nghĩa (video tạm dừng)
+    document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel')); w.classList.add('sel');
+    try{ player && player.pauseVideo && player.pauseVideo(); }catch(_){}
+    lookup(w.textContent.replace(/['’]s$/, ''), lines[+w.closest('.line').dataset.i].text);
+    return;
+  }
+  const el = e.target.closest('.line'); if(!el || !player?.seekTo) return;   // chạm giờ / chỗ trống: tua tới câu đó
+  player.seekTo(lines[+el.dataset.i].t, true); player.playVideo();
+});
+['touchstart','wheel'].forEach(ev => subsBox.addEventListener(ev, () => lastTouch = Date.now(), {passive:true}));
 
-      const nextEl = document.getElementById(`sub-${index}`);
-      if (nextEl) {
-        nextEl.classList.add("active");
-        const scrollTarget = nextEl.offsetTop - box.offsetTop - (box.clientHeight / 2) + (nextEl.clientHeight / 2);
-        box.scrollTo({ top: scrollTarget, behavior: "smooth" });
-      }
-      currentActiveIndex = index;
-    }
+$('toggle').addEventListener('click', () => {
+  const open = subsBox.classList.toggle('open');
+  $('toggle').textContent = open ? 'Thu gọn' : 'Mở rộng';
+  $('toggle').setAttribute('aria-expanded', open);
+});
 
-    function seekTo(seconds, index) {
-      if (player && typeof player.seekTo === "function") {
-        player.seekTo(seconds, true);
-        player.playVideo();
-        highlightSubtitle(index);
-      }
-    }
+/* Tô sáng câu đang phát và tự cuộn tới câu đó */
+setInterval(() => {
+  if(!lines.length || !player?.getCurrentTime) return;
+  const now = player.getCurrentTime();
+  let lo = 0, hi = lines.length - 1, idx = -1;
+  while(lo <= hi){ const m = (lo+hi)>>1; if(lines[m].t <= now){ idx = m; lo = m+1; } else hi = m-1; }
+  if(idx === activeIdx) return;
+  const els = subsBox.children;
+  els[activeIdx]?.classList.remove('on');
+  activeIdx = idx;
+  onLine(idx);                            // chế độ VI: đọc câu tiếng Việt tương ứng
+  const el = els[idx]; if(!el) return;
+  el.classList.add('on');
+  if(Date.now() - lastTouch > 4000)       // không giành quyền cuộn khi người dùng đang tự lướt
+    subsBox.scrollTo({top: el.offsetTop - subsBox.clientHeight/2 + el.clientHeight/2, behavior:'smooth'});
+}, 250);
 
-    async function startApp() {
-      const videoUrl = document.getElementById("videoUrl").value.trim();
-      const statusEl = document.getElementById("status");
-      const transcriptBox = document.getElementById("transcript-box");
-      const btn = document.getElementById("loadBtn");
+/* ---------- Đọc phụ đề bằng tiếng Việt (giống streamlit_app_1): EN/VI, ẩn/hiện chữ Việt, tốc độ đọc ---------- */
+let vmode = 'en', vrate = 1, prevK = -1, showVi = false;
+const VT = [], TP = [], ORIG = [], act = new Set();     // bản dịch từng dòng, lời hứa dịch, HTML gốc từng dòng, các câu đang đọc
+function tl(i){                            // dịch dòng i (có nhớ kết quả, dùng chung bộ nhớ đệm với hộp thoại tra từ)
+  return TP[i] || (TP[i] = (async () => {
+    const my = lines, t = await vi(lines[i].text);
+    if(my === lines){ VT[i] = t; paint(i); }
+    return t;
+  })());
+}
+function paint(i){                         // hiện chữ Việt (khi VI + bật hiện) hoặc chữ Anh bấm được
+  const tx = subsBox.querySelector('.line[data-i="' + i + '"] .tx'); if(!tx) return;
+  tx.innerHTML = (vmode === 'vi' && showVi && VT[i] !== undefined) ? esc(VT[i]) : ORIG[i];
+}
+async function prefetch(from){             // dịch trước 3 dòng song song, bắt đầu từ dòng đang phát
+  const my = lines, idx = lines.map((_, i) => i), order = idx.slice(from).concat(idx.slice(0, from)); let n = 0;
+  const run = async () => { while(vmode === 'vi' && my === lines && n < order.length) await tl(order[n++]); };
+  await Promise.all([run(), run(), run()]);
+}
+async function say(k){
+  const my = lines, t = await tl(k);
+  if(vmode !== 'vi' || my !== lines || k !== activeIdx) return;     // đã đổi chế độ / video / sang dòng khác
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN'; u.rate = vrate;
+  const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('vi')); if(v) u.voice = v;
+  u.onend = u.onerror = () => act.delete(u); act.add(u); speechSynthesis.speak(u);
+}
+function stopSpeech(){ try{ speechSynthesis.cancel(); }catch(_){} act.clear(); }
+function onLine(k){                        // gọi mỗi khi video sang dòng mới
+  if(vmode === 'vi' && k >= 0){
+    if(act.size >= 2 || Math.abs(k - prevK) > 1) stopSpeech();     // đọc chưa kịp hoặc vừa tua: bỏ hàng đợi cũ
+    say(k);
+  }
+  prevK = k;
+}
+function setVMode(m){
+  vmode = m;
+  document.querySelectorAll('#lang span').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+  lines.forEach((_, i) => paint(i));
+  try{
+    if(m === 'vi'){ player.mute(); prefetch(Math.max(activeIdx, 0)); if(activeIdx >= 0) say(activeIdx); }   // tắt tiếng video gốc, đọc tiếng Việt
+    else{ stopSpeech(); player.unMute(); }
+  }catch(_){}
+}
+function setRate(d){
+  vrate = Math.min(2, Math.max(.5, Math.round((vrate + d) * 10) / 10));
+  $('rv').textContent = vrate.toFixed(1) + '×';
+}
+$('lang').onclick = () => {
+  if(vmode === 'en'){ try{ speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(_){} }   // iPhone: "mở khóa" giọng đọc ngay trong lúc bấm
+  setVMode(vmode === 'en' ? 'vi' : 'en');
+};
+$('eye').onclick = e => {
+  showVi = !showVi; e.currentTarget.textContent = showVi ? '👁 VI' : '🙈 VI';
+  lines.forEach((_, i) => paint(i));
+};
+$('rm').onclick = () => setRate(-.1);
+$('rp').onclick = () => setRate(.1);
+try{ speechSynthesis.getVoices(); }catch(_){}
 
-      const videoId = extractVideoId(videoUrl);
-      if (!videoId) {
-        statusEl.innerHTML = '<span class="error">Link YouTube không hợp lệ.</span>';
-        return;
-      }
+/* ---------- Hộp thoại tra từ: nghĩa Việt, phiên âm, định nghĩa, phát âm, dịch câu ---------- */
+/* Mỗi phần hiện NGAY khi có (không chờ cả ba yêu cầu), có bộ nhớ đệm và thời hạn chờ. */
+const TC = {}, DC = {};
+function vi(q){                        // Anh→Việt: Google trước (nhanh), MyMemory chỉ là dự phòng
+  return TC[q] || (TC[q] = (async () => {
+    try{ const j = await J('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=' + encodeURIComponent(q), 5000);
+         const t = j[0].map(x => x[0]).join(''); if(t) return t; }catch(_){}
+    try{ const j = await J('https://api.mymemory.translated.net/get?langpair=en|vi&q=' + encodeURIComponent(q), 6000);
+         const t = j.responseData && j.responseData.translatedText;
+         if(t && +j.responseStatus === 200 && !/MYMEMORY WARNING/i.test(t)) return t; }catch(_){}
+    delete TC[q]; return '(không dịch được)';
+  })());
+}
+function dictOf(w){                    // từ điển: phiên âm + định nghĩa tiếng Anh + file phát âm
+  return DC[w] || (DC[w] = J('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w), 4000)
+    .then(d => d && d[0] ? d[0] : null).catch(e => { if(!/404/.test(e.message)) delete DC[w]; return null; }));
+}
+const MCSS = `.ytm-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.ytm-box{position:relative;background:#fbfcfa;color:#1b2a2f;width:min(460px,92vw);max-height:80vh;overflow:auto;border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.ytm-dark .ytm-box{background:#1f2b2d;color:#e6ece8}
+.ytm-box h2{margin:0;padding-right:40px;font:700 1.6rem/1.25 Georgia,"Times New Roman",serif}
+.ytm-ipa{color:#7a8a88;margin-left:8px;font:400 1rem -apple-system,sans-serif}
+.ytm-vi{font-size:1.35rem;color:#0f6b63;margin:8px 0}.ytm-dark .ytm-vi{color:#5fd1c4}
+.ytm-df{font-size:.95rem;margin:4px 0}.ytm-pos{color:#7a8a88;font-style:italic}
+.ytm-sen{font-size:.9rem;color:#7a8a88;border-top:1px solid #8884;margin-top:10px;padding-top:8px}
+.ytm-btn{border:1px solid #8886;background:transparent;color:#0f6b63;border-radius:8px;padding:2px 10px;font-size:1rem;margin-left:8px;cursor:pointer;min-height:36px}
+.ytm-dark .ytm-btn{color:#5fd1c4}
+.ytm-x{position:absolute;right:6px;top:4px;width:44px;height:44px;background:none;border:0;color:#7a8a88;font-size:26px;cursor:pointer}`;
+let ov = null, lkId = 0, keyBound = false;
+function mdoc(){ try{ const d = window.parent.document; void d.body; return d; }catch(_){ return document; } }   // ưu tiên trang cha để phủ toàn màn hình
+function showModal(){
+  const d = mdoc(); closeModal(true);
+  if(!d.getElementById('ytm-css')){ const st = d.createElement('style'); st.id = 'ytm-css'; st.textContent = MCSS; d.head.appendChild(st); }
+  ov = d.createElement('div');
+  ov.className = 'ytm-ov' + (matchMedia('(prefers-color-scheme: dark)').matches ? ' ytm-dark' : '');
+  ov.innerHTML = '<div class="ytm-box"><button class="ytm-x" aria-label="Đóng">✕</button><div class="ytm-c"></div></div>';
+  ov.addEventListener('click', e => { if(e.target === ov) closeModal(); });
+  ov.querySelector('.ytm-x').onclick = () => closeModal();
+  d.body.appendChild(ov);
+  if(!keyBound){ keyBound = true; for(const dd of new Set([document, d])) dd.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); }); }
+  return ov.querySelector('.ytm-c');
+}
+function closeModal(keep){
+  if(ov){ ov.remove(); ov = null; }
+  if(!keep) document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel'));
+}
+function speak(w, a){
+  try{ speechSynthesis.cancel(); }catch(_){}
+  const tts = () => setTimeout(() => {
+    try{ const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = .9;
+         const v = speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if(v) u.voice = v; speechSynthesis.speak(u); }catch(_){}
+  }, 60);
+  if(!a){ tts(); return; }
+  const au = new Audio(a.startsWith('//') ? 'https:' + a : a); au.onerror = tts; au.play().catch(tts);
+}
+function lookup(w, sen){
+  const id = ++lkId, lw = w.toLowerCase(), c = showModal(), q = s => c.querySelector(s);
+  c.innerHTML = '<h2><span class="ytm-a"></span><span class="ytm-ipa"></span><button class="ytm-btn">🔊</button></h2>' +
+    '<div class="ytm-vi">Đang tra…</div><div class="ytm-dfs"></div>' +
+    '<div class="ytm-sen"><span class="ytm-se"></span><br><b class="ytm-sv">→ Đang dịch câu…</b></div>';
+  q('.ytm-a').textContent = w; q('.ytm-se').textContent = sen.trim();
+  let audio = ''; q('.ytm-btn').onclick = () => speak(w, audio);
+  const alive = () => id === lkId && ov && ov.contains(c);          // bỏ kết quả cũ nếu đã bấm từ khác / đã đóng
+  vi(lw).then(v => { if(alive()) q('.ytm-vi').textContent = v; });                 // 1) nghĩa của từ: hiện ngay
+  vi(sen.trim()).then(t => { if(alive()) q('.ytm-sv').textContent = '→ ' + t; });  // 2) dịch câu
+  dictOf(lw).then(e => {                                                           // 3) phiên âm + định nghĩa
+    if(!alive() || !e) return;
+    q('.ytm-ipa').textContent = e.phonetic || (e.phonetics.find(p => p.text) || {}).text || '';
+    audio = (e.phonetics.find(p => p.audio) || {}).audio || '';
+    q('.ytm-dfs').innerHTML = e.meanings.slice(0,3).map(m => '<div class="ytm-df"><span class="ytm-pos">' + esc(m.partOfSpeech) + '</span> ' + esc(m.definitions[0].definition) + '</div>').join('');
+  });
+}
 
-      btn.disabled = true;
-      statusEl.textContent = "Đang tải phụ đề qua Cloudflare Worker...";
-      currentActiveIndex = -1;
-      subtitles = [];
-
-      try {
-        const endpoint = new URL(WORKER_URL);
-        endpoint.searchParams.append("url", videoUrl);
-
-        const response = await fetch(endpoint.toString());
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || `Lỗi HTTP ${response.status}`);
-        }
-
-        const rawContent = data.content || [];
-        if (rawContent.length === 0) {
-          throw new Error("Video này không có sẵn phụ đề tiếng Anh.");
-        }
-
-        subtitles = rawContent.map(item => ({
-          text: item.text.replace(/\n/g, " ").trim(),
-          start: Number((item.offset / 1000).toFixed(3))
-        }));
-
-        transcriptBox.innerHTML = subtitles
-          .map((line, idx) => `
-            <div class="line-item" id="sub-${idx}" onclick="seekTo(${line.start}, ${idx})">
-              <span class="timestamp">${formatTime(line.start)}</span>
-              <span>${line.text}</span>
-            </div>
-          `)
-          .join("");
-
-        transcriptBox.style.display = "block";
-        statusEl.innerHTML = `<span class="success">Đã tải ${subtitles.length} dòng phụ đề. Bấm Play để xem đồng bộ!</span>`;
-
-        loadYouTubePlayer(videoId);
-
-      } catch (err) {
-        statusEl.innerHTML = `<span class="error">Lỗi: ${err.message}</span>`;
-        console.error(err);
-      } finally {
-        btn.disabled = false;
-      }
-    }
-  </script>
+loadChannels();
+</script>
 </body>
 </html>
+<!--
+1. Sửa lại mã lấy phụ đề: Nếu trong thư mục Phu-de-co-san có tệp phụ đề dạng video_id.txt, nếu không thì lấy như cũ.
+
+2. Thêm mã js/html ngay bên dưới khung phụ đề cho việc sử dụng AI Groq vói
+ý tường như sau :
+-có 1 hàng nút : Tóm tắt, Đọc theo, Hỏi AI, AI hỏi
+.với Tóm tắt: AI căn cứ phụ đề để tóm tắt nội dung video bằng tiếng Anh và tiếng Việt.
+.với Đọc theo: có 3 nút : Nghe (máy đọc tóm tắt tiếng Anh để ta nghe), Chậm (đọc chậm), Tắt (ngưng đọc)
+.với Hỏi AI: người dùng hỏi những câu liên quan với nội dung video, sau đó AI trả lời liên quan nội dung video.
+.với AI hỏi: AI hỏi những câu liên quan với nội dung video, người dùng trả lời liên quan nội dung video, và AI có thể có ý kiến.
+-->
