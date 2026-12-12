@@ -73,6 +73,7 @@ section:last-of-type{margin-bottom:20px}
 </style>
 </head>
 <body>
+<!--
 <input id="url" placeholder="Dán link YouTube">
 <button onclick="getSub()">Lấy phụ đề</button>
 <pre id="out"></pre>
@@ -92,7 +93,7 @@ async function getSub() {
     .join("\n");
 }
 </script>
-
+-->
 <!--<h1>Hoc En qua Youtube</h1>-->
 
 <!-- Phần 1: video -->
@@ -146,13 +147,17 @@ async function getSub() {
 </section>
 
 <script>
+//const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
+
 /* ---------- Cấu hình ---------- */
 // Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
 // Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
 // ví dụ: 'https://ten-ban.workers.dev/?url='
 const NVIDEO = 10;
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
-const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+//const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+const MY_PROXY_CFG = 'https://sub-proxy.huaanshoang.workers.dev';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+
 // Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
 const MY_PROXY_BASE = MY_PROXY_CFG ? MY_PROXY_CFG.trim().split('?')[0].replace(/\/+$/, '')
                                    : (location.port === '8787' ? location.origin : '');
@@ -163,6 +168,7 @@ const PROXIES = [
   ['codetabs',   u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)],
   ['corsproxy',  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)]
 ];
+
 const FALLBACK_CHANNELS = [
   {name:'For Refined Minds', id:'UCFfinPB9xvedvsi-PlMYeyA'},
   {name:'GoEnglo English',   id:'UCSvXq7iQYJkwfKuyRIhnF4w'}
