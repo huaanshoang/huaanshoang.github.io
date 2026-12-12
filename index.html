@@ -73,27 +73,6 @@ section:last-of-type{margin-bottom:20px}
 </style>
 </head>
 <body>
-<!--
-<input id="url" placeholder="Dán link YouTube">
-<button onclick="getSub()">Lấy phụ đề</button>
-<pre id="out"></pre>
-
-<script>
-const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
-
-async function getSub() {
-  const url = document.getElementById("url").value;
-  const res = await fetch(`${WORKER}?url=${encodeURIComponent(url)}`);
-  const data = await res.json();
-  if (!res.ok) return (out.textContent = JSON.stringify(data));
-
-  // offset tính bằng mili-giây
-  out.textContent = data.content
-    .map(s => `[${(s.offset / 1000).toFixed(1)}s] ${s.text}`)
-    .join("\n");
-}
-</script>
--->
 <!--<h1>Hoc En qua Youtube</h1>-->
 
 <!-- Phần 1: video -->
@@ -147,7 +126,7 @@ async function getSub() {
 </section>
 
 <script>
-//const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
+const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
 
 /* ---------- Cấu hình ---------- */
 // Trình duyệt không được gọi thẳng Youtube (CORS) nên cần proxy.
@@ -157,9 +136,7 @@ async function getSub() {
 const NVIDEO = 10;
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
 
-//const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
-
-const MY_PROXY_CFG = 'https://sub-proxy.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
+const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
 
 // Khi mở qua "node server.mjs" (cổng 8787), app tự dùng chính server đó làm proxy.
 const MY_PROXY_BASE = MY_PROXY_CFG ? MY_PROXY_CFG.trim().split('?')[0].replace(/\/+$/, '')
@@ -392,8 +369,40 @@ async function captionsClientSide(videoId){
   if(!parsed.length) throw new Error('phụ đề rỗng');
   return {lines:parsed, label:(tr.kind==='asr' ? 'tự động' : 'có sẵn') + ' · ' + (tr.languageCode||'')};
 }
+/* SUPADATA qua Worker riêng (WORKER). Kết quả: {content:[{text, offset (mili-giây)}], lang} */
+async function captionsSupadata(videoId){
+  const link = 'https://www.youtube.com/watch?v=' + videoId;
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 30000);
+  let r, data;
+  try{
+    r = await fetch(`${WORKER}?url=${encodeURIComponent(link)}&lang=en`, {signal:c.signal});
+    data = await r.json();
+  }finally{ clearTimeout(timer); }
+  if(!r.ok || !Array.isArray(data.content))
+    throw new Error(data.message || data.error || (data.jobId ? 'video đang được xử lý, chưa có kết quả ngay' : 'HTTP ' + r.status));
+  const d = document.createElement('textarea');        // giải mã ký tự kiểu &#39;
+  const parsed = data.content.map(s => {
+    d.innerHTML = s.text || '';
+    return {t:s.offset / 1000, text:d.value.replace(/\s+/g,' ').trim()};
+  }).filter(l => l.text);
+  if(!parsed.length) throw new Error('phụ đề rỗng');
+  return {lines:parsed, label:'SUPADATA · ' + (data.lang || '')};
+}
+/* Nhớ phụ đề đã lấy trên máy này, mở lại video không tốn thêm lượt SUPADATA */
+function loadSaved(id){
+  try{ return JSON.parse(localStorage.getItem('sub_' + id)); }catch(_){ return null; }
+}
+function saveSub(id, res){
+  try{ localStorage.setItem('sub_' + id, JSON.stringify(res)); }catch(_){}
+}
+/* Thứ tự: SUPADATA -> Worker cũ -> lấy từ trình duyệt qua proxy */
 async function fetchCaptions(videoId){
   const diag = [];
+  try{
+    const res = await captionsSupadata(videoId);
+    saveSub(videoId, res);
+    return res;
+  }catch(e){ diag.push('SUPADATA → ' + e.message); }
   if(MY_PROXY){
     try{
       const r = await fetch(MY_PROXY.split('?')[0] + '?captions=' + videoId);
@@ -415,7 +424,7 @@ async function loadSubtitles(videoId){
   stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
   subsBox.innerHTML = '<div class="msg">Đang tải phụ đề…</div>';
   try{
-    let res = cache.subs.get(videoId);
+    let res = cache.subs.get(videoId) || loadSaved(videoId);
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
     lines = res.lines;
