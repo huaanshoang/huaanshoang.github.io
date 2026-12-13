@@ -92,7 +92,7 @@ section:last-of-type{margin-bottom:20px}
 #linkUrl{width:100%; font-size:16px; padding:11px 12px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
 #linkDlg .btns{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
 #linkDlg .btns button{min-width:90px}
-#kindBar{display:flex; justify-content:space-around; margin:0 0 6px}
+#kindBar{display:flex; flex-wrap:wrap; justify-content:space-around; margin:0 0 6px}
 #kindBar label{display:flex; align-items:center; gap:6px; margin:0; min-height:36px; font-size:.95rem; color:var(--ink)}
 #kindBar input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
 </style>
@@ -169,6 +169,7 @@ section:last-of-type{margin-bottom:20px}
     <label><input type="radio" name="kind" value="videos" checked> videos</label>
     <label><input type="radio" name="kind" value="shorts"> shorts</label>
     <label><input type="radio" name="kind" value="playlist"> playlist</label>
+    <label><input type="radio" name="kind" value="xem"> xem kênh</label>
   </div>
   <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
 </section>
@@ -314,23 +315,44 @@ function collect(data, type){
     const r = type === 'VIDEO' ? o.playlistVideoRenderer : (o.gridPlaylistRenderer || o.playlistRenderer);
     const id = r && (type === 'VIDEO' ? r.videoId : r.playlistId);
     if(id) out.set(id, {id, title:textOf(r.title)});
+    if(type === 'SHORT'){
+      const a = o.shortsLockupViewModel, b = o.reelItemRenderer;
+      const sid = a ? a.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId : b?.videoId;
+      if(sid) out.set(sid, {id:sid, title:a ? textOf(a.overlayMetadata?.primaryText) : textOf(b.headline)});
+    }
     Object.values(o).forEach(walk);
   })(data);
   return [...out.values()].filter(x => x.title);
 }
-async function channelPlaylists(ch){
-  try{                                  // Cách 1: InnerTube
-    const v = collect(await browse({browseId:ch, params:'EglwbGF5bGlzdHPyBgQKAkIA'}), 'PLAYLIST');
+// Đọc một tab của kênh (shorts / playlists): InnerTube trước, không được thì đọc trang web
+async function channelTab(ch, tab, params, type){
+  const errs = [];
+  try{
+    const v = collect(await browse({browseId:ch, params}), type);
     if(v.length) return v;
-  }catch(_){}
-  // Cách 2: đọc trang "Danh sách phát" của kênh
-  const html = await viaProxy('https://www.youtube.com/channel/' + ch + '/playlists', undefined, x => x.includes('ytInitialData'));
-  const m = html.match(/ytInitialData\s*=\s*('[^']*'|\{[\s\S]*?\})\s*;\s*<\/script>/);
-  if(!m) throw new Error('không đọc được trang playlist');
-  let json = m[1];
-  if(json[0] === "'")                   // bản trang di động: chuỗi được mã hóa \xHH
-    json = json.slice(1,-1).replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\\\/g, '\\');
-  return collect(JSON.parse(json), 'PLAYLIST');
+    errs.push('InnerTube: không thấy mục nào');
+  }catch(e){ errs.push('InnerTube: ' + e.message); }
+  try{
+    const html = await viaProxy('https://www.youtube.com/channel/' + ch + '/' + tab, undefined, x => x.includes('ytInitialData'));
+    const m = html.match(/ytInitialData\s*=\s*('[^']*'|\{[\s\S]*?\})\s*;\s*<\/script>/);
+    if(!m) throw new Error('không đọc được dữ liệu trang');
+    let json = m[1];
+    if(json[0] === "'")                 // bản trang di động: chuỗi được mã hóa \xHH
+      json = json.slice(1,-1).replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\\\/g, '\\');
+    const v = collect(JSON.parse(json), type);
+    if(v.length) return v;
+    errs.push('Trang kênh: không thấy mục nào');
+  }catch(e){ errs.push('Trang kênh: ' + e.message); }
+  throw new Error(errs.join('\n'));
+}
+const channelPlaylists = ch => channelTab(ch, 'playlists', 'EglwbGF5bGlzdHPyBgQKAkIA', 'PLAYLIST');
+async function channelShorts(ch){
+  const pid = 'UUSH' + ch.slice(2);
+  try{ return await feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, NVIDEO); }
+  catch(e){
+    try{ return (await channelTab(ch, 'shorts', 'EgZzaG9ydHPyBgUKA5oBAA%3D%3D', 'SHORT')).slice(0, NVIDEO); }
+    catch(e2){ throw new Error('RSS: ' + e.message + '\n' + e2.message); }
+  }
 }
 async function playlistVideos(pid){
   try{                                  // InnerTube cho tối đa khoảng 100 video
@@ -340,9 +362,24 @@ async function playlistVideos(pid){
   return feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, 50);
 }
 
-async function loadChannelList(){
+function openChannel(id){              // mở kênh trên YouTube (tab mới / app YouTube)
+  const url = 'https://www.youtube.com/channel/' + encodeURIComponent(id);
+  try{ player.pauseVideo(); }catch(_){}
+  window.open(url, '_blank', 'noopener');
+  $('note').innerHTML = `<a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">Mở kênh trên YouTube</a> (bấm vào đây nếu kênh chưa tự mở)`;
+}
+
+async function loadChannelList(e){
   const id = chanSel.value, k = kind(), note = $('note'), my = ++listSeq, isPl = k === 'playlist';
   note.textContent = '';
+  if(k === 'xem'){
+    if(e?.target === chanSel){          // vừa đổi kênh: danh sách của kênh cũ không còn đúng
+      $('plBox').hidden = true;
+      setMenu(videoSel, id ? 'Chọn videos / shorts / playlist để xem danh sách' : 'Chọn kênh trước');
+    }
+    if(id) openChannel(id);
+    return;
+  }
   $('plBox').hidden = !isPl;
   $('videoLbl').textContent = k === 'shorts' ? '🔸Shorts mới nhất của kênh' : isPl ? '🔸Video trong playlist' : '🔸Video mới nhất của kênh';
   setMenu(videoSel, !id ? 'Chọn kênh trước' : isPl ? 'Chọn playlist trước' : 'Đang tìm ' + k + '…');
@@ -354,8 +391,9 @@ async function loadChannelList(){
     if(!items){
       if(isPl) items = await channelPlaylists(id);
       else{                             // UULF = chỉ video thường (16:9), UUSH = chỉ Shorts (9:16)
-        const pid = (k === 'shorts' ? 'UUSH' : 'UULF') + id.slice(2);
-        items = (await feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, NVIDEO))
+        const pid = 'UULF' + id.slice(2);
+        items = (k === 'shorts' ? await channelShorts(id)
+          : await feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, NVIDEO))
           .map(v => ({...v, short: k === 'shorts'}));
       }
       if(items.length) cache.feed.set(key, items);
