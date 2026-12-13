@@ -1,65 +1,71 @@
 [
   {
-    "name": "Boost English",
+    "name": "Boost English (videos, shorts)",
     "id": "UCvt-tXkVOdeYAPgxfggiUxA"
   },
   {
-    "name": "Speak_Smart_English",
+    "name": "Speak_Smart_English (videos, shorts)",
     "id": "UC8zBCNPY0txsDqpLxOe1jkQ"
   },
   {
-    "name": "English with Grandma & Grandpa",
+    "name": "English with Grandma & Grandpa (shorts, playlists)",
     "id": "UC4yaOvcIJCBMyjohh_7qWJA"
   },
   {
-    "name": "Daily English Voices Videos",
+    "name": "Daily English Voices Videos (videos, playlists)",
     "id": "UCm1ad29Q-8Y015W60NyvksA"
   },
   {
-    "name": "The Living Gospel Films",
+    "name": "The Living Gospel Films (videos, shorts)",
     "id": "UCA7ae3lqjI5FgWx5DEbpZFw"
   },
 
   {
-    "name": "Immigrationtv",
+    "name": "Immigrationtv (videos, shorts, playlists)",
     "id": "UClyghaIYekDHVngNDsRkWDg"
   },
-  
+ 
   {
-    "name": "Story Pulse USA ",
+    "name": "Story Pulse USA (videos, shorts)",
     "id": "UCKpf8HLMAqV55qVIGhGPGFA"
   },
   {
-    "name": "Learn English Slowly",
+    "name": "Learn English Slowly (videos, shorts, playlists)",
     "id": "UC2MTCI6pYkF9nv1HcVLhiSA"
   },
   {
-    "name": "Mimi.AiMovie",
+    "name": "Mimi.AiMovie (videos, shorts, playlists)",
     "id": "UCuotN200ablVFqjk9x8nwhQ"
   },
   {
-    "name": "NOCTURNE FILMS",
+    "name": "NOCTURNE FILMS (videos, shorts)",
     "id": "UC7QarawzSM3Rp2ppNoizQ3Q"
   },
   {
-    "name": "Supreme Tales",
+    "name": "Supreme Tales (videos)",
     "id": "UCc_1AcU3Cw6neF9rd5xl0jA"
   },
   {
-    "name": "Driving TV",
+    "name": "Driving TV (videos, shorts, playlists)",
     "id": "UCU6JPblkN0iPPUvFduzUCyg"
   },
-    {
-    "name": "TARGARYEN FILMS",
-    "id": "UCnwHc25h_4DR5O0bUqwjpZw"
-  },
   {
-    "name": "Học tiếng Anh cùng VOA (video, playlist)",
+    "name": "Học tiếng Anh cùng VOA (videos, playlists)",
     "id": "UC9jtnZXAL-6JpHzE5Vkn63A"
   },
-    {
-    "name": "English Life Story (video, short, playlist)",
+  {
+    "name": "English Life Story (videos, shorts, playlists)",
     "id": "UCOXCoPSv8qN89__-055KdGA"
+  },
+  {
+    "name": "English with Elly (videos, shorts, playlists)",
+    "id": "UCvMvNlWhtNdav8CHfApwCTg"
+  },
+  {
+    "name": "TED-Ed (videos, shorts, playlists)",
+    "id": "UCsooa4yRKGN_zEE8iknghZA"
   }
+
 ]
  
+
