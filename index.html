@@ -345,7 +345,14 @@ async function channelTab(ch, tab, params, type){
   }catch(e){ errs.push('Trang kênh: ' + e.message); }
   throw new Error(errs.join('\n'));
 }
-const channelPlaylists = ch => channelTab(ch, 'playlists', 'EglwbGF5bGlzdHPyBgQKAkIA', 'PLAYLIST');
+// Playlist lấy qua Worker riêng (WORKER) dùng YouTube Data API
+async function workerList(query){
+  const r = await fetch(WORKER + '?' + query);
+  const j = await r.json();
+  if(!r.ok || !j.items) throw new Error(j.error || 'HTTP ' + r.status);
+  return j.items;
+}
+const channelPlaylists = ch => workerList('playlists=' + encodeURIComponent(ch));
 async function channelShorts(ch){
   const pid = 'UUSH' + ch.slice(2);
   try{ return await feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, NVIDEO); }
@@ -355,11 +362,10 @@ async function channelShorts(ch){
   }
 }
 async function playlistVideos(pid){
-  try{                                  // InnerTube cho tối đa khoảng 100 video
-    const v = collect(await browse({browseId:'VL' + pid}), 'VIDEO');
-    if(v.length) return v;
-  }catch(_){}                           // dự phòng RSS (chỉ khoảng 10–15 video)
-  return feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, 50);
+  try{ return await workerList('plvideos=' + encodeURIComponent(pid)); }
+  catch(e){                             // dự phòng RSS (chỉ khoảng 10–15 video)
+    return feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, 50);
+  }
 }
 
 function openChannel(id){              // mở kênh trên YouTube (tab mới / app YouTube)
