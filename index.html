@@ -84,6 +84,17 @@ section:last-of-type{margin-bottom:20px}
 .airow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
 .aiq{font:700 1.15rem/1.4 Georgia,serif}
 .ainote{color:var(--muted); font-size:.9rem}
+
+/* Dán link Youtube + loại nội dung của kênh */
+#linkBtn{width:100%; min-height:44px; margin-bottom:12px; background:var(--card)}
+#linkDlg{width:min(460px,92vw); padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink)}
+#linkDlg::backdrop{background:rgba(0,0,0,.55)}
+#linkUrl{width:100%; font-size:16px; padding:11px 12px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
+#linkDlg .btns{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
+#linkDlg .btns button{min-width:90px}
+#kindBar{display:flex; justify-content:space-around; margin:0 0 6px}
+#kindBar label{display:flex; align-items:center; gap:6px; margin:0; min-height:36px; font-size:.95rem; color:var(--ink)}
+#kindBar input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -117,10 +128,28 @@ section:last-of-type{margin-bottom:20px}
 <!-- Phần 3: 5 video mới nhất -->
  <br><br>
 <section>
-  <label for="videoSel">🔸Video mới nhất của kênh</label>
+  <button id="linkBtn" type="button">🔗 Dán link YouTube</button>
+  <label for="videoSel" id="videoLbl">🔸Video mới nhất của kênh</label>
   <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
   <p class="note" id="note" role="status"></p>
 </section>
+
+<!-- Menu playlist: chỉ hiện khi chọn nút radio "playlist" -->
+<section id="plBox" hidden>
+  <label for="plSel">🔸Playlist của kênh</label>
+  <select id="plSel" disabled><option>Chọn kênh trước</option></select>
+</section>
+
+<!-- Popup dán link -->
+<dialog id="linkDlg">
+  <label for="linkUrl">Dán link video YouTube</label>
+  <input id="linkUrl" type="url" placeholder="https://youtu.be/..." autocomplete="off">
+  <p class="note" id="linkErr" role="alert"></p>
+  <div class="btns">
+    <button id="linkCancel" type="button">Cancel</button>
+    <button id="linkOk" type="button">OK</button>
+  </div>
+</dialog>
 
 <!-- Khung video: tự động hoặc chọn tay -->
 <br>
@@ -136,6 +165,11 @@ section:last-of-type{margin-bottom:20px}
 <!-- Phần 4: kênh -->
 <section>
   <label for="chanSel">🔹Kênh Youtube</label>
+  <div id="kindBar" role="radiogroup" aria-label="Loại nội dung">
+    <label><input type="radio" name="kind" value="videos" checked> videos</label>
+    <label><input type="radio" name="kind" value="shorts"> shorts</label>
+    <label><input type="radio" name="kind" value="playlist"> playlist</label>
+  </div>
   <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
 </section>
 
@@ -234,26 +268,6 @@ async function feedItems(feed, playlistId, n){
   }catch(e){ errs.push(e.message); }
   throw new Error(errs.join(' | '));
 }
-const plist = (prefix, ch) => ({feed:'https://www.youtube.com/feeds/videos.xml?playlist_id=' + prefix + ch.slice(2), pid: prefix + ch.slice(2)});
-async function fetchLatest(ch){            // 5 video mới nhất của kênh (gồm cả Shorts lẫn video thường)
-  return feedItems('https://www.youtube.com/feeds/videos.xml?channel_id=' + ch, 'UU' + ch.slice(2), NVIDEO);
-}
-async function idSet(prefix, ch){          // tập mã video của một danh sách phát; null = không lấy được
-  const {feed, pid} = plist(prefix, ch);
-  try{ return new Set((await feedItems(feed, pid, 50)).map(x => x.id)); }catch(e){ return null; }
-}
-// YouTube không cho biết hướng video, nhưng mỗi kênh có 2 danh sách phát riêng:
-//   UUSH… = chỉ Shorts (dọc 9:16)   |   UULF… = chỉ video thường (ngang 16:9)
-function classify(vids, shorts, longs){
-  for(const v of vids){
-    if(shorts && shorts.has(v.id)) v.short = true;                  // có trong danh sách Shorts
-    else if(longs && longs.has(v.id)) v.short = false;              // có trong danh sách video thường
-    else if(shorts && longs === null) v.short = false;              // chỉ lấy được danh sách Shorts mà video không có trong đó
-    // còn lại: giữ gợi ý từ link /shorts/ (nếu có), nếu không thì dùng khung mặc định
-  }
-  return vids;
-}
-
 /* ---------- Kênh ---------- */
 async function loadChannels(){
   let list;
@@ -267,25 +281,134 @@ async function loadChannels(){
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-chanSel.addEventListener('change', async () => {
-  const id = chanSel.value, note = $('note');
-  note.textContent = ''; videoSel.disabled = true;
-  if(!id){ videoSel.innerHTML = '<option>Chọn kênh trước</option>'; return; }
-  videoSel.innerHTML = '<option>Đang tìm video mới nhất…</option>';
+/* ---------- Danh sách videos / shorts / playlist của kênh ---------- */
+const plSel = $('plSel');
+let listSeq = 0;                       // bỏ kết quả cũ khi người dùng đã chọn mục khác
+const kind = () => document.querySelector('input[name="kind"]:checked').value;
+const hintAttr = v => v.short === true ? 1 : v.short === false ? 0 : '';
+
+function fillVideos(vids){
+  videoSel.innerHTML = '<option value="">Chọn video…</option>' +
+    vids.map((v, i) => `<option value="${v.id}" data-short="${hintAttr(v)}">${i+1}🔸${esc(v.title)}</option>`).join('');
+  videoSel.disabled = false;
+}
+function setMenu(sel, text){ sel.innerHTML = '<option value="">' + text + '</option>'; sel.disabled = true; }
+
+// Gọi InnerTube "browse" của Youtube; trả về dữ liệu JSON
+async function browse(body){
+  const t = await viaProxy('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({...body, context:{client:{clientName:'WEB', clientVersion:'2.20250101.00.00', hl:'en'}}})
+  }, x => x.includes('"responseContext"'));
+  return JSON.parse(t);
+}
+const textOf = x => x?.simpleText || x?.content || (x?.runs || []).map(r => r.text).join('');
+// Duyệt toàn bộ cây dữ liệu, gom các mục theo loại ('PLAYLIST' hoặc 'VIDEO'), không trùng
+function collect(data, type){
+  const out = new Map();
+  (function walk(o){
+    if(!o || typeof o !== 'object') return;
+    const lk = o.lockupViewModel;
+    if(lk && lk.contentType === 'LOCKUP_CONTENT_TYPE_' + type)
+      out.set(lk.contentId, {id:lk.contentId, title:textOf(lk.metadata?.lockupMetadataViewModel?.title)});
+    const r = type === 'VIDEO' ? o.playlistVideoRenderer : (o.gridPlaylistRenderer || o.playlistRenderer);
+    const id = r && (type === 'VIDEO' ? r.videoId : r.playlistId);
+    if(id) out.set(id, {id, title:textOf(r.title)});
+    Object.values(o).forEach(walk);
+  })(data);
+  return [...out.values()].filter(x => x.title);
+}
+async function channelPlaylists(ch){
+  try{                                  // Cách 1: InnerTube
+    const v = collect(await browse({browseId:ch, params:'EglwbGF5bGlzdHPyBgQKAkIA'}), 'PLAYLIST');
+    if(v.length) return v;
+  }catch(_){}
+  // Cách 2: đọc trang "Danh sách phát" của kênh
+  const html = await viaProxy('https://www.youtube.com/channel/' + ch + '/playlists', undefined, x => x.includes('ytInitialData'));
+  const m = html.match(/ytInitialData\s*=\s*('[^']*'|\{[\s\S]*?\})\s*;\s*<\/script>/);
+  if(!m) throw new Error('không đọc được trang playlist');
+  let json = m[1];
+  if(json[0] === "'")                   // bản trang di động: chuỗi được mã hóa \xHH
+    json = json.slice(1,-1).replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\\\/g, '\\');
+  return collect(JSON.parse(json), 'PLAYLIST');
+}
+async function playlistVideos(pid){
+  try{                                  // InnerTube cho tối đa khoảng 100 video
+    const v = collect(await browse({browseId:'VL' + pid}), 'VIDEO');
+    if(v.length) return v;
+  }catch(_){}                           // dự phòng RSS (chỉ khoảng 10–15 video)
+  return feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, 50);
+}
+
+async function loadChannelList(){
+  const id = chanSel.value, k = kind(), note = $('note'), my = ++listSeq, isPl = k === 'playlist';
+  note.textContent = '';
+  $('plBox').hidden = !isPl;
+  $('videoLbl').textContent = k === 'shorts' ? '🔸Shorts mới nhất của kênh' : isPl ? '🔸Video trong playlist' : '🔸Video mới nhất của kênh';
+  setMenu(videoSel, !id ? 'Chọn kênh trước' : isPl ? 'Chọn playlist trước' : 'Đang tìm ' + k + '…');
+  setMenu(plSel, id ? 'Đang tìm playlist…' : 'Chọn kênh trước');
+  if(!id) return;
   try{
-    let vids = cache.feed.get(id);
-    if(!vids){
-      const [list, shorts, longs] = await Promise.all([fetchLatest(id), idSet('UUSH', id), idSet('UULF', id)]);
-      vids = classify(list, shorts, longs); cache.feed.set(id, vids);
+    const key = k + ':' + id;
+    let items = cache.feed.get(key);
+    if(!items){
+      if(isPl) items = await channelPlaylists(id);
+      else{                             // UULF = chỉ video thường (16:9), UUSH = chỉ Shorts (9:16)
+        const pid = (k === 'shorts' ? 'UUSH' : 'UULF') + id.slice(2);
+        items = (await feedItems('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pid, pid, NVIDEO))
+          .map(v => ({...v, short: k === 'shorts'}));
+      }
+      if(items.length) cache.feed.set(key, items);
     }
-    videoSel.innerHTML = '<option value="">Chọn video…</option>' +
-      vids.map((v, index) => `<option value="${v.id}" data-short="${v.short === true ? 1 : v.short === false ? 0 : ''}">${index+1}🔸${esc(v.title)}</option>`).join('');
-    videoSel.disabled = false;
+    if(my !== listSeq) return;
+    if(!items.length){ setMenu(isPl ? plSel : videoSel, 'Kênh không có ' + k); return; }
+    if(!isPl){ fillVideos(items); return; }
+    plSel.innerHTML = '<option value="">Chọn playlist…</option>' +
+      items.map((p, i) => `<option value="${esc(p.id)}">${i+1}🔸${esc(p.title)}</option>`).join('');
+    plSel.disabled = false;
   }catch(e){
-    videoSel.innerHTML = '<option>Không tải được danh sách video</option>';
+    if(my !== listSeq) return;
+    setMenu(isPl ? plSel : videoSel, 'Không tải được ' + k);
+    note.textContent = 'Lỗi (hoặc kênh không có ' + k + '): ' + e.message;
+  }
+}
+chanSel.addEventListener('change', loadChannelList);
+document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', loadChannelList));
+
+plSel.addEventListener('change', async () => {
+  const pid = plSel.value, my = ++listSeq, note = $('note');
+  note.textContent = '';
+  if(!pid){ setMenu(videoSel, 'Chọn playlist trước'); return; }
+  setMenu(videoSel, 'Đang tải video của playlist…');
+  try{
+    const vids = cache.feed.get('pl:' + pid) || await playlistVideos(pid);
+    cache.feed.set('pl:' + pid, vids);
+    if(my === listSeq) fillVideos(vids);
+  }catch(e){
+    if(my !== listSeq) return;
+    setMenu(videoSel, 'Không tải được video');
     note.textContent = 'Lỗi: ' + e.message;
   }
 });
+
+/* ---------- Dán link video ---------- */
+function parseYtLink(text){
+  const m = text.trim().match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})(?![\w-])/i);
+  return m ? {id:m[1], short:/\/shorts\//i.test(text) ? true : undefined} : null;
+}
+const linkDlg = $('linkDlg'), linkUrl = $('linkUrl');
+function submitLink(){
+  const v = parseYtLink(linkUrl.value);
+  if(!v){ $('linkErr').textContent = 'Link không đúng. Hãy dán link của một video YouTube.'; return; }
+  linkDlg.close();
+  videoSel.value = '';                 // bỏ chọn trong menu để sau đó chọn lại được
+  playVideo(v.id, v.short);
+  loadSubtitles(v.id);
+}
+$('linkBtn').onclick = () => { linkUrl.value = ''; $('linkErr').textContent = ''; linkDlg.showModal(); linkUrl.focus(); };
+$('linkOk').onclick = submitLink;
+$('linkCancel').onclick = () => linkDlg.close();
+linkUrl.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); submitLink(); } });
 
 /* ---------- Video ---------- */
 window.onYouTubeIframeAPIReady = () => { apiReady = true; if(pending){ startPlayer(pending); pending = null; } };
