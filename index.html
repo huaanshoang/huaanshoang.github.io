@@ -611,6 +611,18 @@ async function fetchCaptions(videoId){
   throw new Error(diag.join('\n'));
 }
 
+function cleanText(t){                // bỏ ký hiệu vô nghĩa để không hiện và không bị đọc lên
+  return String(t)
+    .replace(/&(amp;)?(gt|lt);/gi, ' ')       // &gt; &lt; còn sót
+    .replace(/\[[^\]]*\]/g, ' ')              // [Music], [Applause], [âm nhạc]…
+    .replace(/>{2,}|<{2,}|[<>»«›‹♪♫♬♩*_~|^\\]+/g, ' ')
+    .replace(/(^|\s)[-–—]{1,}(?=\s|$)/g, ' ') // gạch đầu câu đứng riêng
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,.;:!?\-–—]+/, '')          // dấu câu thừa ở đầu dòng
+    .trim();
+}
+const hasWords = t => /[\p{L}\p{N}]/u.test(t);
+
 async function loadSubtitles(videoId){
   const my = ++token;
   aiReset(videoId);
@@ -621,7 +633,7 @@ async function loadSubtitles(videoId){
     let res = cache.subs.get(videoId) || loadSaved(videoId);
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
-    lines = res.lines;
+    lines = res.lines.map(l => ({...l, text:cleanText(l.text)})).filter(l => hasWords(l.text));
     $('subinfo').textContent = res.label;
     lines.forEach((l, i) => { ORIG[i] = wrapWords(l.text); });
     subsBox.innerHTML = lines.map((l,i) =>
@@ -697,7 +709,8 @@ async function prefetch(from){             // dịch trước 3 dòng song song,
 async function say(k){
   const my = lines, t = await tl(k);
   if(vmode !== 'vi' || my !== lines || k !== activeIdx) return;     // đã đổi chế độ / video / sang dòng khác
-  const u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN'; u.rate = vrate;
+  const text = cleanText(t); if(!hasWords(text)) return;            // lọc cả ký hiệu do bản dịch thêm vào
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'vi-VN'; u.rate = vrate;
   const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('vi')); if(v) u.voice = v;
   u.onend = u.onerror = () => act.delete(u); act.add(u); speechSynthesis.speak(u);
 }
