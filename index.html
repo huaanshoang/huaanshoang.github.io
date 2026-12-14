@@ -98,6 +98,8 @@ section:last-of-type{margin-bottom:20px}
 #kindBar{display:flex; flex-wrap:wrap; justify-content:space-around; margin:0 0 6px}
 #kindBar label{display:flex; align-items:center; gap:6px; margin:0; min-height:36px; font-size:.95rem; color:var(--ink)}
 #kindBar input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
+#linkKind{display:flex; gap:24px; margin-bottom:8px}
+#linkKind label{display:flex; align-items:center; gap:6px; margin:0}
 </style>
 </head>
 <body>
@@ -145,7 +147,11 @@ section:last-of-type{margin-bottom:20px}
 
 <!-- Popup dán link -->
 <dialog id="linkDlg">
-  <label for="linkUrl">Dán link video YouTube</label>
+  <div id="linkKind" role="radiogroup" aria-label="Loại link">
+    <label><input type="radio" name="linktype" value="video" checked> video</label>
+    <label><input type="radio" name="linktype" value="channel"> channel</label>
+  </div>
+  <label for="linkUrl" id="linkLbl">Dán link video YouTube</label>
   <input id="linkUrl" type="url" placeholder="https://youtu.be/..." autocomplete="off">
   <p class="note" id="linkErr" role="alert"></p>
   <div class="btns">
@@ -444,7 +450,52 @@ function parseYtLink(text){
   return m ? {id:m[1], short:/\/shorts\//i.test(text) ? true : undefined} : null;
 }
 const linkDlg = $('linkDlg'), linkUrl = $('linkUrl');
+// nhận link kênh (/@tên, /channel/UC…, /c/…, /user/…), @tên hoặc mã UC…
+function parseChannel(text){
+  const t = text.trim();
+  let m = t.match(/youtube\.com\/(@[^\/?#\s]+|(?:channel|c|user)\/[^\/?#\s]+)/i);
+  if(m) return 'https://www.youtube.com/' + m[1];
+  if(/^@[^\/?#\s]+$/.test(t)) return 'https://www.youtube.com/' + encodeURI(t);
+  return /^UC[\w-]{22}$/.test(t) ? 'https://www.youtube.com/channel/' + t : null;
+}
+async function channelOfVideo(id){        // hỏi oEmbed: video này thuộc kênh nào
+  const q = 'format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  try{
+    const j = await (await fetch('https://noembed.com/embed?' + q)).json();
+    if(j.author_url) return j.author_url;
+  }catch(_){}
+  const t = await viaProxy('https://www.youtube.com/oembed?' + q, undefined, x => x.includes('author_url'));
+  return JSON.parse(t).author_url;
+}
+const linkType = () => document.querySelector('input[name="linktype"]:checked').value;
+document.querySelectorAll('input[name="linktype"]').forEach(r => r.addEventListener('change', () => {
+  const ch = linkType() === 'channel';
+  $('linkLbl').textContent = ch ? 'Dán link video để mở kênh của video đó' : 'Dán link video YouTube';
+  $('linkErr').textContent = '';
+}));
+async function openFoundChannel(video, direct){
+  const note = $('note'), w = window.open('', '_blank');   // mở tab ngay lúc bấm OK để không bị chặn
+  if(w) w.opener = null;
+  note.textContent = 'Đang tìm kênh…';
+  try{
+    const url = direct || await channelOfVideo(video.id);
+    if(!/^https:\/\/(www\.)?youtube\.com\//.test(url)) throw new Error('địa chỉ kênh không hợp lệ');
+    if(w) w.location.href = url;
+    note.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--accent)">Mở kênh trên YouTube</a> (bấm vào đây nếu kênh chưa tự mở)`;
+  }catch(e){
+    if(w) w.close();
+    note.textContent = 'Không tìm được kênh của video này: ' + e.message;
+  }
+}
 function submitLink(){
+  if(linkType() === 'channel'){
+    const video = parseYtLink(linkUrl.value), direct = video ? null : parseChannel(linkUrl.value);
+    if(!video && !direct){ $('linkErr').textContent = 'Hãy dán link của một video (hoặc link kênh, @tên kênh).'; return; }
+    linkDlg.close();
+    try{ player.pauseVideo(); }catch(_){}
+    openFoundChannel(video, direct);
+    return;
+  }
   const v = parseYtLink(linkUrl.value);
   if(!v){ $('linkErr').textContent = 'Link không đúng. Hãy dán link của một video YouTube.'; return; }
   linkDlg.close();
