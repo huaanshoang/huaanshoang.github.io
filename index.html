@@ -783,8 +783,18 @@ function remember(q, t){
 function vi(q){                        // Anh→Việt: Google Cloud Translation (qua WORKER), MyMemory dự phòng
   return TC[q] || (TC[q] = (async () => {
     if(SAVED[q]) return SAVED[q];
-    try{ const j = await J(WORKER + '?tr=' + encodeURIComponent(q), 6000);
-         if(j.t){ remember(q, j.t); return j.t; } }catch(_){}
+    try{                                 // bản chính thức; lỗi thì ghi rõ lý do cạnh chữ "Phụ đề"
+      const r = await fetch(WORKER + '?tr=' + encodeURIComponent(q));
+      const j = await r.json();
+      if(j.t){ remember(q, j.t); return j.t; }
+      throw new Error(j.error || 'HTTP ' + r.status);
+    }catch(e){
+      const info = $('subinfo');
+      if(!info.textContent.includes('Dịch chính thức lỗi')) info.textContent += ' · Dịch chính thức lỗi: ' + e.message;
+    }
+    try{ const j = await J('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=' + encodeURIComponent(q), 6000);
+         const t = (j[0] || []).map(x => x[0]).join('');
+         if(t) return t; }catch(_){}
     try{ const j = await J('https://api.mymemory.translated.net/get?langpair=en|vi&q=' + encodeURIComponent(q), 6000);
          const t = j.responseData && j.responseData.translatedText;
          if(t && +j.responseStatus === 200 && !/MYMEMORY WARNING/i.test(t)) return t; }catch(_){}
