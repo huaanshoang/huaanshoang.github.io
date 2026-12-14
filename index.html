@@ -494,12 +494,17 @@ function playVideo(id, hint){
 function startPlayer(id){
   if(!apiReady){ pending = id; return; }
   if(player && player.loadVideoById){ player.loadVideoById(id); return; }
+  const noCC = () => {                       // tắt phụ đề (CC) của YouTube trong khung video
+    try{ player.unloadModule('captions'); player.unloadModule('cc'); }catch(_){}
+  };
   player = new YT.Player('player', {
     videoId: id,
     playerVars: {playsinline:1, rel:0, modestbranding:1, cc_load_policy:0},
     events: {
       onReady: () => { if(vmode === 'vi'){ try{ player.mute(); }catch(_){} } },
+      onApiChange: noCC,                       // YouTube vừa nạp mô-đun phụ đề
       onStateChange: e => {
+        if(e.data === 1) noCC();
         if([1,3,5].includes(e.data)) hidePoster();
         if(vmode !== 'vi' || ov) return;                 // đang tra từ (ov = hộp thoại mở): không dừng/tiếp tục giọng đọc
         if(e.data === 1) speechSynthesis.resume(); else if(e.data === 2) speechSynthesis.pause();   // video chạy/dừng thì giọng đọc theo
