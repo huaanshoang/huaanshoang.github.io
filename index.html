@@ -8,7 +8,7 @@
 <style>
 :root{
   --short-h:440px;   /* chiều cao tối đa của khung Shorts (9:16) */
-  --bg:#eef1ec; --ink:#1b2a2f; --muted:#5d6b6f; --card:#fbfcfa; --line:#d3dad4;
+  /*--bg:#eef1ec;*/--bg:#5d6b6f; --ink:#1b2a2f; --muted:#5d6b6f; /*--card:#fbfcfa*/--card:#d9dfb5; --line:#d3dad4;
   --accent:#0f6b63; --mark:#ffe08a; --err:#b3261e;
   color-scheme:light;
 }
@@ -17,12 +17,14 @@
         --accent:#5fd1c4; --mark:#5a4a12; --err:#ff8a80; color-scheme:dark;}
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;}
 body{
   background:var(--bg); color:var(--ink);
   font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   max-width:720px; margin:0 auto;
+    background-image: linear-gradient(-90deg, #71722b, #a1a33f); 
+
 }
 h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 14px 10px}
 /* Khung video: ngang 16:9 (rộng tối đa 720px) hoặc dọc 9:16 của Shorts (cao tối đa --short-h), tự đổi theo video */
@@ -30,7 +32,7 @@ h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 1
 .video:not(.vert){position:sticky; top:env(safe-area-inset-top,0); z-index:5}   /* video ngang dính trên cùng khi cuộn; Shorts thì không */
 #v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden}
 .video.vert #v{aspect-ratio:9/16; width:min(100%, calc(var(--short-h) * 9 / 16))}
-#v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0}
+#v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0;background: rgba(0,0,0,.72);}
 .poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; background:#000}
 .ph{position:absolute; inset:0; z-index:2; display:grid; place-items:end center; pointer-events:none;
     color:#fff; font-size:.95rem; text-align:center; padding:0 12px 10px;
@@ -100,6 +102,49 @@ section:last-of-type{margin-bottom:20px}
 #kindBar input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
 #linkKind{display:flex; gap:24px; margin-bottom:8px}
 #linkKind label{display:flex; align-items:center; gap:6px; margin:0}
+
+.buttonD{
+color:whitesmoke;
+background: linear-gradient(to bottom, #247b27 0%, #014f05 100%); /* Màu gradient 3D */
+border: none;
+border-radius: 8px;
+cursor: pointer;
+box-shadow: 0px 5px 0px #1B5E20; /* Đổ bóng để tạo hiệu ứng nổi */
+transition: all 0.2s ease-in-out;
+width: 100%; 
+
+display: block;
+margin-left: auto;
+margin-right: auto; /* hoặc margin: 0 auto; */
+font-size: 1.1rem;
+
+}
+#chanSel {
+width: 100%; 
+display: block;
+margin-left: auto;
+margin-right: auto; /* hoặc margin: 0 auto; */
+font-size: 1.1rem;
+background: transparent;
+color:rgb(133, 133, 224);
+background-color : transparent;
+border: none;
+
+}
+#videoSel {
+width: 100%; 
+display: block;
+margin-left: auto;
+margin-right: auto; /* hoặc margin: 0 auto; */
+font-size: 1.1rem;
+background: transparent;
+color:rgb(169, 120, 36);
+background-color : transparent;
+border: none;
+
+}
+
+
 </style>
 </head>
 <body>
@@ -131,17 +176,19 @@ section:last-of-type{margin-bottom:20px}
 </section>
 
 <!-- Phần 3: 5 video mới nhất -->
- <br><br>
+<br><br>
 <section>
   <button id="linkBtn" type="button">🔗 Dán link YouTube</button>
   <label for="videoSel" id="videoLbl">🔸Video mới nhất của kênh</label>
-  <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
+  <!--<select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>-->
+  <button class="buttonD"><select id="videoSel"><option>Đang tải danh sách kênh…</option></select> </button>
+
   <p class="note" id="note" role="status"></p>
 </section>
 
 <!-- Menu playlist: chỉ hiện khi chọn nút radio "playlist" -->
 <section id="plBox" hidden>
-  <label for="plSel"> ◈ Playlist của kênh</label>
+  <label for="plSel">◈ Playlist của kênh</label>
   <select id="plSel" disabled><option>Chọn kênh trước</option></select>
 </section>
 
@@ -180,7 +227,9 @@ section:last-of-type{margin-bottom:20px}
     <label><input type="radio" name="kind" value="playlist"> playlist</label>
     <label><input type="radio" name="kind" value="xem"> xem kênh</label>
   </div>
-  <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
+  <!--<select id="chanSel"><option>Đang tải danh sách kênh…</option></select>-->
+  <button class="buttonD"><select id="chanSel"><option>Đang tải danh sách kênh…</option></select> </button>
+
 </section>
 
 <!-- Phần 5: học với AI Groq -->
@@ -693,6 +742,10 @@ async function loadSubtitles(videoId){
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
     lines = res.lines.map(l => ({...l, text:cleanText(l.text)})).filter(l => hasWords(l.text));
+    
+    console.log('Sub:',lines)
+
+
     $('subinfo').textContent = res.label;
     lines.forEach((l, i) => { ORIG[i] = wrapWords(l.text); });
     subsBox.innerHTML = lines.map((l,i) =>
