@@ -141,7 +141,7 @@ section:last-of-type{margin-bottom:20px}
 
 <!-- Menu playlist: chỉ hiện khi chọn nút radio "playlist" -->
 <section id="plBox" hidden>
-  <label for="plSel">🔸Playlist của kênh</label>
+  <label for="plSel"> ◈ Playlist của kênh</label>
   <select id="plSel" disabled><option>Chọn kênh trước</option></select>
 </section>
 
@@ -417,7 +417,7 @@ async function loadChannelList(e){
     if(!items.length){ setMenu(isPl ? plSel : videoSel, 'Kênh không có ' + k); return; }
     if(!isPl){ fillVideos(items); return; }
     plSel.innerHTML = '<option value="">Chọn playlist…</option>' +
-      items.map((p, i) => `<option value="${esc(p.id)}">${i+1}🔸${esc(p.title)}</option>`).join('');
+      items.map((p, i) => `<option value="${esc(p.id)}">${i+1} ◈ ${esc(p.title)}</option>`).join('');
     plSel.disabled = false;
   }catch(e){
     if(my !== listSeq) return;
