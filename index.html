@@ -3,148 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13222a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Học tiếng Anh qua Youtube</title>
 <style>
 :root{
   --short-h:440px;   /* chiều cao tối đa của khung Shorts (9:16) */
-  /*--bg:#eef1ec;*/--bg:#5d6b6f; --ink:#1b2a2f; --muted:#5d6b6f; /*--card:#fbfcfa*/--card:#d9dfb5; --line:#d3dad4;
-  --accent:#0f6b63; --mark:#ffe08a; --err:#b3261e;
+  /* Sáng: xám xanh nhạt + vàng đồng làm điểm nhấn */
+  --bg:#eef2f3; --ink:#14262e; --muted:#5b7078; --card:#ffffff; --line:#cfdadd;
+  --accent:#8a6a1f; --on-accent:#ffffff; --mark:#f6e7b4; --err:#b3261e;
+  --radius:14px; --ctrl-h:50px; --pad-x:16px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#121a1c; --ink:#e6ece8; --muted:#97a6a4; --card:#1a2527; --line:#2c3b3d;
-        --accent:#5fd1c4; --mark:#5a4a12; --err:#ff8a80; color-scheme:dark;}
+  :root{
+    /* Tối: xanh đá đậm + vàng cát */
+    --bg:#13222a; --ink:#e9eff1; --muted:#8da5ae; --card:#1c313b; --line:#31505e;
+    --accent:#d8b56d; --on-accent:#2a2010; --mark:#3b3822; --err:#ff8f85;
+    color-scheme:dark;
+  }
 }
-*{box-sizing:border-box}
-html,body{margin:0;}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{background:var(--bg); -webkit-text-size-adjust:100%}   /* phủ cả vùng kéo nảy và thanh hệ thống */
+html,body{margin:0}
 body{
   background:var(--bg); color:var(--ink);
-  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left);
   max-width:720px; margin:0 auto;
-    background-image: linear-gradient(-90deg, #71722b, #a1a33f); 
-
 }
+body > br{display:none}   /* khoảng cách giữa các khối do margin của section quyết định */
 h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 14px 10px}
-/* Khung video: ngang 16:9 (rộng tối đa 720px) hoặc dọc 9:16 của Shorts (cao tối đa --short-h), tự đổi theo video */
-.video{padding:8px 12px 6px; background:var(--bg)}
+
+/* ---------- Khung video ---------- */
+/* ngang 16:9 (rộng tối đa 720px) hoặc dọc 9:16 của Shorts (cao tối đa --short-h), tự đổi theo video */
+.video{padding:12px var(--pad-x) 8px; background:var(--bg)}
 .video:not(.vert){position:sticky; top:env(safe-area-inset-top,0); z-index:5}   /* video ngang dính trên cùng khi cuộn; Shorts thì không */
-#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden}
+#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:20px; overflow:hidden}
 .video.vert #v{aspect-ratio:9/16; width:min(100%, calc(var(--short-h) * 9 / 16))}
-#v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0;background: rgba(0,0,0,.72);}
+#v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0}
 .poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; background:#000}
 .ph{position:absolute; inset:0; z-index:2; display:grid; place-items:end center; pointer-events:none;
-    color:#fff; font-size:.95rem; text-align:center; padding:0 12px 10px;
-    background:linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.72))}
-section{margin:12px 12px 0}
-.sub{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
-.sub-head{display:flex; align-items:center; justify-content:space-between; padding:8px 8px 8px 12px; border-bottom:1px solid var(--line)}
+    color:#fff; font-size:.9rem; line-height:1.45; text-align:center; padding:0 16px 14px;
+    background:linear-gradient(to bottom, transparent 50%, rgba(8,16,20,.85))}
+
+/* ---------- Bố cục chung ---------- */
+section{margin:18px var(--pad-x) 0}
+section:last-of-type{margin-bottom:24px}
+label{display:block; font-size:.8rem; font-weight:600; letter-spacing:.02em; color:var(--muted); margin:0 0 8px 2px}
+
+/* Nút chung */
+button{font:inherit; border:1px solid var(--line); background:transparent; color:var(--accent); border-radius:10px; padding:6px 12px; min-height:36px; cursor:pointer; transition:background .15s}
+button:active{background:var(--line)}
+
+/* Ô chọn */
+select{
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:var(--ctrl-h); font-size:16px; /* 16px để iPhone không tự phóng to */
+  padding:0 44px 0 18px; color:var(--ink); background-color:var(--card);
+  border:1px solid var(--line); border-radius:var(--radius); outline:none;
+  text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%238da5ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 18px center;
+}
+select:focus{border-color:var(--accent)}
+select:disabled{opacity:.6}
+.note{margin:8px 2px 0; font-size:.8rem; color:var(--err); word-break:break-word}
+.note:empty{display:none}
+#frameSel{display:none}   /* Ẩn hẳn và không chiếm chỗ */
+
+/* ---------- Phụ đề ---------- */
+.sub{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.sub-head{display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:var(--ctrl-h); padding:6px 10px 6px 16px; border-bottom:1px solid var(--line)}
 .sub-head b{font-size:.95rem}
-#subBtn{border:0; padding:6px 0; color:inherit}
+#subBtn{border:0; padding:6px 0; color:var(--ink); background:transparent}
 .sub.off .sub-head > :not(:first-child), .sub.off #subs{display:none !important}
 .sub.off .sub-head{border-bottom:0}
 .sub-head small{color:var(--muted); margin-left:6px}
-button{font:inherit; border:1px solid var(--line); background:transparent; color:var(--accent); border-radius:8px; padding:6px 12px; min-height:36px}
-button:active{background:var(--line)}
 #subs{height:132px; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative; transition:height .25s ease}
 #subs.open{height:52vh}
-.line{display:flex; gap:10px; padding:7px 12px; font:1.05rem/1.4 Georgia,"Times New Roman",serif; cursor:pointer}
+.line{display:flex; gap:10px; padding:8px 16px; font:1.05rem/1.45 Georgia,"Times New Roman",serif; cursor:pointer}
 .line time{flex:none; width:3em; font:.78rem/1.9 -apple-system,sans-serif; color:var(--accent); text-decoration:underline dotted; cursor:pointer}
+.line.on{background:var(--mark)}
 .w{border-radius:3px; cursor:pointer}
-.w.sel{background:var(--accent); color:#fff}
-@media (hover:hover){.w:hover{background:var(--accent); color:#fff}}
+.w.sel{background:var(--accent); color:var(--on-accent)}
+@media (hover:hover){.w:hover{background:var(--accent); color:var(--on-accent)}}
 .vibar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; padding:6px 8px; border-bottom:1px solid var(--line)}
 #lang span{opacity:.55}#lang span.on{opacity:1; font-weight:700; text-decoration:underline}
 #spd{display:flex; align-items:center; gap:6px}#spd button{padding:6px 12px}#rv{min-width:3.2em; text-align:center}
-.line.on{background:var(--mark)}
-.msg{padding:14px 12px; color:var(--muted); word-break:break-word; white-space:pre-line}
+.msg{padding:14px 16px; color:var(--muted); font-size:.95rem; word-break:break-word; white-space:pre-line}
 .msg.err{color:var(--err)}
-label{display:block; font-size:.85rem; color:var(--muted); margin:0 0 4px 2px}
-select{
-  width:100%; font-size:16px; /* 16px để iPhone không tự phóng to */
-  padding:11px 12px; color:var(--ink); background:var(--card);
-  border:1px solid var(--line); border-radius:10px; min-height:44px;
-}
-select:disabled{opacity:.6}
-.note{margin:6px 2px 0; font-size:.8rem; color:var(--err); word-break:break-word}
-.note:empty{display:none}
-section:last-of-type{margin-bottom:20px}
-@media (prefers-reduced-motion:reduce){#subs{transition:none}}
-#frameSel {
-  display: none; /* Ẩn hẳn và không chiếm chỗ */
-}
+@media (prefers-reduced-motion:reduce){#subs,button{transition:none}}
 
-/* Học với AI Groq */
-#aiBar{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
-#aiBar button{padding:8px 2px; font-size:.85rem; min-height:44px}
-#aiBar button.on{background:var(--accent); color:var(--card); border-color:var(--accent)}
-#aiPanel{margin-top:10px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow-wrap:break-word}
+/* ---------- Dán link Youtube ---------- */
+#linkBtn{width:100%; height:var(--ctrl-h); margin-bottom:18px; background:var(--card); color:var(--ink); border-radius:var(--radius); font-size:1rem}
+#linkDlg{width:min(460px,92vw); padding:20px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--ink)}
+#linkDlg::backdrop{background:rgba(0,0,0,.55)}
+#linkUrl{width:100%; height:var(--ctrl-h); font-size:16px; padding:0 18px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); outline:none}
+#linkUrl:focus{border-color:var(--accent)}
+#linkDlg .btns{display:flex; gap:10px; justify-content:flex-end; margin-top:14px}
+#linkDlg .btns button{min-width:90px}
+#linkKind{display:flex; gap:24px; margin-bottom:12px}
+#linkKind label{display:flex; align-items:center; gap:6px; margin:0; font-size:.95rem; font-weight:400; color:var(--ink)}
+#linkKind input{accent-color:var(--accent)}
+
+/* ---------- Kênh: thanh loại nội dung nhỏ, phụ cho menu chọn kênh, sát biên phải ---------- */
+#kindBar{display:flex; width:fit-content; margin:0 0 6px auto; padding:2px; gap:2px; border:1px solid var(--line); border-radius:10px}
+#kindBar label{position:relative; display:grid; place-items:center; height:28px; padding:0 12px; margin:0; border-radius:8px;
+  font-size:12px; font-weight:400; letter-spacing:0; color:var(--muted); cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
+#kindBar input{position:absolute; opacity:0; width:0; height:0; margin:0; pointer-events:none}
+#kindBar label:has(input:checked){background:var(--line); color:var(--accent); font-weight:600}
+#kindBar label:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:1px}
+
+/* ---------- Học với AI Groq ---------- */
+#aiBar{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+#aiBar button{padding:0 2px; font-size:.875rem; font-weight:500; height:46px; color:var(--ink); border-radius:var(--radius)}
+#aiBar button.on{background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:600}
+#aiPanel{margin-top:12px; padding:14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow-wrap:break-word}
 #aiPanel:empty{display:none}
 #aiPanel h3{font-size:.95rem; margin:8px 0 4px}
 #aiPanel p{margin:6px 0}
 #aiPanel audio{width:100%; margin-top:6px}
-#aiPanel textarea{width:100%; font:16px/1.4 inherit; font-family:inherit; margin:6px 0; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink)}
+#aiPanel textarea{width:100%; font-size:16px; line-height:1.4; font-family:inherit; margin:6px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink)}
 #aiPanel button:disabled{opacity:.45}
 .airow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
 .aiq{font:700 1.15rem/1.4 Georgia,serif}
 .ainote{color:var(--muted); font-size:.9rem}
-
-/* Dán link Youtube + loại nội dung của kênh */
-#linkBtn{width:100%; min-height:44px; margin-bottom:12px; background:var(--card)}
-#linkDlg{width:min(460px,92vw); padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink)}
-#linkDlg::backdrop{background:rgba(0,0,0,.55)}
-#linkUrl{width:100%; font-size:16px; padding:11px 12px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px}
-#linkDlg .btns{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
-#linkDlg .btns button{min-width:90px}
-#kindBar{display:flex; flex-wrap:wrap; justify-content:space-around; margin:0 0 6px}
-#kindBar label{display:flex; align-items:center; gap:6px; margin:0; min-height:36px; font-size:.95rem; color:var(--ink)}
-#kindBar input{width:18px; height:18px; margin:0; accent-color:var(--accent)}
-#linkKind{display:flex; gap:24px; margin-bottom:8px}
-#linkKind label{display:flex; align-items:center; gap:6px; margin:0}
-
-.buttonD{
-color:whitesmoke;
-background: linear-gradient(to bottom, #247b27 0%, #014f05 100%); /* Màu gradient 3D */
-border: none;
-border-radius: 8px;
-cursor: pointer;
-box-shadow: 0px 5px 0px #1B5E20; /* Đổ bóng để tạo hiệu ứng nổi */
-transition: all 0.2s ease-in-out;
-width: 100%; 
-
-display: block;
-margin-left: auto;
-margin-right: auto; /* hoặc margin: 0 auto; */
-font-size: 1.1rem;
-
-}
-#chanSel {
-width: 100%; 
-display: block;
-margin-left: auto;
-margin-right: auto; /* hoặc margin: 0 auto; */
-font-size: 1.1rem;
-background: transparent;
-color:rgb(133, 133, 224);
-background-color : transparent;
-border: none;
-
-}
-#videoSel {
-width: 100%; 
-display: block;
-margin-left: auto;
-margin-right: auto; /* hoặc margin: 0 auto; */
-font-size: 1.1rem;
-background: transparent;
-color:rgb(169, 120, 36);
-background-color : transparent;
-border: none;
-
-}
-
-
 </style>
 </head>
 <body>
@@ -176,19 +162,17 @@ border: none;
 </section>
 
 <!-- Phần 3: 5 video mới nhất -->
-<br><br>
+ <br><br>
 <section>
   <button id="linkBtn" type="button">🔗 Dán link YouTube</button>
   <label for="videoSel" id="videoLbl">🔸Video mới nhất của kênh</label>
-  <!--<select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>-->
-  <button class="buttonD"><select id="videoSel"><option>Đang tải danh sách kênh…</option></select> </button>
-
+  <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
   <p class="note" id="note" role="status"></p>
 </section>
 
 <!-- Menu playlist: chỉ hiện khi chọn nút radio "playlist" -->
 <section id="plBox" hidden>
-  <label for="plSel">◈ Playlist của kênh</label>
+  <label for="plSel">🔸Playlist của kênh</label>
   <select id="plSel" disabled><option>Chọn kênh trước</option></select>
 </section>
 
@@ -227,9 +211,7 @@ border: none;
     <label><input type="radio" name="kind" value="playlist"> playlist</label>
     <label><input type="radio" name="kind" value="xem"> xem kênh</label>
   </div>
-  <!--<select id="chanSel"><option>Đang tải danh sách kênh…</option></select>-->
-  <button class="buttonD"><select id="chanSel"><option>Đang tải danh sách kênh…</option></select> </button>
-
+  <select id="chanSel"><option>Đang tải danh sách kênh…</option></select>
 </section>
 
 <!-- Phần 5: học với AI Groq -->
@@ -466,7 +448,7 @@ async function loadChannelList(e){
     if(!items.length){ setMenu(isPl ? plSel : videoSel, 'Kênh không có ' + k); return; }
     if(!isPl){ fillVideos(items); return; }
     plSel.innerHTML = '<option value="">Chọn playlist…</option>' +
-      items.map((p, i) => `<option value="${esc(p.id)}">${i+1} ◈ ${esc(p.title)}</option>`).join('');
+      items.map((p, i) => `<option value="${esc(p.id)}">${i+1}🔸${esc(p.title)}</option>`).join('');
     plSel.disabled = false;
   }catch(e){
     if(my !== listSeq) return;
@@ -742,10 +724,6 @@ async function loadSubtitles(videoId){
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
     lines = res.lines.map(l => ({...l, text:cleanText(l.text)})).filter(l => hasWords(l.text));
-    
-    console.log('Sub:',lines)
-
-
     $('subinfo').textContent = res.label;
     lines.forEach((l, i) => { ORIG[i] = wrapWords(l.text); });
     subsBox.innerHTML = lines.map((l,i) =>
