@@ -44,15 +44,6 @@ body{
   padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left);
   max-width:720px; margin:0 auto;
 }
-/*  body{
-  /*background:var(--bg); color:var(--ink);*/
-  background-image: linear-gradient(30deg, #84aff0, #a4a6a8, #a4a6a8, #5687b4); 
-
-  font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 12px) env(safe-area-inset-left);
-  max-width:720px; margin:0 auto;
-}*/
 body > br{display:none}   /* khoảng cách giữa các khối do margin của section quyết định */
 h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 14px 10px}
 
@@ -199,14 +190,14 @@ body{max-width:720px; margin:0 auto}
  <br><br>
 <section>
   <button id="linkBtn" type="button">🔗 Dán link YouTube</button>
-  <label for="videoSel" id="videoLbl">🔸Video mới nhất của kênh</label>
+  <label for="videoSel" id="videoLbl">🔶 Video mới nhất của kênh</label>
   <select id="videoSel" disabled><option>Chọn video... (sau khi đã chọn kênh bên dưới)</option></select>
   <p class="note" id="note" role="status"></p>
 </section>
 
 <!-- Menu playlist: chỉ hiện khi chọn nút radio "playlist" -->
 <section id="plBox" hidden>
-  <label for="plSel">🔸Playlist của kênh</label>
+  <label for="plSel">◈ Playlist của kênh</label>
   <select id="plSel" disabled><option>Chọn kênh trước</option></select>
 </section>
 
@@ -482,7 +473,7 @@ async function loadChannelList(e){
     if(!items.length){ setMenu(isPl ? plSel : videoSel, 'Kênh không có ' + k); return; }
     if(!isPl){ fillVideos(items); return; }
     plSel.innerHTML = '<option value="">Chọn playlist…</option>' +
-      items.map((p, i) => `<option value="${esc(p.id)}">${i+1}🔸${esc(p.title)}</option>`).join('');
+      items.map((p, i) => `<option value="${esc(p.id)}">${i+1} ◈ ${esc(p.title)}</option>`).join('');
     plSel.disabled = false;
   }catch(e){
     if(my !== listSeq) return;
