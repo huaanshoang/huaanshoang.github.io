@@ -152,6 +152,16 @@ select:disabled{opacity:.6}
 .airow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
 .aiq{font:700 1.15rem/1.4 Georgia,serif}
 .ainote{color:var(--muted); font-size:.9rem}
+/* Nút và menu tối hơn một chút (chế độ sáng) */
+@media (prefers-color-scheme:light){
+  select, #linkBtn, #aiBar button:not(.on), #kindBar{
+    background-color:#c5d0d6;
+    border-color:#9fb0b8;
+    color:var(--ink);
+  }
+  #kindBar label{color:var(--ink)}
+  #kindBar label:has(input:checked){background:#14262e; color:#fff}
+}
 </style>
 </head>
 <body>
