@@ -11,7 +11,7 @@
 :root{
   --short-h:440px;   /* chiều cao tối đa của khung Shorts (9:16) */
   /* Sáng: xám xanh nhạt + vàng đồng làm điểm nhấn */
-  --bg:#eef2f3; --ink:#14262e; --muted:#5b7078; --card:#ffffff; --line:#cfdadd;
+  --bg:#eef2f3; --ink:#14262e; --muted:#5b7078; --card:#DCDCDC; --line:#cfdadd;
   --accent:#8a6a1f; --on-accent:#ffffff; --mark:#f6e7b4; --err:#b3261e;
   --radius:14px; --ctrl-h:50px; --pad-x:16px;
   color-scheme:light;
@@ -49,12 +49,12 @@ h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 1
 
 /* ---------- Khung video ---------- */
 /* ngang 16:9 (rộng tối đa 720px) hoặc dọc 9:16 của Shorts (cao tối đa --short-h), tự đổi theo video */
-.video{padding:12px var(--pad-x) 8px; background:black; -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px)}
+.video{padding:0; background:black; -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px)}
   
  /* .video{padding:12px var(--pad-x) 8px; background:var(--bg)}*/
 
 .video:not(.vert){position:sticky; top:env(safe-area-inset-top,0); z-index:5}   /* video ngang dính trên cùng khi cuộn; Shorts thì không */
-#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:20px; overflow:hidden}
+#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:0; overflow:hidden}
 .video.vert #v{aspect-ratio:9/16; width:min(100%, calc(var(--short-h) * 9 / 16))}
 #v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0}
 .poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; background:#000}
@@ -703,6 +703,27 @@ function loadSaved(id){
 function saveSub(id, res){
   try{ localStorage.setItem('sub_' + id, JSON.stringify(res)); }catch(_){}
 }
+/* ---------- Phụ đề + bản dịch có sẵn trên GitHub: Sub/<videoId>.json ---------- */
+// 'Sub/' dùng khi index.html và thư mục Sub nằm cùng một chỗ (vd. GitHub Pages).
+// Nếu khác chỗ, đổi thành: 'https://raw.githubusercontent.com/TEN_BAN/TEN_REPO/main/Sub/'
+const SUB_BASE = 'Sub/';
+const isViet = arr => /[ăđơưạ-ỹ]/i.test(arr.join(' '));
+
+async function captionsGithub(videoId){
+  try{
+    const r = await fetch(SUB_BASE + videoId + '.json', {cache:'no-store', signal:AbortSignal.timeout(8000)});
+    if(!r.ok) return null;                       // chưa có file cho video này
+    let list = (await r.json()).map(x => ({t:+x.start, text:String(x.text || ''), vi:String(x.textdich || '')}));
+    // Video nói tiếng Việt: text là tiếng Việt, textdich là tiếng Anh -> đảo lại cho đúng nút EN/VI
+    if(isViet(list.map(l => l.text)) && !isViet(list.map(l => l.vi)))
+      list = list.map(l => ({t:l.t, text:l.vi || l.text, vi:l.text}));
+    else if(!isViet(list.map(l => l.vi)))
+      list = list.map(l => ({t:l.t, text:l.text}));   // bản dịch không phải tiếng Việt: để trang tự dịch
+    list = list.filter(l => Number.isFinite(l.t) && l.text).sort((a, b) => a.t - b.t);
+    return list.length ? {label:' · từ GitHub', lines:list} : null;
+  }catch(_){ return null; }                      // lỗi mạng / file hỏng: lấy theo cách cũ
+}
+
 /* Thứ tự: SUPADATA -> Worker cũ -> lấy từ trình duyệt qua proxy */
 async function fetchCaptions(videoId){
   const diag = [];
@@ -745,14 +766,18 @@ async function loadSubtitles(videoId){
   stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
   subsBox.innerHTML = '<div class="msg">Đang tải phụ đề…</div>';
   try{
-    let res = cache.subs.get(videoId) || loadSaved(videoId);
+    let res = await captionsGithub(videoId) || cache.subs.get(videoId) || loadSaved(videoId);
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
     lines = res.lines.map(l => ({...l, text:cleanText(l.text)})).filter(l => hasWords(l.text));
     $('subinfo').textContent = res.label;
-    lines.forEach((l, i) => { ORIG[i] = wrapWords(l.text); });
+    lines.forEach((l, i) => {
+      ORIG[i] = wrapWords(l.text);
+      if(l.vi){ VT[i] = l.vi; TP[i] = Promise.resolve(l.vi); }   // đã có bản dịch: không gọi dịch nữa
+    });
     subsBox.innerHTML = lines.map((l,i) =>
       `<div class="line" data-i="${i}"><time>${fmt(l.t)}</time><span class="tx">${ORIG[i]}</span></div>`).join('');
+    lines.forEach((_, i) => paint(i));    // hiện ngay chữ Việt có sẵn nếu đang bật
     if(vmode === 'vi') prefetch(0);       // đang ở chế độ VI: dịch trước toàn bộ phụ đề
   }catch(e){
     if(my !== token) return;
