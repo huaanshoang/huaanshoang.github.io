@@ -1,0 +1,957 @@
+[
+    {
+        "start": 0.56,
+        "text": "George, wake up.",
+        "textdich": "George, dậy đi."
+    },
+    {
+        "start": 3.36,
+        "text": "Five more minutes.",
+        "textdich": "5 phút nữa."
+    },
+    {
+        "start": 4.52,
+        "text": "Five more minutes? You have been",
+        "textdich": "5 phút nữa?"
+    },
+    {
+        "start": 6.28,
+        "text": "sleeping for hours.",
+        "textdich": "Ngủ hàng giờ liền."
+    },
+    {
+        "start": 8.28,
+        "text": "Please, let me sleep.",
+        "textdich": "Làm ơn, hãy để tôi ngủ."
+    },
+    {
+        "start": 10.32,
+        "text": "George, get up. It's already morning.",
+        "textdich": "George, dậy đi, đã sáng rồi."
+    },
+    {
+        "start": 13.24,
+        "text": "I'm listening. I'm listening.",
+        "textdich": "Tôi đang nghe đây."
+    },
+    {
+        "start": 16.72,
+        "text": "No, you're not. Your eyes are closed.",
+        "textdich": "Không, không đâu, nhắm mắt lại rồi."
+    },
+    {
+        "start": 19.96,
+        "text": "What a lazy man.",
+        "textdich": "Đúng là một người lười biếng."
+    },
+    {
+        "start": 23.0,
+        "text": "Oh, who sent him a message?",
+        "textdich": "Ai gửi tin nhắn cho anh ta vậy?"
+    },
+    {
+        "start": 26.92,
+        "text": "Beautiful? Did I read that correctly?",
+        "textdich": "Tôi đã đọc đúng chưa?"
+    },
+    {
+        "start": 30.16,
+        "text": "Beautiful? George! Who is this beautiful",
+        "textdich": "Anh George, người đẹp này là ai?"
+    },
+    {
+        "start": 33.52,
+        "text": "woman? George, wake up right now.",
+        "textdich": "George, dậy ngay đi."
+    },
+    {
+        "start": 38.8,
+        "text": "What? What happened?",
+        "textdich": "Chuyện gì đã xảy ra?"
+    },
+    {
+        "start": 41.04,
+        "text": "Don't act innocent.",
+        "textdich": "Đừng giả vờ vô tội."
+    },
+    {
+        "start": 43.32,
+        "text": "What are you talking about?",
+        "textdich": "Anh đang nói gì vậy?"
+    },
+    {
+        "start": 45.52,
+        "text": "Who is beautiful?",
+        "textdich": "Ai đẹp?"
+    },
+    {
+        "start": 47.76,
+        "text": "Beautiful?",
+        "textdich": "Đẹp không?"
+    },
+    {
+        "start": 49.38,
+        "text": "What beautiful?",
+        "textdich": "Đẹp cái gì?"
+    },
+    {
+        "start": 52.02,
+        "text": "Don't pretend you don't know.",
+        "textdich": "Đừng giả vờ là anh không biết."
+    },
+    {
+        "start": 55.22,
+        "text": "I don't understand. What are you talking",
+        "textdich": "Tôi không hiểu, anh đang nói gì vậy?"
+    },
+    {
+        "start": 57.9,
+        "text": "about?",
+        "textdich": "Về chuyện gì?"
+    },
+    {
+        "start": 58.94,
+        "text": "I saw a message on your phone.",
+        "textdich": "Tôi thấy một tin nhắn trên điện thoại của anh."
+    },
+    {
+        "start": 63.5,
+        "text": "A message? From whom?",
+        "textdich": "Tin nhắn từ ai?"
+    },
+    {
+        "start": 65.54,
+        "text": "That's exactly what I want to know.",
+        "textdich": "Đó chính xác là điều tôi muốn biết."
+    },
+    {
+        "start": 69.1,
+        "text": "Sarah, please speak clearly. I just woke",
+        "textdich": "Sarah, xin hãy nói rõ ràng."
+    },
+    {
+        "start": 71.78,
+        "text": "up.",
+        "textdich": "Dậy đi."
+    },
+    {
+        "start": 72.34,
+        "text": "Oh, now you want me to speak clearly?",
+        "textdich": "Giờ anh muốn tôi nói rõ hơn à?"
+    },
+    {
+        "start": 75.18,
+        "text": "Yes. Because I have no idea what's",
+        "textdich": "Phải, bởi vì tôi không biết nó là gì."
+    },
+    {
+        "start": 78.38,
+        "text": "happening.",
+        "textdich": "đang xảy ra."
+    },
+    {
+        "start": 80.22,
+        "text": "Who is the woman calling you beautiful?",
+        "textdich": "Ai là người phụ nữ gọi bạn đẹp?"
+    },
+    {
+        "start": 83.62,
+        "text": "What woman?",
+        "textdich": "Người phụ nữ nào?"
+    },
+    {
+        "start": 86.26,
+        "text": "Don't ask me. You should know.",
+        "textdich": "Đừng hỏi tôi, anh nên biết."
+    },
+    {
+        "start": 89.3,
+        "text": "Wait, wait. Someone called me beautiful?",
+        "textdich": "Đợi đã, có người gọi tôi là xinh đẹp à?"
+    },
+    {
+        "start": 92.34,
+        "text": "Yes, and you look very surprised.",
+        "textdich": "Phải, và trông cô rất ngạc nhiên."
+    },
+    {
+        "start": 96.12,
+        "text": "Of course I'm surprised. I haven't even",
+        "textdich": "Tất nhiên là tôi ngạc nhiên."
+    },
+    {
+        "start": 99.08,
+        "text": "had my breakfast.",
+        "textdich": "ăn sáng."
+    },
+    {
+        "start": 100.92,
+        "text": "George, don't change the subject.",
+        "textdich": "George, đừng thay đổi chủ đề."
+    },
+    {
+        "start": 103.52,
+        "text": "I'm not changing anything.",
+        "textdich": "Tôi không thay đổi gì cả."
+    },
+    {
+        "start": 106.32,
+        "text": "I have been with you for so many years,",
+        "textdich": "Anh đã ở bên em nhiều năm rồi."
+    },
+    {
+        "start": 108.52,
+        "text": "and [music] now you're receiving",
+        "textdich": "Và bây giờ bạn đang nhận được"
+    },
+    {
+        "start": 109.88,
+        "text": "messages from beautiful women?",
+        "textdich": "Thông điệp từ những phụ nữ xinh đẹp?"
+    },
+    {
+        "start": 113.84,
+        "text": "What? Are you serious?",
+        "textdich": "Anh nghiêm túc chứ?"
+    },
+    {
+        "start": 116.84,
+        "text": "Yes, I'm very serious.",
+        "textdich": "Phải, tôi rất nghiêm túc."
+    },
+    {
+        "start": 119.92,
+        "text": "Sarah, you",
+        "textdich": "Sarah, cô..."
+    },
+    {
+        "start": 120.65,
+        "text": "must have misunderstood something.",
+        "textdich": "Chắc hẳn đã hiểu lầm gì đó."
+    },
+    {
+        "start": 122.73,
+        "text": "Oh, really? So my eyes are lying now.",
+        "textdich": "Vậy giờ mắt tôi đang nằm."
+    },
+    {
+        "start": 125.89,
+        "text": "I didn't say that.",
+        "textdich": "Tôi không nói thế."
+    },
+    {
+        "start": 129.65,
+        "text": "Then explain this beautiful message.",
+        "textdich": "Vậy hãy giải thích thông điệp tuyệt vời này."
+    },
+    {
+        "start": 132.61,
+        "text": "What message? Show me.",
+        "textdich": "Cho tôi xem tin nhắn nào?"
+    },
+    {
+        "start": 135.57,
+        "text": "First, tell me who she is.",
+        "textdich": "Đầu tiên, cho tôi biết cô ta là ai."
+    },
+    {
+        "start": 138.85,
+        "text": "How can I tell you when I don't even",
+        "textdich": "Làm sao tôi có thể nói với bạn khi tôi thậm chí không nói"
+    },
+    {
+        "start": 141.13,
+        "text": "know what you're talking about?",
+        "textdich": "Anh biết anh đang nói gì không?"
+    },
+    {
+        "start": 143.29,
+        "text": "You are making excuses.",
+        "textdich": "Anh đang viện cớ."
+    },
+    {
+        "start": 145.61,
+        "text": "And you're making a big problem out of",
+        "textdich": "Và bạn đang tạo ra một vấn đề lớn từ"
+    },
+    {
+        "start": 147.77,
+        "text": "nothing.",
+        "textdich": "Không có gì."
+    },
+    {
+        "start": 148.93,
+        "text": "Nothing? You call this nothing?",
+        "textdich": "Anh không gọi cái này là gì sao?"
+    },
+    {
+        "start": 152.41,
+        "text": "Yes, because I haven't done anything.",
+        "textdich": "Phải, bởi vì tôi không làm gì hết."
+    },
+    {
+        "start": 155.89,
+        "text": "Hmm. That's what everyone says.",
+        "textdich": "Ai cũng nói vậy."
+    },
+    {
+        "start": 158.97,
+        "text": "Everyone?",
+        "textdich": "Mọi người?"
+    },
+    {
+        "start": 160.61,
+        "text": "What do you mean by everyone?",
+        "textdich": "Ý anh là sao khi nói về mọi người?"
+    },
+    {
+        "start": 163.49,
+        "text": "You know what I mean.",
+        "textdich": "Anh hiểu ý tôi mà."
+    },
+    {
+        "start": 165.21,
+        "text": "No, I really don't. My goodness. Can I",
+        "textdich": "Không, tôi thật sự không biết."
+    },
+    {
+        "start": 168.41,
+        "text": "at least wake up properly?",
+        "textdich": "Ít nhất tỉnh dậy cho đàng hoàng chứ?"
+    },
+    {
+        "start": 170.01,
+        "text": "No. First, solve this mystery.",
+        "textdich": "Không, trước tiên, hãy giải quyết bí ẩn này."
+    },
+    {
+        "start": 173.49,
+        "text": "All right. All right. Give me my phone.",
+        "textdich": "Được rồi, đưa điện thoại đây."
+    },
+    {
+        "start": 175.89,
+        "text": "Here. Take it.",
+        "textdich": "Đây, cầm lấy."
+    },
+    {
+        "start": 179.49,
+        "text": "Let me see what you're talking about.",
+        "textdich": "Để tôi xem anh đang nói gì."
+    },
+    {
+        "start": 183.81,
+        "text": "Hmm.",
+        "textdich": "Hmm."
+    },
+    {
+        "start": 185.69,
+        "text": "What? Are you shocked?",
+        "textdich": "Anh bị sốc à?"
+    },
+    {
+        "start": 187.81,
+        "text": "No, I'm just reading it.",
+        "textdich": "Không, tôi chỉ đọc nó thôi."
+    },
+    {
+        "start": 189.77,
+        "text": "Well, who is she?",
+        "textdich": "Cô ta là ai?"
+    },
+    {
+        "start": 193.29,
+        "text": "Sarah, look at this.",
+        "textdich": "Sarah, nhìn này."
+    },
+    {
+        "start": 194.89,
+        "text": "What?",
+        "textdich": "Cái gì?"
+    },
+    {
+        "start": 195.53,
+        "text": "It says battery full.",
+        "textdich": "Nó nói đầy pin."
+    },
+    {
+        "start": 197.57,
+        "text": "What?",
+        "textdich": "Cái gì?"
+    },
+    {
+        "start": 198.53,
+        "text": "Battery full, not beautiful.",
+        "textdich": "Pin đầy, không đẹp."
+    },
+    {
+        "start": 201.45,
+        "text": "Wait, what did you say?",
+        "textdich": "Khoan, anh vừa nói gì?"
+    },
+    {
+        "start": 203.57,
+        "text": "My phone battery is fully charged.",
+        "textdich": "Pin điện thoại của tôi sạc đầy rồi."
+    },
+    {
+        "start": 206.41,
+        "text": "Oh my goodness.",
+        "textdich": "Ôi chúa ơi."
+    },
+    {
+        "start": 209.61,
+        "text": "You thought my phone was calling someone",
+        "textdich": "Anh nghĩ điện thoại của tôi gọi cho ai đó"
+    },
+    {
+        "start": 212.01,
+        "text": "beautiful?",
+        "textdich": "Đẹp không?"
+    },
+    {
+        "start": 213.41,
+        "text": "I thought it said beautiful.",
+        "textdich": "Tôi nghĩ nó nói rất đẹp."
+    },
+    {
+        "start": 217.57,
+        "text": "And you woke me up just because of that?",
+        "textdich": "Và anh đánh thức tôi chỉ vì điều đó?"
+    },
+    {
+        "start": 221.05,
+        "text": "Well, it looked like a message.",
+        "textdich": "Nó trông giống như một thông điệp."
+    },
+    {
+        "start": 223.97,
+        "text": "Sarah, it's a battery notification.",
+        "textdich": "Sarah, đây là thông báo pin."
+    },
+    {
+        "start": 227.05,
+        "text": "Oh, George, I'm so sorry.",
+        "textdich": "Ôi, George, em xin lỗi."
+    },
+    {
+        "start": 229.81,
+        "text": "Sorry? You nearly started a war before",
+        "textdich": "Xin lỗi, anh đã suýt gây chiến trước đó."
+    },
+    {
+        "start": 232.37,
+        "text": "breakfast.",
+        "textdich": "Bữa sáng."
+    },
+    {
+        "start": 233.01,
+        "text": "I made a little mistake.",
+        "textdich": "Tôi đã phạm một sai lầm nhỏ."
+    },
+    {
+        "start": 235.85,
+        "text": "A little mistake? You questioned my",
+        "textdich": "Có nhầm lẫn gì không?"
+    },
+    {
+        "start": 238.17,
+        "text": "entire character.",
+        "textdich": "Toàn bộ nhân vật."
+    },
+    {
+        "start": 239.49,
+        "text": "All right. Don't make fun of me.",
+        "textdich": "Được rồi, đừng chế nhạo tôi."
+    },
+    {
+        "start": 241.97,
+        "text": "So where",
+        "textdich": "Vì vậy, nơi"
+    },
+    {
+        "start": 242.61,
+        "text": "is this beautiful woman now?",
+        "textdich": "Người phụ nữ xinh đẹp này sao?"
+    },
+    {
+        "start": 244.41,
+        "text": "Stop it, George. [laughter]",
+        "textdich": "Thôi đi, George."
+    },
+    {
+        "start": 248.69,
+        "text": "But there's one thing I don't",
+        "textdich": "Nhưng có một điều tôi không biết."
+    },
+    {
+        "start": 250.05,
+        "text": "understand.",
+        "textdich": "Hiểu rồi."
+    },
+    {
+        "start": 251.69,
+        "text": "What now?",
+        "textdich": "Giờ thì sao?"
+    },
+    {
+        "start": 254.05,
+        "text": "Why were you checking my phone?",
+        "textdich": "Sao anh lại kiểm tra điện thoại của tôi?"
+    },
+    {
+        "start": 255.93,
+        "text": "I wasn't checking it. I just wanted to",
+        "textdich": "Tôi không kiểm tra, tôi chỉ muốn..."
+    },
+    {
+        "start": 258.25,
+        "text": "see who sent the notification.",
+        "textdich": "Xem ai đã gửi thông báo."
+    },
+    {
+        "start": 260.21,
+        "text": "Hmm. Very interesting.",
+        "textdich": "Rất thú vị."
+    },
+    {
+        "start": 262.77,
+        "text": "George.",
+        "textdich": "George."
+    },
+    {
+        "start": 263.89,
+        "text": "Okay, okay. I won't ask again. [music]",
+        "textdich": "Được rồi, tôi sẽ không hỏi lại lần nữa."
+    },
+    {
+        "start": 267.13,
+        "text": "Now get up and have your breakfast.",
+        "textdich": "Giờ thì đứng dậy ăn sáng đi."
+    },
+    {
+        "start": 269.81,
+        "text": "Can I sleep for 5 more minutes?",
+        "textdich": "Tôi ngủ thêm 5 phút nữa được không?"
+    },
+    {
+        "start": 272.57,
+        "text": "Absolutely not.",
+        "textdich": "Tuyệt đối không."
+    },
+    {
+        "start": 273.81,
+        "text": "Why not?",
+        "textdich": "Tại sao không?"
+    },
+    {
+        "start": 274.69,
+        "text": "Because your battery is full. [laughter]",
+        "textdich": "Vì pin của anh đầy rồi."
+    },
+    {
+        "start": 279.49,
+        "text": "And Sarah?",
+        "textdich": "Còn Sarah?"
+    },
+    {
+        "start": 280.53,
+        "text": "Yes?",
+        "textdich": "Vâng?"
+    },
+    {
+        "start": 281.37,
+        "text": "Next time, read the whole message before",
+        "textdich": "Lần sau, đọc toàn bộ thông điệp trước"
+    },
+    {
+        "start": 283.65,
+        "text": "starting an argument.",
+        "textdich": "Bắt đầu cãi nhau."
+    },
+    {
+        "start": 284.89,
+        "text": "And next time, charge your phone",
+        "textdich": "Và lần sau, tính phí điện thoại của bạn"
+    },
+    {
+        "start": 286.97,
+        "text": "somewhere else.",
+        "textdich": "ở một nơi nào khác."
+    },
+    {
+        "start": 289.97,
+        "text": "Have you ever misunderstood a message?",
+        "textdich": "Bạn có bao giờ hiểu lầm một thông điệp nào không?"
+    },
+    {
+        "start": 292.85,
+        "text": "Tell me in the comments. I'd love to",
+        "textdich": "Cho tôi biết trong bình luận."
+    },
+    {
+        "start": 295.41,
+        "text": "hear your stories. And remember, making",
+        "textdich": "Hãy nghe những câu chuyện của bạn và nhớ rằng, tạo ra"
+    },
+    {
+        "start": 298.57,
+        "text": "mistakes is a part of learning.",
+        "textdich": "Sai lầm là một phần của việc học hỏi."
+    },
+    {
+        "start": 300.81,
+        "text": "So, let's learn some important English",
+        "textdich": "Vì vậy, chúng ta hãy tìm hiểu một số quan trọng tiếng Anh"
+    },
+    {
+        "start": 303.25,
+        "text": "phrases from this video.",
+        "textdich": "Những cụm từ trong video này."
+    },
+    {
+        "start": 305.93,
+        "text": "George, wake up.",
+        "textdich": "George, dậy đi."
+    },
+    {
+        "start": 308.65,
+        "text": "George, wake up.",
+        "textdich": "George, dậy đi."
+    },
+    {
+        "start": 311.41,
+        "text": "5 more minutes.",
+        "textdich": "5 phút nữa."
+    },
+    {
+        "start": 314.13,
+        "text": "5 more minutes.",
+        "textdich": "5 phút nữa."
+    },
+    {
+        "start": 316.69,
+        "text": "You have been sleeping for hours.",
+        "textdich": "Anh đã ngủ hàng giờ rồi."
+    },
+    {
+        "start": 320.33,
+        "text": "You have been sleeping for hours.",
+        "textdich": "Anh đã ngủ hàng giờ rồi."
+    },
+    {
+        "start": 323.93,
+        "text": "Please, let me sleep.",
+        "textdich": "Làm ơn, hãy để tôi ngủ."
+    },
+    {
+        "start": 326.89,
+        "text": "Please, let me sleep.",
+        "textdich": "Làm ơn, hãy để tôi ngủ."
+    },
+    {
+        "start": 329.89,
+        "text": "Get up. It's already morning.",
+        "textdich": "Dậy đi, đã sáng rồi."
+    },
+    {
+        "start": 333.37,
+        "text": "Get up. It's already morning.",
+        "textdich": "Dậy đi, đã sáng rồi."
+    },
+    {
+        "start": 336.81,
+        "text": "I'm listening. I'm listening.",
+        "textdich": "Tôi đang nghe đây."
+    },
+    {
+        "start": 340.07,
+        "text": "I'm listening. I'm listening.",
+        "textdich": "Tôi đang nghe đây."
+    },
+    {
+        "start": 343.31,
+        "text": "No, you're not. Your eyes are closed.",
+        "textdich": "Không, không đâu, nhắm mắt lại rồi."
+    },
+    {
+        "start": 347.91,
+        "text": "No, you're not. Your eyes are closed.",
+        "textdich": "Không, không đâu, nhắm mắt lại rồi."
+    },
+    {
+        "start": 352.43,
+        "text": "What a lazy man.",
+        "textdich": "Đúng là một người lười biếng."
+    },
+    {
+        "start": 355.19,
+        "text": "What a lazy man.",
+        "textdich": "Đúng là một người lười biếng."
+    },
+    {
+        "start": 357.75,
+        "text": "Who sent him a message?",
+        "textdich": "Ai đã gửi cho hắn một thông điệp?"
+    },
+    {
+        "start": 360.79,
+        "text": "Who sent him a message?",
+        "textdich": "Ai đã gửi cho hắn một thông điệp?"
+    },
+    {
+        "start": 363.83,
+        "text": "Wait a minute,",
+        "textdich": "Chờ một chút,"
+    },
+    {
+        "start": 367.18,
+        "text": "Wait a minute, beautiful.",
+        "textdich": "Chờ một chút, người đẹp."
+    },
+    {
+        "start": 370.3,
+        "text": "Who is this beautiful woman?",
+        "textdich": "Người phụ nữ xinh đẹp này là ai?"
+    },
+    {
+        "start": 373.68,
+        "text": "Who is this beautiful woman?",
+        "textdich": "Người phụ nữ xinh đẹp này là ai?"
+    },
+    {
+        "start": 376.95,
+        "text": "Don't act innocent.",
+        "textdich": "Đừng giả vờ vô tội."
+    },
+    {
+        "start": 379.95,
+        "text": "Don't act innocent.",
+        "textdich": "Đừng giả vờ vô tội."
+    },
+    {
+        "start": 382.83,
+        "text": "What are you talking about?",
+        "textdich": "Anh đang nói gì vậy?"
+    },
+    {
+        "start": 385.69,
+        "text": "What are you talking about?",
+        "textdich": "Anh đang nói gì vậy?"
+    },
+    {
+        "start": 388.48,
+        "text": "I just woke up.",
+        "textdich": "Tôi vừa tỉnh dậy."
+    },
+    {
+        "start": 390.88,
+        "text": "I just woke up. Don't pretend you don't",
+        "textdich": "Tôi vừa tỉnh lại, đừng giả vờ là anh không biết."
+    },
+    {
+        "start": 394.88,
+        "text": "know.",
+        "textdich": "Biết rồi."
+    },
+    {
+        "start": 396.71,
+        "text": "Don't pretend you don't know.",
+        "textdich": "Đừng giả vờ là anh không biết."
+    },
+    {
+        "start": 399.95,
+        "text": "I don't understand. What are you talking",
+        "textdich": "Tôi không hiểu, anh đang nói gì vậy?"
+    },
+    {
+        "start": 402.92,
+        "text": "about?",
+        "textdich": "Về chuyện gì?"
+    },
+    {
+        "start": 404.44,
+        "text": "I don't understand. What are you talking",
+        "textdich": "Tôi không hiểu, anh đang nói gì vậy?"
+    },
+    {
+        "start": 407.39,
+        "text": "about?",
+        "textdich": "Về chuyện gì?"
+    },
+    {
+        "start": 408.95,
+        "text": "I saw a message on your phone.",
+        "textdich": "Tôi thấy một tin nhắn trên điện thoại của anh."
+    },
+    {
+        "start": 412.39,
+        "text": "I saw a message on your phone.",
+        "textdich": "Tôi thấy một tin nhắn trên điện thoại của anh."
+    },
+    {
+        "start": 415.92,
+        "text": "That's exactly what I want to know.",
+        "textdich": "Đó chính xác là điều tôi muốn biết."
+    },
+    {
+        "start": 419.75,
+        "text": "That's exactly what I want to know.",
+        "textdich": "Đó chính xác là điều tôi muốn biết."
+    },
+    {
+        "start": 423.39,
+        "text": "Grandma, please speak clearly.",
+        "textdich": "Bà ơi, xin bà hãy nói rõ ràng."
+    },
+    {
+        "start": 427.0,
+        "text": "Grandma, please speak clearly.",
+        "textdich": "Bà ơi, xin bà hãy nói rõ ràng."
+    },
+    {
+        "start": 430.71,
+        "text": "Don't change the subject.",
+        "textdich": "Đừng đổi chủ đề."
+    },
+    {
+        "start": 433.68,
+        "text": "Don't change the subject.",
+        "textdich": "Đừng đổi chủ đề."
+    },
+    {
+        "start": 436.56,
+        "text": "You must have misunderstood something.",
+        "textdich": "Chắc anh đã hiểu lầm gì đó."
+    },
+    {
+        "start": 440.31,
+        "text": "You must have misunderstood something.",
+        "textdich": "Chắc anh đã hiểu lầm gì đó."
+    },
+    {
+        "start": 444.07,
+        "text": "Can I at least wake up properly?",
+        "textdich": "Ít nhất tôi có thể tỉnh dậy không?"
+    },
+    {
+        "start": 447.6,
+        "text": "Can I at least wake up properly?",
+        "textdich": "Ít nhất tôi có thể tỉnh dậy không?"
+    },
+    {
+        "start": 451.24,
+        "text": "First, solve this mystery.",
+        "textdich": "Trước tiên, hãy giải quyết bí ẩn này."
+    },
+    {
+        "start": 454.68,
+        "text": "First, solve this mystery.",
+        "textdich": "Trước tiên, hãy giải quyết bí ẩn này."
+    },
+    {
+        "start": 458.04,
+        "text": "Give me my phone.",
+        "textdich": "Đưa điện thoại cho tôi."
+    },
+    {
+        "start": 460.68,
+        "text": "Give me my phone.",
+        "textdich": "Đưa điện thoại cho tôi."
+    },
+    {
+        "start": 463.31,
+        "text": "Let me see what you're talking about.",
+        "textdich": "Để tôi xem anh đang nói gì."
+    },
+    {
+        "start": 466.75,
+        "text": "Let me see what you're talking about.",
+        "textdich": "Để tôi xem anh đang nói gì."
+    },
+    {
+        "start": 470.12,
+        "text": "It says battery full.",
+        "textdich": "Nó nói đầy pin."
+    },
+    {
+        "start": 473.48,
+        "text": "It says battery full.",
+        "textdich": "Nó nói đầy pin."
+    },
+    {
+        "start": 476.92,
+        "text": "Not beautiful.",
+        "textdich": "Không đẹp."
+    },
+    {
+        "start": 479.36,
+        "text": "Not beautiful.",
+        "textdich": "Không đẹp."
+    },
+    {
+        "start": 481.68,
+        "text": "I'm so sorry.",
+        "textdich": "Tôi xin lỗi."
+    },
+    {
+        "start": 484.19,
+        "text": "I'm so sorry.",
+        "textdich": "Tôi xin lỗi."
+    },
+    {
+        "start": 486.75,
+        "text": "Don't make fun of me.",
+        "textdich": "Đừng chọc quê tôi."
+    },
+    {
+        "start": 489.66,
+        "text": "Don't make fun of me.",
+        "textdich": "Đừng chọc quê tôi."
+    },
+    {
+        "start": 492.46,
+        "text": "Now get up and have your breakfast.",
+        "textdich": "Giờ thì đứng dậy ăn sáng đi."
+    },
+    {
+        "start": 496.06,
+        "text": "Now get up and have your breakfast.",
+        "textdich": "Giờ thì đứng dậy ăn sáng đi."
+    },
+    {
+        "start": 498.82,
+        "text": "Keep practicing, keep learning, and",
+        "textdich": "Hãy tiếp tục tập luyện, tiếp tục học hỏi và"
+    },
+    {
+        "start": 501.7,
+        "text": "never give up. If you enjoyed this",
+        "textdich": "Không bao giờ bỏ cuộc."
+    },
+    {
+        "start": 504.46,
+        "text": "video, don't forget to like it and",
+        "textdich": "video, đừng quên thích nó và"
+    },
+    {
+        "start": 506.42,
+        "text": "subscribe to our channel for more",
+        "textdich": "Đã đăng ký với kênh của chúng tôi để có thêm"
+    },
+    {
+        "start": 508.66,
+        "text": "English conversations.",
+        "textdich": "Nói chuyện bằng tiếng Anh."
+    },
+    {
+        "start": 510.7,
+        "text": "Thank you so much for watching. See you",
+        "textdich": "Cảm ơn rất nhiều vì đã theo dõi."
+    },
+    {
+        "start": 512.9,
+        "text": "in the next lesson. Bye everyone.",
+        "textdich": "Tạm biệt mọi người."
+    }
+]
