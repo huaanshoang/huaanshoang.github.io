@@ -760,8 +760,35 @@ function cleanText(t){                // bỏ ký hiệu vô nghĩa để không
 }
 const hasWords = t => /[\p{L}\p{N}]/u.test(t);
 
+/* ---------- Dự phòng cuối: nhờ app Streamlit lấy phụ đề + dịch rồi lưu vào Sub/ ---------- */
+const STREAMLIT_URL = 'https://t89.streamlit.app/';
+let curVideo = '', waitTimer = 0;
+
+const streamlitLink = id => {
+  const url = STREAMLIT_URL + '?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  return `<a class="stl" data-id="${esc(id)}" href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600">Lấy phụ đề bằng Streamlit</a>`;
+};
+
+// Sau khi bấm link: cứ 10 giây kiểm tra Sub/<id>.json một lần, tối đa 5 phút
+function waitForSub(id){
+  clearInterval(waitTimer);
+  let left = 30;
+  $('subinfo').textContent = ' · đang chờ Streamlit…';
+  waitTimer = setInterval(async () => {
+    const found = await captionsGithub(id);
+    if(id !== curVideo) return clearInterval(waitTimer);        // đã chọn video khác
+    if(found && found.lines.some(l => l.vi)){ clearInterval(waitTimer); loadSubtitles(id); }
+    else if(--left <= 0){ clearInterval(waitTimer); $('subinfo').innerHTML = ' · chưa thấy file, ' + streamlitLink(id); }
+  }, 10000);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.stl');
+  if(a) waitForSub(a.dataset.id);
+});
+
 async function loadSubtitles(videoId){
   const my = ++token;
+  curVideo = videoId; clearInterval(waitTimer);
   aiReset(videoId);
   lines = []; activeIdx = -1; $('subinfo').textContent = '';
   stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
@@ -770,7 +797,7 @@ async function loadSubtitles(videoId){
     let res = await captionsGithub(videoId) || cache.subs.get(videoId) || loadSaved(videoId);
     if(!res){ res = await fetchCaptions(videoId); cache.subs.set(videoId, res); }
     if(my !== token) return;              // người dùng đã chọn video khác
-    lines = res.lines.map(l => ({...l, text:cleanText(l.text)})).filter(l => hasWords(l.text));
+    lines = res.lines.map(l => ({...l, text:cleanText(l.text), vi:l.vi ? cleanText(l.vi) : ''})).filter(l => hasWords(l.text));
     $('subinfo').textContent = res.label;
     lines.forEach((l, i) => {
       ORIG[i] = wrapWords(l.text);
@@ -782,7 +809,7 @@ async function loadSubtitles(videoId){
     if(vmode === 'vi') prefetch(0);       // đang ở chế độ VI: dịch trước toàn bộ phụ đề
   }catch(e){
     if(my !== token) return;
-    subsBox.innerHTML = `<div class="msg err">${esc(e.message || 'Không tải được phụ đề.')} Hãy thử video khác hoặc kiểm tra proxy.</div>`;
+    subsBox.innerHTML = `<div class="msg err">${esc(e.message || 'Không tải được phụ đề.')} <br><br>${streamlitLink(videoId)}<br>Bấm link, đợi Streamlit báo "Đã hoàn thành" rồi quay lại trang này.</div>`;
   }
 }
 function wrapWords(t){               // bọc từng từ tiếng Anh trong <span class="w">; thoát ký tự HTML từng đoạn riêng (không làm hỏng "&")
@@ -835,7 +862,11 @@ function tl(i){                            // dịch dòng i (có nhớ kết qu
   return TP[i] || (TP[i] = (async () => {
     const my = lines, t = await vi(lines[i].text);
     if(my === lines){
-      if(t === FAIL) delete TP[i];          // lần sau thử lại, tạm giữ phụ đề tiếng Anh
+      if(t === FAIL){
+        delete TP[i];                       // lần sau thử lại, tạm giữ phụ đề tiếng Anh
+        if(!$('subinfo').querySelector('.stl') && !$('subinfo').textContent.includes('đang chờ'))
+          $('subinfo').innerHTML += ' · dịch lỗi, ' + streamlitLink(curVideo);
+      }
       else{ VT[i] = t; paint(i); }
     }
     return t;
