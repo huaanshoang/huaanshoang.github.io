@@ -1,0 +1,622 @@
+[
+    {
+        "start": 0.56,
+        "text": "Hi everyone.",
+        "textdich": "Chào mọi người."
+    },
+    {
+        "start": 2.32,
+        "text": "Welcome back to our English learning",
+        "textdich": "Chào mừng trở lại với việc học tiếng Anh"
+    },
+    {
+        "start": 4.36,
+        "text": "channel.",
+        "textdich": "Kênh."
+    },
+    {
+        "start": 5.84,
+        "text": "Today, I'm going to a restaurant for",
+        "textdich": "Hôm nay, tôi sẽ đến một nhà hàng cho"
+    },
+    {
+        "start": 8.48,
+        "text": "dinner.",
+        "textdich": "ăn tối."
+    },
+    {
+        "start": 10.44,
+        "text": "I'm already outside the restaurant.",
+        "textdich": "Tôi đã ra khỏi nhà hàng rồi."
+    },
+    {
+        "start": 13.12,
+        "text": "I'm ready to enjoy a nice meal.",
+        "textdich": "Tôi đã sẵn sàng thưởng thức một bữa ăn ngon."
+    },
+    {
+        "start": 16.12,
+        "text": "Today, we'll learn useful English",
+        "textdich": "Hôm nay, chúng ta sẽ học tiếng Anh hữu ích"
+    },
+    {
+        "start": 18.36,
+        "text": "phrases.",
+        "textdich": "Những cụm từ."
+    },
+    {
+        "start": 20.12,
+        "text": "So, listen carefully, speak slowly,",
+        "textdich": "Vì vậy, hãy lắng nghe cẩn thận, nói chậm rãi,"
+    },
+    {
+        "start": 23.52,
+        "text": "and repeat the useful phrases with me.",
+        "textdich": "và lặp lại những cụm từ hữu ích với tôi."
+    },
+    {
+        "start": 26.88,
+        "text": "All right, let's go inside and have",
+        "textdich": "Được rồi, chúng ta hãy vào trong và có"
+    },
+    {
+        "start": 28.6,
+        "text": "dinner.",
+        "textdich": "ăn tối."
+    },
+    {
+        "start": 34.36,
+        "text": "Hi, good evening.",
+        "textdich": "Chào buổi tối."
+    },
+    {
+        "start": 36.28,
+        "text": "Good evening. Welcome to our restaurant.",
+        "textdich": "Chào mừng đến nhà hàng của chúng tôi."
+    },
+    {
+        "start": 39.08,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 40.4,
+        "text": "I'd like to have dinner here.",
+        "textdich": "Tôi muốn ăn tối ở đây."
+    },
+    {
+        "start": 42.16,
+        "text": "Do you have a reservation?",
+        "textdich": "Anh có đặt phòng trước không?"
+    },
+    {
+        "start": 44.0,
+        "text": "No, I don't. I'd like a table for one,",
+        "textdich": "Không, tôi muốn một bàn cho một người."
+    },
+    {
+        "start": 46.36,
+        "text": "please.",
+        "textdich": "Làm ơn."
+    },
+    {
+        "start": 47.12,
+        "text": "Of course. Follow me, please.",
+        "textdich": "Tất nhiên, làm ơn theo tôi."
+    },
+    {
+        "start": 52.12,
+        "text": "Here's a table for you.",
+        "textdich": "Đây là bàn cho anh."
+    },
+    {
+        "start": 54.04,
+        "text": "Oh, this is nice. I like this table.",
+        "textdich": "Ôi, cái này đẹp quá, tôi thích cái bàn này."
+    },
+    {
+        "start": 56.64,
+        "text": "Please, have a seat.",
+        "textdich": "Mời ngồi."
+    },
+    {
+        "start": 57.76,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 62.24,
+        "text": "Here's the menu.",
+        "textdich": "Đây là thực đơn."
+    },
+    {
+        "start": 63.64,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 64.88,
+        "text": "Let me have a look. Hmm, there are quite",
+        "textdich": "Để tôi xem nào."
+    },
+    {
+        "start": 67.68,
+        "text": "a few choices.",
+        "textdich": "một vài lựa chọn."
+    },
+    {
+        "start": 69.52,
+        "text": "Everything looks delicious.",
+        "textdich": "Mọi thứ trông rất ngon."
+    },
+    {
+        "start": 73.0,
+        "text": "Let's see what I'm going to order",
+        "textdich": "Để xem tôi sẽ gọi món gì."
+    },
+    {
+        "start": 74.36,
+        "text": "tonight.",
+        "textdich": "Tối nay."
+    },
+    {
+        "start": 75.72,
+        "text": "I'm thinking about having chicken.",
+        "textdich": "Tôi đang nghĩ về việc ăn gà."
+    },
+    {
+        "start": 78.08,
+        "text": "Ooh, this grilled chicken looks good.",
+        "textdich": "Ôi, con gà nướng này trông ngon quá."
+    },
+    {
+        "start": 80.0,
+        "text": "Let me check the description.",
+        "textdich": "Để tôi kiểm tra mô tả."
+    },
+    {
+        "start": 82.84,
+        "text": "It comes with rice and a salad.",
+        "textdich": "Nó đi kèm với cơm và rau trộn."
+    },
+    {
+        "start": 85.28,
+        "text": "That sounds perfect.",
+        "textdich": "Nghe có vẻ hoàn hảo."
+    },
+    {
+        "start": 88.2,
+        "text": "Are you ready to order?",
+        "textdich": "Sẵn sàng gọi món chưa?"
+    },
+    {
+        "start": 90.08,
+        "text": "Almost. Could I have another minute,",
+        "textdich": "Gần xong rồi."
+    },
+    {
+        "start": 92.32,
+        "text": "please?",
+        "textdich": "Làm ơn?"
+    },
+    {
+        "start": 93.24,
+        "text": "Of course. Take your time.",
+        "textdich": "Tất nhiên rồi, cứ từ từ."
+    },
+    {
+        "start": 96.16,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 106.92,
+        "text": "Are you ready now?",
+        "textdich": "Sẵn sàng chưa?"
+    },
+    {
+        "start": 108.4,
+        "text": "Yes, I am.",
+        "textdich": "Phải, đúng vậy."
+    },
+    {
+        "start": 110.56,
+        "text": "I'd like the grilled chicken, please.",
+        "textdich": "Làm ơn cho tôi một con gà nướng."
+    },
+    {
+        "start": 114.64,
+        "text": "Certainly.",
+        "textdich": "Chắc chắn rồi."
+    },
+    {
+        "start": 116.16,
+        "text": "Would you like rice or fries with that?",
+        "textdich": "Anh có muốn ăn cơm hay khoai tây chiên không?"
+    },
+    {
+        "start": 118.96,
+        "text": "Rice, please.",
+        "textdich": "Cơm, làm ơn."
+    },
+    {
+        "start": 123.08,
+        "text": "Anything else?",
+        "textdich": "Còn gì nữa không?"
+    },
+    {
+        "start": 123.96,
+        "text": "No, that'll be all for now.",
+        "textdich": "Không, vậy là đủ rồi."
+    },
+    {
+        "start": 126.08,
+        "text": "All right. Your order will be ready",
+        "textdich": "Được rồi, mệnh lệnh đã sẵn sàng."
+    },
+    {
+        "start": 127.88,
+        "text": "shortly.",
+        "textdich": "Sớm thôi."
+    },
+    {
+        "start": 129.0,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 131.32,
+        "text": "Okay, my order is in. Now I'm just",
+        "textdich": "Được rồi, trật tự của tôi đã xong."
+    },
+    {
+        "start": 133.92,
+        "text": "waiting for my dinner.",
+        "textdich": "Chờ bữa tối của tôi."
+    },
+    {
+        "start": 135.64,
+        "text": "If you need more time to choose your",
+        "textdich": "Nếu anh cần thêm thời gian để lựa chọn"
+    },
+    {
+        "start": 137.2,
+        "text": "food, you can say,",
+        "textdich": "Thức ăn, bạn có thể nói,"
+    },
+    {
+        "start": 139.48,
+        "text": "\"Could I have another minute, please?\"",
+        "textdich": "\"Cho tôi thêm một phút nữa được không?\""
+    },
+    {
+        "start": 141.24,
+        "text": "That's a polite and natural way to ask",
+        "textdich": "Đó là một cách lịch sự và tự nhiên để hỏi"
+    },
+    {
+        "start": 143.52,
+        "text": "for more time.",
+        "textdich": "cho thêm thời gian."
+    },
+    {
+        "start": 145.4,
+        "text": "Oh, I think my food is coming.",
+        "textdich": "Ồ, tôi nghĩ thức ăn của tôi đang tới."
+    },
+    {
+        "start": 148.12,
+        "text": "Here you are. Grilled chicken with rice",
+        "textdich": "Đây, gà nướng với cơm."
+    },
+    {
+        "start": 150.44,
+        "text": "and salad.",
+        "textdich": "và salad."
+    },
+    {
+        "start": 151.68,
+        "text": "Wow, it looks delicious.",
+        "textdich": "Wow, nhìn ngon quá."
+    },
+    {
+        "start": 154.32,
+        "text": "Enjoy your meal.",
+        "textdich": "Chúc ngon miệng."
+    },
+    {
+        "start": 155.76,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 157.72,
+        "text": "My dinner is finally here.",
+        "textdich": "Bữa tối của tôi cuối cùng cũng tới."
+    },
+    {
+        "start": 160.16,
+        "text": "It smells wonderful.",
+        "textdich": "Mùi thơm quá."
+    },
+    {
+        "start": 162.36,
+        "text": "I'm going to try the chicken first.",
+        "textdich": "Tôi sẽ thử món gà trước."
+    },
+    {
+        "start": 167.32,
+        "text": "Mhm.",
+        "textdich": "Mhm."
+    },
+    {
+        "start": 169.72,
+        "text": "That's really good. The chicken is",
+        "textdich": "Món đó ngon lắm."
+    },
+    {
+        "start": 171.48,
+        "text": "tender and the rice is delicious, too.",
+        "textdich": "Nước ngọt và cơm cũng rất ngon."
+    },
+    {
+        "start": 187.48,
+        "text": "How is everything?",
+        "textdich": "Mọi chuyện thế nào?"
+    },
+    {
+        "start": 188.56,
+        "text": "Everything is great.",
+        "textdich": "Mọi thứ đều tuyệt."
+    },
+    {
+        "start": 190.24,
+        "text": "Are you enjoying your meal?",
+        "textdich": "Anh có thích bữa ăn của mình không?"
+    },
+    {
+        "start": 192.08,
+        "text": "Yes, very much.",
+        "textdich": "Phải, rất nhiều."
+    },
+    {
+        "start": 194.2,
+        "text": "This grilled chicken is delicious.",
+        "textdich": "Món gà nướng này ngon quá."
+    },
+    {
+        "start": 196.44,
+        "text": "I'm glad to hear that. Would you like",
+        "textdich": "Tôi rất vui khi nghe điều đó."
+    },
+    {
+        "start": 198.16,
+        "text": "anything else?",
+        "textdich": "Còn gì nữa không?"
+    },
+    {
+        "start": 199.16,
+        "text": "No, that's enough.",
+        "textdich": "Không, đủ rồi."
+    },
+    {
+        "start": 221.12,
+        "text": "Mhm.",
+        "textdich": "Mhm."
+    },
+    {
+        "start": 260.48,
+        "text": "All right, I've finished my dinner.",
+        "textdich": "Được rồi, tôi ăn xong rồi."
+    },
+    {
+        "start": 263.0,
+        "text": "Everything was delicious and I really",
+        "textdich": "Mọi thứ đều ngon lành và tôi thực sự"
+    },
+    {
+        "start": 264.88,
+        "text": "enjoyed it.",
+        "textdich": "Rất thích."
+    },
+    {
+        "start": 266.48,
+        "text": "Excuse me.",
+        "textdich": "Xin lỗi."
+    },
+    {
+        "start": 267.36,
+        "text": "Yes, ma'am.",
+        "textdich": "Vâng, thưa cô."
+    },
+    {
+        "start": 268.4,
+        "text": "Could I have the bill, please?",
+        "textdich": "Cho tôi xin hóa đơn được không?"
+    },
+    {
+        "start": 270.28,
+        "text": "Of course, I'll bring it right away.",
+        "textdich": "Tất nhiên, tôi sẽ mang nó ngay."
+    },
+    {
+        "start": 273.44,
+        "text": "Thank you.",
+        "textdich": "Cảm ơn."
+    },
+    {
+        "start": 276.64,
+        "text": "Here's your bill.",
+        "textdich": "Hóa đơn của anh đây."
+    },
+    {
+        "start": 277.76,
+        "text": "Thank you. Let me check it.",
+        "textdich": "Cảm ơn, để tôi kiểm tra."
+    },
+    {
+        "start": 283.4,
+        "text": "Yes, everything looks correct.",
+        "textdich": "Phải, mọi thứ có vẻ đúng."
+    },
+    {
+        "start": 287.04,
+        "text": "How would you like to pay?",
+        "textdich": "Anh muốn trả bằng cách nào?"
+    },
+    {
+        "start": 288.84,
+        "text": "I'd like to pay by card, please.",
+        "textdich": "Tôi muốn trả bằng thẻ, làm ơn."
+    },
+    {
+        "start": 291.36,
+        "text": "Certainly.",
+        "textdich": "Chắc chắn rồi."
+    },
+    {
+        "start": 296.16,
+        "text": "Your payment has gone through.",
+        "textdich": "Tiền công của anh đã được trả."
+    },
+    {
+        "start": 300.04,
+        "text": "Great, thank you.",
+        "textdich": "Tuyệt, cảm ơn."
+    },
+    {
+        "start": 301.6,
+        "text": "You're welcome.",
+        "textdich": "Không có gì."
+    },
+    {
+        "start": 302.2,
+        "text": "Thank you for the wonderful service.",
+        "textdich": "Cảm ơn vì sự phục vụ tuyệt vời."
+    },
+    {
+        "start": 304.48,
+        "text": "It was our pleasure. Have a wonderful",
+        "textdich": "Rất hân hạnh."
+    },
+    {
+        "start": 306.52,
+        "text": "evening.",
+        "textdich": "tối nay."
+    },
+    {
+        "start": 307.4,
+        "text": "Thank you, you too.",
+        "textdich": "Cảm ơn, anh cũng vậy."
+    },
+    {
+        "start": 309.2,
+        "text": "Goodbye. Goodbye.",
+        "textdich": "Tạm biệt."
+    },
+    {
+        "start": 313.2,
+        "text": "Well, dinner is finished. I really",
+        "textdich": "Bữa tối xong rồi."
+    },
+    {
+        "start": 315.2,
+        "text": "enjoyed my meal. The food was delicious,",
+        "textdich": "Thức ăn ngon lắm."
+    },
+    {
+        "start": 317.64,
+        "text": "the restaurant was comfortable, and the",
+        "textdich": "Nhà hàng rất thoải mái, và"
+    },
+    {
+        "start": 319.32,
+        "text": "service was excellent. Now it's time for",
+        "textdich": "Dịch vụ rất tốt, bây giờ đã đến lúc"
+    },
+    {
+        "start": 322.0,
+        "text": "me to head home.",
+        "textdich": "Tôi về nhà."
+    },
+    {
+        "start": 324.28,
+        "text": "And that's the end of our little",
+        "textdich": "Và đó là kết thúc của bé nhỏ của chúng ta"
+    },
+    {
+        "start": 325.6,
+        "text": "restaurant vlog.",
+        "textdich": "Nhà hàng vlog."
+    },
+    {
+        "start": 327.56,
+        "text": "Today, we practiced useful English for a",
+        "textdich": "Hôm nay, chúng tôi thực hành tiếng Anh hữu ích cho một"
+    },
+    {
+        "start": 330.24,
+        "text": "complete dinner at a restaurant. We",
+        "textdich": "Ăn tối xong ở nhà hàng."
+    },
+    {
+        "start": 333.0,
+        "text": "learned how to get a table, order food,",
+        "textdich": "học cách kiếm một cái bàn, đặt thức ăn,"
+    },
+    {
+        "start": 335.12,
+        "text": "and ask questions. We ordered chicken,",
+        "textdich": "Chúng tôi gọi món gà,"
+    },
+    {
+        "start": 337.4,
+        "text": "asked for the bill, and pay. If you're",
+        "textdich": "yêu cầu hóa đơn, và trả tiền."
+    },
+    {
+        "start": 339.48,
+        "text": "learning English, don't just read these",
+        "textdich": "Học tiếng Anh, không chỉ đọc những"
+    },
+    {
+        "start": 341.6,
+        "text": "sentences.",
+        "textdich": "Những câu văn."
+    },
+    {
+        "start": 343.32,
+        "text": "Try saying them out loud. Listen",
+        "textdich": "Thử nói lớn lên đi."
+    },
+    {
+        "start": 345.24,
+        "text": "carefully, repeat slowly, and practice",
+        "textdich": "Cẩn thận, chậm lại, và luyện tập."
+    },
+    {
+        "start": 348.08,
+        "text": "them in your daily life. Thank you so",
+        "textdich": "Chúng trong cuộc sống hàng ngày của bạn."
+    },
+    {
+        "start": 350.24,
+        "text": "much for joining me today.",
+        "textdich": "Rất nhiều vì đã tham gia cùng tôi hôm nay."
+    },
+    {
+        "start": 353.4,
+        "text": "I hope you enjoyed this English vlog.",
+        "textdich": "Hy vọng anh thích cuốn vlog tiếng Anh này."
+    },
+    {
+        "start": 356.4,
+        "text": "I'll see you in the next lesson.",
+        "textdich": "Hẹn gặp lại trong bài học tiếp theo."
+    },
+    {
+        "start": 359.48,
+        "text": "Bye for now.",
+        "textdich": "Tạm biệt."
+    }
+]
