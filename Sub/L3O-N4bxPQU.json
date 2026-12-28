@@ -1,0 +1,1112 @@
+[
+    {
+        "start": 0.24,
+        "text": "Are you here,",
+        "textdich": "Anh có ở đây không?"
+    },
+    {
+        "start": 2.56,
+        "text": "Sarah? Oh my goodness.",
+        "textdich": "Sarah?"
+    },
+    {
+        "start": 6.08,
+        "text": "What happened?",
+        "textdich": "Chuyện gì đã xảy ra?"
+    },
+    {
+        "start": 8.32,
+        "text": "Sarah. Sarah,",
+        "textdich": "Sarah."
+    },
+    {
+        "start": 11.44,
+        "text": "open your eyes.",
+        "textdich": "Mở mắt ra."
+    },
+    {
+        "start": 20.96,
+        "text": "Sarah, I'm home.",
+        "textdich": "Sarah, anh về rồi đây."
+    },
+    {
+        "start": 25.92,
+        "text": "Sarah, where are you?",
+        "textdich": "Sarah, cô ở đâu?"
+    },
+    {
+        "start": 30.16,
+        "text": "Are you here,",
+        "textdich": "Anh có ở đây không?"
+    },
+    {
+        "start": 33.44,
+        "text": "Sarah? Oh my goodness.",
+        "textdich": "Sarah?"
+    },
+    {
+        "start": 37.04,
+        "text": "What happened? [music]",
+        "textdich": "Chuyện gì đã xảy ra?"
+    },
+    {
+        "start": 40.24,
+        "text": "Can you hear me? Sarah, please wake up.",
+        "textdich": "Sarah, tỉnh dậy đi."
+    },
+    {
+        "start": 44.24,
+        "text": "It's George. I'm right here.",
+        "textdich": "George đây, tôi đây."
+    },
+    {
+        "start": 47.52,
+        "text": "Sarah, can you hear my voice?",
+        "textdich": "Sarah, cô nghe thấy giọng tôi không?"
+    },
+    {
+        "start": 50.32,
+        "text": "Sarah. Sarah,",
+        "textdich": "Sarah."
+    },
+    {
+        "start": 53.44,
+        "text": "open your eyes.",
+        "textdich": "Mở mắt ra."
+    },
+    {
+        "start": 56.72,
+        "text": "I need to get help immediately. Sarah,",
+        "textdich": "Tôi cần được giúp đỡ ngay lập tức."
+    },
+    {
+        "start": 59.28,
+        "text": "don't worry. I'm going to call for help.",
+        "textdich": "Đừng lo, tôi sẽ gọi giúp đỡ."
+    },
+    {
+        "start": 69.2,
+        "text": "911.",
+        "textdich": "911."
+    },
+    {
+        "start": 71.2,
+        "text": "What is your emergency?",
+        "textdich": "Trường hợp khẩn cấp của bạn là gì?"
+    },
+    {
+        "start": 74.48,
+        "text": "Hello.",
+        "textdich": "Xin chào."
+    },
+    {
+        "start": 76.08,
+        "text": "I need an ambulance, please.",
+        "textdich": "Tôi cần một xe cấp cứu, làm ơn."
+    },
+    {
+        "start": 80.08,
+        "text": "Okay, sir. Please stay calm. Tell me",
+        "textdich": "Được rồi, xin hãy bình tĩnh, nói cho tôi biết"
+    },
+    {
+        "start": 82.96,
+        "text": "what happened.",
+        "textdich": "chuyện đã xảy ra."
+    },
+    {
+        "start": 86.0,
+        "text": "My wife is lying on the living room",
+        "textdich": "Vợ tôi đang nằm trên phòng khách."
+    },
+    {
+        "start": 87.92,
+        "text": "floor. She's not responding.",
+        "textdich": "Tầng này, cô ấy không trả lời."
+    },
+    {
+        "start": 91.92,
+        "text": "Is she awake?",
+        "textdich": "Cô ấy dậy chưa?"
+    },
+    {
+        "start": 94.96,
+        "text": "No, she's unconscious. She isn't",
+        "textdich": "Không, cô ấy bất tỉnh rồi."
+    },
+    {
+        "start": 97.6,
+        "text": "answering me.",
+        "textdich": "Trả lời tôi đi."
+    },
+    {
+        "start": 101.12,
+        "text": "Is she breathing normally?",
+        "textdich": "Cô ấy có thở bình thường không?"
+    },
+    {
+        "start": 106.88,
+        "text": "I'm checking. She appears to be",
+        "textdich": "Tôi đang kiểm tra."
+    },
+    {
+        "start": 108.96,
+        "text": "breathing.",
+        "textdich": "Thở đi."
+    },
+    {
+        "start": 111.44,
+        "text": "All right, help is on the way. What is",
+        "textdich": "Được rồi, trợ giúp đang trên đường đến."
+    },
+    {
+        "start": 114.4,
+        "text": "your address?",
+        "textdich": "Địa chỉ?"
+    },
+    {
+        "start": 117.04,
+        "text": "My address is 245 Oak Street,",
+        "textdich": "Địa chỉ của tôi là 255 phố Oak,"
+    },
+    {
+        "start": 119.52,
+        "text": "Springfield.",
+        "textdich": "Vậy sao?"
+    },
+    {
+        "start": 121.6,
+        "text": "Can you repeat the street name, please?",
+        "textdich": "Anh có thể nhắc lại tên đường phố được không?"
+    },
+    {
+        "start": 125.2,
+        "text": "Yes,",
+        "textdich": "Phải."
+    },
+    {
+        "start": 126.8,
+        "text": "it's 245 Oak Street.",
+        "textdich": "Đó là 255 phố Oak."
+    },
+    {
+        "start": 131.04,
+        "text": "Thank you. What is your name?",
+        "textdich": "Tên anh là gì?"
+    },
+    {
+        "start": 135.92,
+        "text": "My name is George Wilson.",
+        "textdich": "Tên tôi là George Wilson."
+    },
+    {
+        "start": 140.88,
+        "text": "And what is the patient's name?",
+        "textdich": "Tên bệnh nhân là gì?"
+    },
+    {
+        "start": 143.92,
+        "text": "Her name is Sarah Wilson.",
+        "textdich": "Tên cô ấy là Sarah Wilson."
+    },
+    {
+        "start": 146.72,
+        "text": "She's my wife.",
+        "textdich": "Cô ấy là vợ tôi."
+    },
+    {
+        "start": 149.76,
+        "text": "How old is she?",
+        "textdich": "Cô ấy bao nhiêu tuổi?"
+    },
+    {
+        "start": 153.52,
+        "text": "She's 68 years old.",
+        "textdich": "Bà ấy 68 tuổi."
+    },
+    {
+        "start": 158.16,
+        "text": "All right, George. Please stay on the",
+        "textdich": "Được rồi, George."
+    },
+    {
+        "start": 160.0,
+        "text": "line with me.",
+        "textdich": "theo tôi."
+    },
+    {
+        "start": 163.28,
+        "text": "Yes, I'm here. Please send someone",
+        "textdich": "Vâng, tôi đây."
+    },
+    {
+        "start": 166.0,
+        "text": "quickly.",
+        "textdich": "Nhanh lên."
+    },
+    {
+        "start": 168.72,
+        "text": "An ambulance is on its way. I'll stay",
+        "textdich": "Xe cấp cứu đang đến, tôi sẽ ở lại."
+    },
+    {
+        "start": 171.36,
+        "text": "with you and guide you.",
+        "textdich": "với anh và dẫn đường cho anh."
+    },
+    {
+        "start": 175.04,
+        "text": "George, can you hear me clearly?",
+        "textdich": "George, anh có nghe rõ không?"
+    },
+    {
+        "start": 179.92,
+        "text": "Yes, I can hear you.",
+        "textdich": "Có, tôi có thể nghe thấy."
+    },
+    {
+        "start": 183.92,
+        "text": "Good. Please do not leave Sarah alone.",
+        "textdich": "Đừng bỏ Sarah một mình."
+    },
+    {
+        "start": 187.52,
+        "text": "Okay, I'm right beside [music] her.",
+        "textdich": "Được rồi, tôi ở ngay bên cạnh cô ấy."
+    },
+    {
+        "start": 191.76,
+        "text": "Is she breathing normally?",
+        "textdich": "Cô ấy có thở bình thường không?"
+    },
+    {
+        "start": 195.92,
+        "text": "Yes, I can see that she's breathing.",
+        "textdich": "Phải, tôi có thể thấy là cổ còn thở."
+    },
+    {
+        "start": 199.44,
+        "text": "All right. Don't give her any food or",
+        "textdich": "Được rồi, đừng cho cô ấy ăn hay"
+    },
+    {
+        "start": 201.84,
+        "text": "water. Don't try to make her stand up.",
+        "textdich": "Đừng cố bắt cô ấy đứng dậy."
+    },
+    {
+        "start": 205.12,
+        "text": "Follow my instructions and avoid moving",
+        "textdich": "Làm theo chỉ dẫn của tôi và tránh xa đi."
+    },
+    {
+        "start": 207.04,
+        "text": "her unnecessarily.",
+        "textdich": "cô ấy không cần thiết."
+    },
+    {
+        "start": 209.6,
+        "text": "Okay, I won't move her.",
+        "textdich": "Được rồi, tôi sẽ không di chuyển cô ấy."
+    },
+    {
+        "start": 213.68,
+        "text": "Can you tell me if she fell?",
+        "textdich": "Anh có thể cho tôi biết cô ấy có ngã không?"
+    },
+    {
+        "start": 217.76,
+        "text": "I don't know. I just came home and found",
+        "textdich": "Tôi không biết, tôi chỉ về nhà và tìm thấy"
+    },
+    {
+        "start": 220.16,
+        "text": "her on the floor.",
+        "textdich": "Cô ta nằm xuống sàn."
+    },
+    {
+        "start": 223.76,
+        "text": "Do you know if she has any medical",
+        "textdich": "Anh có biết cô ấy có y tế gì không?"
+    },
+    {
+        "start": 225.28,
+        "text": "conditions?",
+        "textdich": "Điều kiện?"
+    },
+    {
+        "start": 227.68,
+        "text": "She has high blood pressure.",
+        "textdich": "Cô ấy bị huyết áp cao."
+    },
+    {
+        "start": 230.48,
+        "text": "Does she take any medication?",
+        "textdich": "Cô ấy có dùng thuốc gì không?"
+    },
+    {
+        "start": 233.12,
+        "text": "Yes, she takes medicine every morning.",
+        "textdich": "Phải, cô ấy uống thuốc mỗi sáng."
+    },
+    {
+        "start": 236.56,
+        "text": "Do you know the name of her medicine?",
+        "textdich": "Anh có biết tên thuốc của cô ấy không?"
+    },
+    {
+        "start": 240.4,
+        "text": "I can check the medicine box.",
+        "textdich": "Tôi có thể kiểm tra hộp thuốc."
+    },
+    {
+        "start": 243.36,
+        "text": "That's fine. Only do that if you can",
+        "textdich": "Không sao, chỉ làm vậy nếu có thể."
+    },
+    {
+        "start": 245.44,
+        "text": "stay close to her.",
+        "textdich": "Ở gần cô ấy."
+    },
+    {
+        "start": 247.04,
+        "text": "All right. Her medicine box is on the",
+        "textdich": "Được rồi, hộp thuốc của cô ấy ở trên"
+    },
+    {
+        "start": 249.44,
+        "text": "table.",
+        "textdich": "bàn."
+    },
+    {
+        "start": 251.28,
+        "text": "Thank you. The ambulance should be there",
+        "textdich": "Cám ơn, xe cứu thương phải ở đó."
+    },
+    {
+        "start": 253.2,
+        "text": "shortly.",
+        "textdich": "Sớm thôi."
+    },
+    {
+        "start": 255.44,
+        "text": "Please hurry. I'm very worried about my",
+        "textdich": "Xin hãy nhanh lên, tôi rất lo lắng cho tôi."
+    },
+    {
+        "start": 257.68,
+        "text": "wife.",
+        "textdich": "Vợ."
+    },
+    {
+        "start": 259.36,
+        "text": "I understand, George. You're doing the",
+        "textdich": "Tôi hiểu, George."
+    },
+    {
+        "start": 261.2,
+        "text": "right thing. Stay with her.",
+        "textdich": "Phải ở lại với cô ấy."
+    },
+    {
+        "start": 263.04,
+        "text": "Sarah,",
+        "textdich": "Sarah,"
+    },
+    {
+        "start": 264.8,
+        "text": "can you hear me?",
+        "textdich": "Anh có nghe tôi nói không?"
+    },
+    {
+        "start": 267.44,
+        "text": "Please, Sarah, open your eyes.",
+        "textdich": "Làm ơn, Sarah, mở mắt ra."
+    },
+    {
+        "start": 271.28,
+        "text": "I'm here with you. Help is coming. The",
+        "textdich": "Tôi ở đây với anh."
+    },
+    {
+        "start": 274.16,
+        "text": "ambulance should be here soon.",
+        "textdich": "Xe cứu thương sắp đến rồi."
+    },
+    {
+        "start": 278.8,
+        "text": "George, are you still there?",
+        "textdich": "George, anh còn đó không?"
+    },
+    {
+        "start": 282.16,
+        "text": "Yes, I'm here.",
+        "textdich": "Vâng, tôi đây."
+    },
+    {
+        "start": 284.72,
+        "text": "Is there any change in her condition?",
+        "textdich": "Có gì thay đổi trong tình trạng của cô ấy không?"
+    },
+    {
+        "start": 288.16,
+        "text": "No, she's still not responding.",
+        "textdich": "Không, cô ấy vẫn không trả lời."
+    },
+    {
+        "start": 292.24,
+        "text": "All right, keep watching her breathing",
+        "textdich": "Được rồi, tiếp tục nhìn cô ấy thở"
+    },
+    {
+        "start": 294.48,
+        "text": "and tell me immediately if anything",
+        "textdich": "Và nói ngay cho tôi biết nếu có bất cứ điều gì"
+    },
+    {
+        "start": 296.4,
+        "text": "changes.",
+        "textdich": "thay đổi."
+    },
+    {
+        "start": 298.96,
+        "text": "I will.",
+        "textdich": "Được rồi."
+    },
+    {
+        "start": 301.68,
+        "text": "Is your front door unlocked?",
+        "textdich": "Cửa trước không khóa à?"
+    },
+    {
+        "start": 305.52,
+        "text": "No, it's locked.",
+        "textdich": "Không, nó bị khóa."
+    },
+    {
+        "start": 308.56,
+        "text": "When it is safe to do so, please make",
+        "textdich": "Khi nào an toàn, hãy làm đi."
+    },
+    {
+        "start": 310.48,
+        "text": "sure the paramedics can enter easily.",
+        "textdich": "Đảm bảo nhân viên y tế có thể vào dễ dàng."
+    },
+    {
+        "start": 313.52,
+        "text": "If another adult is nearby, you can ask",
+        "textdich": "Nếu có người lớn khác gần đây, bạn có thể hỏi"
+    },
+    {
+        "start": 315.92,
+        "text": "them to help.",
+        "textdich": "Họ sẽ giúp."
+    },
+    {
+        "start": 319.12,
+        "text": "Okay,",
+        "textdich": "Được rồi."
+    },
+    {
+        "start": 320.96,
+        "text": "I'll make sure they can get inside.",
+        "textdich": "Tôi sẽ đảm bảo họ có thể vào trong."
+    },
+    {
+        "start": 325.2,
+        "text": "Wait, I can hear a siren.",
+        "textdich": "Chờ đã, tôi có thể nghe tiếng còi báo động."
+    },
+    {
+        "start": 330.4,
+        "text": "That may be the ambulance. Stay on the",
+        "textdich": "Đó có thể là xe cứu thương."
+    },
+    {
+        "start": 332.48,
+        "text": "line until the paramedics reach you.",
+        "textdich": "Cho đến khi nhân viên y tế liên lạc với anh."
+    },
+    {
+        "start": 336.08,
+        "text": "Thank you so much,",
+        "textdich": "Cảm ơn rất nhiều."
+    },
+    {
+        "start": 342.48,
+        "text": "sir. Is this the address where the",
+        "textdich": "Đây là địa chỉ nơi"
+    },
+    {
+        "start": 344.08,
+        "text": "emergency was reported?",
+        "textdich": "Có báo cáo khẩn cấp không?"
+    },
+    {
+        "start": 346.64,
+        "text": "Yes, that's right. Uh,",
+        "textdich": "Phải, đúng vậy."
+    },
+    {
+        "start": 349.12,
+        "text": "okay, sir. We're here to help. Please",
+        "textdich": "Được rồi, chúng tôi ở đây để giúp."
+    },
+    {
+        "start": 351.28,
+        "text": "show us where she is.",
+        "textdich": "Cho chúng tôi biết cô ấy ở đâu."
+    },
+    {
+        "start": 352.72,
+        "text": "Thank you. Please come inside. She's in",
+        "textdich": "Cảm ơn, mời vào."
+    },
+    {
+        "start": 355.04,
+        "text": "the living room.",
+        "textdich": "phòng khách."
+    },
+    {
+        "start": 371.52,
+        "text": "Hello. Are you Sarah's husband?",
+        "textdich": "Xin chào, anh là chồng của Sarah?"
+    },
+    {
+        "start": 374.72,
+        "text": "Yes, I'm George Wilson. How is my wife?",
+        "textdich": "Vâng, tôi là George Wilson."
+    },
+    {
+        "start": 379.04,
+        "text": "We've examined her. She's receiving",
+        "textdich": "Chúng tôi đã khám nghiệm, cô ấy nhận được"
+    },
+    {
+        "start": 381.04,
+        "text": "medical attention.",
+        "textdich": "chăm sóc y tế."
+    },
+    {
+        "start": 382.64,
+        "text": "Is she awake now?",
+        "textdich": "Cô ấy tỉnh rồi à?"
+    },
+    {
+        "start": 384.32,
+        "text": "Yes, she's awake.",
+        "textdich": "Phải, cổ tỉnh rồi."
+    },
+    {
+        "start": 386.64,
+        "text": "We're monitoring her condition.",
+        "textdich": "Chúng tôi đang theo dõi tình trạng của cô ấy."
+    },
+    {
+        "start": 388.8,
+        "text": "Oh, thank goodness. You did the right",
+        "textdich": "Ôi, ơn trời, anh đã làm đúng."
+    },
+    {
+        "start": 391.28,
+        "text": "thing by calling emergency services",
+        "textdich": "điều bằng cách gọi dịch vụ khẩn cấp"
+    },
+    {
+        "start": 393.12,
+        "text": "immediately.",
+        "textdich": "Ngay lập tức."
+    },
+    {
+        "start": 394.96,
+        "text": "I was so frightened. I didn't know what",
+        "textdich": "Tôi đã rất sợ hãi, tôi không biết những gì"
+    },
+    {
+        "start": 397.36,
+        "text": "to do.",
+        "textdich": "để làm."
+    },
+    {
+        "start": 398.64,
+        "text": "You stayed calm and got professional",
+        "textdich": "Anh bình tĩnh và chuyên nghiệp hơn."
+    },
+    {
+        "start": 400.56,
+        "text": "help. That was important.",
+        "textdich": "Điều đó rất quan trọng."
+    },
+    {
+        "start": 402.72,
+        "text": "Can I see her?",
+        "textdich": "Tôi gặp cô ấy được không?"
+    },
+    {
+        "start": 404.64,
+        "text": "Yes, you can see her in a few minutes.",
+        "textdich": "Vâng, anh có thể gặp cô ấy trong vài phút."
+    },
+    {
+        "start": 411.28,
+        "text": "Sarah",
+        "textdich": "Sa - ra"
+    },
+    {
+        "start": 412.16,
+        "text": "George, what happened?",
+        "textdich": "George, chuyện gì đã xảy ra?"
+    },
+    {
+        "start": 414.64,
+        "text": "You were lying on the living room floor.",
+        "textdich": "Anh đang nằm trên sàn phòng khách."
+    },
+    {
+        "start": 417.36,
+        "text": "You weren't responding when I called",
+        "textdich": "Anh không trả lời khi tôi gọi."
+    },
+    {
+        "start": 418.88,
+        "text": "your name. I don't remember much.",
+        "textdich": "Tôi không nhớ nhiều lắm."
+    },
+    {
+        "start": 423.36,
+        "text": "I was so worried about you. I called 911",
+        "textdich": "Em đã rất lo lắng cho anh."
+    },
+    {
+        "start": 426.72,
+        "text": "immediately.",
+        "textdich": "Ngay lập tức."
+    },
+    {
+        "start": 428.16,
+        "text": "Thank you for helping me, George.",
+        "textdich": "Cảm ơn vì đã giúp tôi, George."
+    },
+    {
+        "start": 430.4,
+        "text": "Of course. I'm just glad you're awake.",
+        "textdich": "Tất nhiên, tôi mừng vì anh đã tỉnh."
+    },
+    {
+        "start": 433.76,
+        "text": "What did the doctor say?",
+        "textdich": "Bác sĩ nói sao?"
+    },
+    {
+        "start": 436.32,
+        "text": "The doctor is checking everything.",
+        "textdich": "Bác sĩ đang kiểm tra mọi thứ."
+    },
+    {
+        "start": 439.2,
+        "text": "You [music] need to rest now.",
+        "textdich": "Anh cần nghỉ ngơi ngay bây giờ."
+    },
+    {
+        "start": 442.16,
+        "text": "All right. I'm feeling a little better.",
+        "textdich": "Được rồi, tôi thấy khá hơn rồi."
+    },
+    {
+        "start": 445.28,
+        "text": "Don't worry about anything. I'm right",
+        "textdich": "Đừng lo gì cả."
+    },
+    {
+        "start": 447.2,
+        "text": "here.",
+        "textdich": "Đây."
+    },
+    {
+        "start": 447.84,
+        "text": "Thank you, George.",
+        "textdich": "Cảm ơn, George."
+    },
+    {
+        "start": 449.76,
+        "text": "You're welcome, Sarah.",
+        "textdich": "Không có gì, Sarah."
+    },
+    {
+        "start": 452.16,
+        "text": "Your health is the most important thing",
+        "textdich": "Sức khỏe là điều quan trọng nhất"
+    },
+    {
+        "start": 454.24,
+        "text": "for me, [music] dear.",
+        "textdich": "Cho tôi, em yêu."
+    },
+    {
+        "start": 457.84,
+        "text": "Hello, English learners. Today, you",
+        "textdich": "Chào các bạn, các bạn học tiếng Anh."
+    },
+    {
+        "start": 460.32,
+        "text": "learned an important real life emergency",
+        "textdich": "học được một điều khẩn cấp trong đời sống thật sự quan trọng"
+    },
+    {
+        "start": 462.96,
+        "text": "conversation. We learned how to call",
+        "textdich": "Chúng tôi học cách gọi điện thoại."
+    },
+    {
+        "start": 464.8,
+        "text": "911. First, call 911. Explain your",
+        "textdich": "Đầu tiên, gọi 911."
+    },
+    {
+        "start": 468.64,
+        "text": "emergency, give your address, and answer",
+        "textdich": "Khẩn cấp, cho địa chỉ và trả lời"
+    },
+    {
+        "start": 471.36,
+        "text": "all the operator's questions.",
+        "textdich": "tất cả các câu hỏi của tổng đài."
+    },
+    {
+        "start": 473.84,
+        "text": "Before we end today's video, I have a",
+        "textdich": "Trước khi chúng ta kết thúc video hôm nay, tôi có một"
+    },
+    {
+        "start": 476.24,
+        "text": "question for you.",
+        "textdich": "câu hỏi cho anh."
+    },
+    {
+        "start": 478.0,
+        "text": "Have you ever experienced an emergency",
+        "textdich": "Anh đã bao giờ gặp tình huống khẩn cấp chưa?"
+    },
+    {
+        "start": 480.08,
+        "text": "like this?",
+        "textdich": "Như thế này?"
+    },
+    {
+        "start": 481.84,
+        "text": "In the United States, people call 911",
+        "textdich": "Ở Hoa Kỳ, người ta gọi 911"
+    },
+    {
+        "start": 484.24,
+        "text": "for emergencies. But what about your",
+        "textdich": "Cho trường hợp khẩn cấp."
+    },
+    {
+        "start": 486.4,
+        "text": "country? What is the emergency number in",
+        "textdich": "Số khẩn cấp ở đâu?"
+    },
+    {
+        "start": 488.72,
+        "text": "your country? And which country are you",
+        "textdich": "Anh là đất nước nào?"
+    },
+    {
+        "start": 490.96,
+        "text": "watching from? Please tell us in the",
+        "textdich": "Xin hãy nói cho chúng tôi biết"
+    },
+    {
+        "start": 493.2,
+        "text": "comments below. We would love to know",
+        "textdich": "bình luận bên dưới, chúng tôi muốn biết"
+    },
+    {
+        "start": 495.52,
+        "text": "where you are watching from. Thank you",
+        "textdich": "Nơi bạn đang xem từ."
+    },
+    {
+        "start": 498.4,
+        "text": "so much for watching. Keep practicing",
+        "textdich": "Cứ tiếp tục luyện tập đi."
+    },
+    {
+        "start": 501.2,
+        "text": "your English everyday.",
+        "textdich": "Anh nói tiếng Anh mỗi ngày."
+    },
+    {
+        "start": 503.76,
+        "text": "Don't forget to like, share, and",
+        "textdich": "Đừng quên thích, chia sẻ, và"
+    },
+    {
+        "start": 505.44,
+        "text": "subscribe to our channel. See you in the",
+        "textdich": "Đã đăng ký với kênh của chúng tôi."
+    },
+    {
+        "start": 507.44,
+        "text": "next video. Goodbye everyone.",
+        "textdich": "video tiếp theo, tạm biệt mọi người."
+    },
+    {
+        "start": 510.48,
+        "text": "Now we're going to learn some useful",
+        "textdich": "Bây giờ chúng ta sẽ tìm hiểu một số hữu ích"
+    },
+    {
+        "start": 513.28,
+        "text": "English phrases that you can use in your",
+        "textdich": "Các đoạn văn tiếng Anh mà bạn có thể dùng trong"
+    },
+    {
+        "start": 516.08,
+        "text": "everyday conversations.",
+        "textdich": "Cuộc nói chuyện hàng ngày."
+    },
+    {
+        "start": 519.04,
+        "text": "I will speak slowly and clearly so you",
+        "textdich": "Tôi sẽ nói chậm và rõ ràng như vậy."
+    },
+    {
+        "start": 522.4,
+        "text": "can understand each phrase easily.",
+        "textdich": "có thể dễ dàng hiểu từng cụm từ."
+    },
+    {
+        "start": 526.32,
+        "text": "Listen carefully and repeat after me.",
+        "textdich": "Hãy nghe thật kỹ và lặp lại theo tôi."
+    },
+    {
+        "start": 530.48,
+        "text": "Let's get started.",
+        "textdich": "Bắt đầu thôi."
+    },
+    {
+        "start": 532.96,
+        "text": "I need to get help immediately.",
+        "textdich": "Tôi cần được giúp đỡ ngay lập tức."
+    },
+    {
+        "start": 536.4,
+        "text": "I need to get help immediately.",
+        "textdich": "Tôi cần được giúp đỡ ngay lập tức."
+    },
+    {
+        "start": 540.0,
+        "text": "She's not responding.",
+        "textdich": "Cô ấy không trả lời."
+    },
+    {
+        "start": 542.88,
+        "text": "She's not responding.",
+        "textdich": "Cô ấy không trả lời."
+    },
+    {
+        "start": 545.76,
+        "text": "I need an ambulance. Please,",
+        "textdich": "Tôi cần xe cấp cứu."
+    },
+    {
+        "start": 549.36,
+        "text": "I need an ambulance. Please,",
+        "textdich": "Tôi cần xe cấp cứu."
+    },
+    {
+        "start": 553.04,
+        "text": "please stay calm.",
+        "textdich": "Xin hãy bình tĩnh."
+    },
+    {
+        "start": 555.68,
+        "text": "Please stay calm.",
+        "textdich": "Xin hãy bình tĩnh."
+    },
+    {
+        "start": 558.24,
+        "text": "Tell me what happened.",
+        "textdich": "Nói cho tôi biết chuyện gì đã xảy ra."
+    },
+    {
+        "start": 560.96,
+        "text": "Tell me what happened.",
+        "textdich": "Nói cho tôi biết chuyện gì đã xảy ra."
+    },
+    {
+        "start": 563.68,
+        "text": "She isn't answering me.",
+        "textdich": "Cô ấy không trả lời tôi."
+    },
+    {
+        "start": 566.88,
+        "text": "She isn't answering me.",
+        "textdich": "Cô ấy không trả lời tôi."
+    },
+    {
+        "start": 569.84,
+        "text": "I'm checking her breathing.",
+        "textdich": "Tôi đang kiểm tra nhịp thở của cô ấy."
+    },
+    {
+        "start": 572.8,
+        "text": "I'm checking her breathing.",
+        "textdich": "Tôi đang kiểm tra nhịp thở của cô ấy."
+    },
+    {
+        "start": 575.76,
+        "text": "Please stay on the line with me.",
+        "textdich": "Hãy giữ liên lạc với tôi."
+    },
+    {
+        "start": 579.04,
+        "text": "Please stay on the line with me.",
+        "textdich": "Hãy giữ liên lạc với tôi."
+    },
+    {
+        "start": 582.24,
+        "text": "An ambulance is on its way.",
+        "textdich": "Xe cấp cứu đang đến."
+    },
+    {
+        "start": 585.84,
+        "text": "An ambulance is on its way.",
+        "textdich": "Xe cấp cứu đang đến."
+    },
+    {
+        "start": 589.28,
+        "text": "I'll stay with you and guide you.",
+        "textdich": "Tôi sẽ ở lại với anh và dẫn đường cho anh."
+    },
+    {
+        "start": 592.56,
+        "text": "I'll stay with you and guide you.",
+        "textdich": "Tôi sẽ ở lại với anh và dẫn đường cho anh."
+    },
+    {
+        "start": 596.0,
+        "text": "Please do not leave her alone.",
+        "textdich": "Xin đừng bỏ cô ấy một mình."
+    },
+    {
+        "start": 599.44,
+        "text": "Please do not leave her alone.",
+        "textdich": "Xin đừng bỏ cô ấy một mình."
+    },
+    {
+        "start": 603.04,
+        "text": "Don't try to make her stand up.",
+        "textdich": "Đừng cố bắt cô ấy đứng lên."
+    },
+    {
+        "start": 606.72,
+        "text": "Don't try to make her stand up.",
+        "textdich": "Đừng cố bắt cô ấy đứng lên."
+    },
+    {
+        "start": 610.24,
+        "text": "Avoid moving her unnecessarily.",
+        "textdich": "Tránh di chuyển cô ta không cần thiết."
+    },
+    {
+        "start": 614.24,
+        "text": "Avoid moving her unnecessarily.",
+        "textdich": "Tránh di chuyển cô ta không cần thiết."
+    },
+    {
+        "start": 618.08,
+        "text": "I'm not sure how long she's been like",
+        "textdich": "Tôi không chắc cô ấy như thế bao lâu rồi."
+    },
+    {
+        "start": 621.04,
+        "text": "this.",
+        "textdich": "Cái này."
+    },
+    {
+        "start": 622.8,
+        "text": "I'm not sure how long she's been like",
+        "textdich": "Tôi không chắc cô ấy như thế bao lâu rồi."
+    },
+    {
+        "start": 625.68,
+        "text": "this.",
+        "textdich": "Cái này."
+    },
+    {
+        "start": 627.6,
+        "text": "Does she have any medical conditions?",
+        "textdich": "Cô ấy có điều kiện y tế nào không?"
+    },
+    {
+        "start": 631.68,
+        "text": "Does she have any medical conditions?",
+        "textdich": "Cô ấy có điều kiện y tế nào không?"
+    },
+    {
+        "start": 635.76,
+        "text": "Keep watching her breathing.",
+        "textdich": "Tiếp tục theo dõi nhịp thở của cô ấy."
+    },
+    {
+        "start": 638.88,
+        "text": "Keep watching her breathing.",
+        "textdich": "Tiếp tục theo dõi nhịp thở của cô ấy."
+    },
+    {
+        "start": 642.0,
+        "text": "Is there any change in her condition?",
+        "textdich": "Có gì thay đổi trong tình trạng của cô ấy không?"
+    },
+    {
+        "start": 645.6,
+        "text": "Is there any change in her condition?",
+        "textdich": "Có gì thay đổi trong tình trạng của cô ấy không?"
+    },
+    {
+        "start": 649.36,
+        "text": "Please make sure the paramedics can",
+        "textdich": "Hãy đảm bảo nhân viên y tế có thể."
+    },
+    {
+        "start": 651.84,
+        "text": "enter easily.",
+        "textdich": "vào dễ dàng."
+    },
+    {
+        "start": 654.24,
+        "text": "Please make sure the paramedics can",
+        "textdich": "Hãy đảm bảo nhân viên y tế có thể."
+    },
+    {
+        "start": 656.72,
+        "text": "enter easily.",
+        "textdich": "vào dễ dàng."
+    },
+    {
+        "start": 659.12,
+        "text": "We're going to assess her condition.",
+        "textdich": "Chúng ta sẽ đánh giá tình trạng của cô ấy."
+    },
+    {
+        "start": 662.72,
+        "text": "We're going to assess her condition.",
+        "textdich": "Chúng ta sẽ đánh giá tình trạng của cô ấy."
+    },
+    {
+        "start": 666.4,
+        "text": "We're monitoring her condition.",
+        "textdich": "Chúng tôi đang theo dõi tình trạng của cô ấy."
+    },
+    {
+        "start": 669.84,
+        "text": "We're monitoring her condition.",
+        "textdich": "Chúng tôi đang theo dõi tình trạng của cô ấy."
+    }
+]
