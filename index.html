@@ -707,12 +707,23 @@ function saveSub(id, res){
 /* ---------- Phụ đề + bản dịch có sẵn trên GitHub: Sub/<videoId>.json ---------- */
 // 'Sub/' dùng khi index.html và thư mục Sub nằm cùng một chỗ (vd. GitHub Pages).
 // Nếu khác chỗ, đổi thành: 'https://raw.githubusercontent.com/TEN_BAN/TEN_REPO/main/Sub/'
-const SUB_BASE = 'Sub/';
+const SUB_BASE = 'https://raw.githubusercontent.com/huaanshoang/huaanshoang.github.io/main/Sub/';
 const isViet = arr => /[ăđơưạ-ỹ]/i.test(arr.join(' '));
+
+// raw.githubusercontent nhớ kết quả "chưa có file" vài phút, nên video đang chờ thì hỏi GitHub API
+const freshIds = new Set();
+function fetchSub(videoId){
+  const m = SUB_BASE.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\/(.*)$/);
+  const opts = {cache:'no-store', signal:AbortSignal.timeout(8000)};
+  if(m && freshIds.has(videoId))
+    return fetch(`https://api.github.com/repos/${m[1]}/contents/${m[3]}${videoId}.json?ref=${m[2]}`,
+                 {...opts, headers:{Accept:'application/vnd.github.raw+json'}});
+  return fetch(SUB_BASE + videoId + '.json', opts);
+}
 
 async function captionsGithub(videoId){
   try{
-    const r = await fetch(SUB_BASE + videoId + '.json', {cache:'no-store', signal:AbortSignal.timeout(8000)});
+    const r = await fetchSub(videoId);
     if(!r.ok) return null;                       // chưa có file cho video này
     let list = (await r.json()).map(x => ({t:+x.start, text:String(x.text || ''), vi:String(x.textdich || '')}));
     // Video nói tiếng Việt: text là tiếng Việt, textdich là tiếng Anh -> đảo lại cho đúng nút EN/VI
@@ -769,18 +780,28 @@ const streamlitLink = id => {
   return `<a class="stl" data-id="${esc(id)}" href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600">Lấy phụ đề bằng Streamlit</a>`;
 };
 
-// Sau khi bấm link: cứ 10 giây kiểm tra Sub/<id>.json một lần, tối đa 5 phút
+// Sau khi bấm link: kiểm tra mỗi 15 giây (tối đa 5 phút) và ngay khi bạn quay lại trang
+let checkSub = null;
+function stopWaiting(){ clearInterval(waitTimer); checkSub = null; }
+
 function waitForSub(id){
-  clearInterval(waitTimer);
-  let left = 30;
+  stopWaiting();
+  freshIds.add(id);
+  const end = Date.now() + 5 * 60000;
+  let busy = false;
   $('subinfo').textContent = ' · đang chờ Streamlit…';
-  waitTimer = setInterval(async () => {
+  checkSub = async () => {
+    if(busy) return;
+    busy = true;
     const found = await captionsGithub(id);
-    if(id !== curVideo) return clearInterval(waitTimer);        // đã chọn video khác
-    if(found && found.lines.some(l => l.vi)){ clearInterval(waitTimer); loadSubtitles(id); }
-    else if(--left <= 0){ clearInterval(waitTimer); $('subinfo').innerHTML = ' · chưa thấy file, ' + streamlitLink(id); }
-  }, 10000);
+    busy = false;
+    if(id !== curVideo) return;                                  // đã chọn video khác
+    if(found && found.lines.some(l => l.vi)){ stopWaiting(); loadSubtitles(id); }
+    else if(Date.now() > end){ stopWaiting(); $('subinfo').innerHTML = ' · chưa thấy file, ' + streamlitLink(id); }
+  };
+  waitTimer = setInterval(() => checkSub?.(), 15000);
 }
+document.addEventListener('visibilitychange', () => { if(!document.hidden) checkSub?.(); });
 document.addEventListener('click', e => {
   const a = e.target.closest('a.stl');
   if(a) waitForSub(a.dataset.id);
@@ -788,7 +809,7 @@ document.addEventListener('click', e => {
 
 async function loadSubtitles(videoId){
   const my = ++token;
-  curVideo = videoId; clearInterval(waitTimer);
+  curVideo = videoId; stopWaiting();
   aiReset(videoId);
   lines = []; activeIdx = -1; $('subinfo').textContent = '';
   stopSpeech(); VT.length = 0; TP.length = 0; ORIG.length = 0; prevK = -1;     // làm mới phần đọc tiếng Việt cho video mới
@@ -1248,3 +1269,4 @@ loadChannels();
 </script>
 </body>
 </html>
+
