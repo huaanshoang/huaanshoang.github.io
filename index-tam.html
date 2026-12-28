@@ -1,0 +1,19 @@
+<input id="url" placeholder="Dán link YouTube">
+<button onclick="getSub()">Lấy phụ đề</button>
+<pre id="out"></pre>
+
+<script>
+const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
+
+async function getSub() {
+  const url = document.getElementById("url").value;
+  const res = await fetch(`${WORKER}?url=${encodeURIComponent(url)}`);
+  const data = await res.json();
+  if (!res.ok) return (out.textContent = JSON.stringify(data));
+
+  // offset tính bằng mili-giây
+  out.textContent = data.content
+    .map(s => `[${(s.offset / 1000).toFixed(1)}s] ${s.text}`)
+    .join("\n");
+}
+</script>
