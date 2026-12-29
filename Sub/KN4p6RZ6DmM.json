@@ -1,0 +1,152 @@
+[
+    {
+        "start": 0.42,
+        "text": "Excuse me, is this the security",
+        "textdich": "Xin lỗi, đây là an ninh."
+    },
+    {
+        "start": 2.18,
+        "text": "checkpoint?",
+        "textdich": "Kiểm tra?"
+    },
+    {
+        "start": 3.22,
+        "text": "Yes, ma'am. Please join the queue.",
+        "textdich": "Vâng thưa bà, xin hãy xếp hàng."
+    },
+    {
+        "start": 5.62,
+        "text": "Please place your handbag and belongings",
+        "textdich": "Xin hãy để túi xách và đồ đạc của bạn"
+    },
+    {
+        "start": 7.46,
+        "text": "in a tray.",
+        "textdich": "trong một cái khay."
+    },
+    {
+        "start": 8.66,
+        "text": "Of course. Should I take off my jacket",
+        "textdich": "Tất nhiên, tôi có nên cởi áo khoác ra không?"
+    },
+    {
+        "start": 11.18,
+        "text": "too?",
+        "textdich": "Cả anh nữa à?"
+    },
+    {
+        "start": 12.22,
+        "text": "Yes, please. You can place it in the",
+        "textdich": "Vâng, làm ơn, bạn có thể đặt nó vào"
+    },
+    {
+        "start": 14.06,
+        "text": "tray. Do you have any electronic devices",
+        "textdich": "Khay. Bạn có bất kỳ thiết bị điện tử nào"
+    },
+    {
+        "start": 16.54,
+        "text": "in your bag?",
+        "textdich": "Trong túi xách của anh?"
+    },
+    {
+        "start": 17.5,
+        "text": "Yes, I have a mobile phone and a tablet.",
+        "textdich": "Vâng, tôi có điện thoại di động và máy tính bảng."
+    },
+    {
+        "start": 24.46,
+        "text": "Please take them out and place them in a",
+        "textdich": "Xin hãy đưa họ ra và đặt họ vào một"
+    },
+    {
+        "start": 26.14,
+        "text": "separate tray.",
+        "textdich": "Một khay riêng biệt."
+    },
+    {
+        "start": 27.42,
+        "text": "All right. Here they are.",
+        "textdich": "Họ đây rồi."
+    },
+    {
+        "start": 29.9,
+        "text": "Do you have any sharp objects in your",
+        "textdich": "Bạn có bất kỳ vật nhọn trong của bạn"
+    },
+    {
+        "start": 31.58,
+        "text": "handbag?",
+        "textdich": "Túi xách?"
+    },
+    {
+        "start": 32.74,
+        "text": "No, I don't. I only have my glasses and",
+        "textdich": "Không, tôi chỉ có kính thôi."
+    },
+    {
+        "start": 34.78,
+        "text": "some tissues.",
+        "textdich": "Vài cái khăn giấy."
+    },
+    {
+        "start": 36.18,
+        "text": "That's fine. Please wait a moment while",
+        "textdich": "Không sao, đợi một chút."
+    },
+    {
+        "start": 38.14,
+        "text": "we check your bag.",
+        "textdich": "Chúng tôi sẽ kiểm tra túi của anh."
+    },
+    {
+        "start": 39.68,
+        "text": "Please walk through the metal detector.",
+        "textdich": "Xin vui lòng đi qua máy dò kim loại."
+    },
+    {
+        "start": 41.92,
+        "text": "Should I remove my shoes?",
+        "textdich": "Tôi có nên cởi giày không?"
+    },
+    {
+        "start": 43.72,
+        "text": "No, you can keep your shoes on.",
+        "textdich": "Không, anh có thể mang giày vào."
+    },
+    {
+        "start": 48.68,
+        "text": "Everything is fine. You can collect your",
+        "textdich": "Mọi thứ đều ổn."
+    },
+    {
+        "start": 50.32,
+        "text": "belongings.",
+        "textdich": "đồ đạc."
+    },
+    {
+        "start": 51.16,
+        "text": "Thank you. Where can I find gate 12?",
+        "textdich": "Cám ơn, tôi có thể tìm cổng số 12 ở đâu?"
+    },
+    {
+        "start": 54.0,
+        "text": "Go straight ahead and turn left. You'll",
+        "textdich": "Đi thẳng và rẽ trái."
+    },
+    {
+        "start": 55.8,
+        "text": "see the gate signs.",
+        "textdich": "Thấy các biển hiệu cổng."
+    },
+    {
+        "start": 57.56,
+        "text": "Wonderful. Thank you for your help.",
+        "textdich": "Cám ơn vì đã giúp."
+    },
+    {
+        "start": 59.76,
+        "text": "You're welcome. Have a pleasant flight.",
+        "textdich": "Không có chi, chúc chuyến bay vui vẻ."
+    }
+]
