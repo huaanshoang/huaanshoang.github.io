@@ -126,7 +126,7 @@ select:disabled{opacity:.6}
 #kindBar label{position:relative; display:grid; place-items:center; height:28px; padding:0 12px; margin:0; border-radius:8px;
   font-size:12px; font-weight:400; letter-spacing:0; color:var(--muted); cursor:pointer; white-space:nowrap; transition:background .15s, color .15s}
 #kindBar input{position:absolute; opacity:0; width:0; height:0; margin:0; pointer-events:none}
-#kindBar label:has(input:checked){background:rgb(106, 106, 154); color:var(--accent); font-weight:600}
+#kindBar label:has(input:checked){background:transparent; color:var(--accent); font-weight:600}
 #kindBar label:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:1px}
 
 /* ---------- Học với AI Groq ---------- */
@@ -151,7 +151,7 @@ select:disabled{opacity:.6}
     color:var(--ink);
   }
   #kindBar label{color:var(--ink)}
-  #kindBar label:has(input:checked){background:rgb(159, 159, 168); color:#fff}
+  #kindBar label:has(input:checked){background:transparent; color:#fff}
 }
 /* Giữ toàn bộ nội dung rộng tối đa 720px và nằm giữa, menu ngang bằng khung video */
 body{max-width:720px; margin:0 auto}
@@ -260,7 +260,7 @@ const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của 
 // Tốt nhất là tự dựng proxy riêng (vd. Cloudflare Worker) rồi điền vào đây,
 // ví dụ: 'https://ten-ban.workers.dev/?url='
 
-const NVIDEO = 10;
+const NVIDEO = -1;
 const YT_API_KEY = '';   // tùy chọn: khóa YouTube Data API v3 (ổn định nhất cho danh sách video)
 
 const MY_PROXY_CFG = 'https://orange-mountain-94d5.huaanshoang.workers.dev/';  // tùy chọn: địa chỉ Worker, vd. 'https://ten-ban.ten-tai-khoan.workers.dev' (có hay không có /?url= đều được)
