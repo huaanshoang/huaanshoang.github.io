@@ -1,0 +1,42 @@
+[
+    {
+        "start": 0.44,
+        "text": "He is a burglar.",
+        "textdich": "Hắn là một tên trộm."
+    },
+    {
+        "start": 3.08,
+        "text": "Breaks into a house to steal.",
+        "textdich": "Đột nhập vào nhà để trộm."
+    },
+    {
+        "start": 8.2,
+        "text": "He is a snatcher.",
+        "textdich": "Hắn là kẻ bắt cóc."
+    },
+    {
+        "start": 10.36,
+        "text": "Quickly grab somethings and run away.",
+        "textdich": "Nhanh chóng lấy một cái gì đó và chạy đi."
+    },
+    {
+        "start": 14.92,
+        "text": "He is a shoplifter.",
+        "textdich": "Hắn là một tên trộm đồ."
+    },
+    {
+        "start": 17.2,
+        "text": "Steals items from store.",
+        "textdich": "Lấy trộm đồ từ cửa hàng."
+    },
+    {
+        "start": 22.36,
+        "text": "He is a robber.",
+        "textdich": "Hắn là một tên cướp."
+    },
+    {
+        "start": 24.36,
+        "text": "Takes money by force.",
+        "textdich": "Lấy tiền bằng vũ lực."
+    }
+]
