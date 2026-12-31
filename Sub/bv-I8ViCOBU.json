@@ -1,0 +1,1172 @@
+[
+    {
+        "start": 0.1,
+        "text": "Wow, what an amazing cruise.",
+        "textdich": "Thật là một chuyến đi tuyệt vời."
+    },
+    {
+        "start": 2.3,
+        "text": "Hey, don' throw that into the ocean.",
+        "textdich": "Ê, đừng ném cái đó xuống biển."
+    },
+    {
+        "start": 4.3,
+        "text": "Oh, sorry. Please be careful. Thanks for",
+        "textdich": "Oh, xin lỗi, xin hãy cẩn thận."
+    },
+    {
+        "start": 6.4,
+        "text": "the warning.",
+        "textdich": "cảnh báo."
+    },
+    {
+        "start": 6.8,
+        "text": "The line starts over there.",
+        "textdich": "Dòng bắt đầu từ đằng kia."
+    },
+    {
+        "start": 8.52,
+        "text": "[music]",
+        "textdich": "[âm nhạc]"
+    },
+    {
+        "start": 10.6,
+        "text": "Can I look inside this boat?",
+        "textdich": "Tôi có thể xem bên trong chiếc thuyền này không?"
+    },
+    {
+        "start": 12.2,
+        "text": "No, that's emergency equipment.",
+        "textdich": "Không, đó là thiết bị khẩn cấp."
+    },
+    {
+        "start": 14.5,
+        "text": "I won't touch anything.",
+        "textdich": "Tôi sẽ không động vào bất cứ thứ gì."
+    },
+    {
+        "start": 16.2,
+        "text": "Keep clear so the crew can use it.",
+        "textdich": "Giữ cho rõ để phi hành đoàn có thể sử dụng nó."
+    },
+    {
+        "start": 20.7,
+        "text": "What's behind this door?",
+        "textdich": "Cái gì đằng sau cánh cửa này?"
+    },
+    {
+        "start": 22.1,
+        "text": "It's a restricted crew area.",
+        "textdich": "Đó là khu vực giới hạn thủy thủ đoàn."
+    },
+    {
+        "start": 24.0,
+        "text": "I just want a quick look.",
+        "textdich": "Tôi chỉ muốn xem qua một chút."
+    },
+    {
+        "start": 25.3,
+        "text": "Guests must stay in public areas.",
+        "textdich": "Khách mời phải ở lại nơi công cộng."
+    },
+    {
+        "start": 30.3,
+        "text": "I'm saving these chairs for our group.",
+        "textdich": "Tôi để dành mấy cái ghế này cho nhóm chúng ta."
+    },
+    {
+        "start": 32.4,
+        "text": "You can't reserve them for hours.",
+        "textdich": "Anh không thể giữ chúng hàng giờ được."
+    },
+    {
+        "start": 34.8,
+        "text": "We'll be back after lunch.",
+        "textdich": "Chúng tôi sẽ quay lại sau bữa trưa."
+    },
+    {
+        "start": 36.2,
+        "text": "Use a chair when you're actually here.",
+        "textdich": "Hãy dùng ghế khi anh thực sự ở đây."
+    },
+    {
+        "start": 40.1,
+        "text": "The towel will dry faster out here.",
+        "textdich": "Khăn tắm sẽ khô nhanh hơn ở đây."
+    },
+    {
+        "start": 42.7,
+        "text": "It could blow off the railing.",
+        "textdich": "Nó có thể làm hỏng đường ray."
+    },
+    {
+        "start": 44.5,
+        "text": "I thought the clip was secure.",
+        "textdich": "Tôi tưởng đoạn clip đã được bảo mật."
+    },
+    {
+        "start": 46.1,
+        "text": "Use the towel rack inside instead.",
+        "textdich": "Thay vào đó, dùng giá khăn bên trong."
+    },
+    {
+        "start": 50.4,
+        "text": "I'll warm this meal right here.",
+        "textdich": "Tôi sẽ hâm nóng bữa ăn này ngay đây."
+    },
+    {
+        "start": 52.5,
+        "text": "That appliance isn't permitted in",
+        "textdich": "Thiết bị đó không được phép vào."
+    },
+    {
+        "start": 54.0,
+        "text": "cabins.",
+        "textdich": "Căn nhà gỗ."
+    },
+    {
+        "start": 54.7,
+        "text": "I didn't know there were restrictions.",
+        "textdich": "Tôi không biết là có những hạn chế."
+    },
+    {
+        "start": 56.3,
+        "text": "Ask room service for a safe option.",
+        "textdich": "Yêu cầu dịch vụ phòng cho một lựa chọn an toàn."
+    },
+    {
+        "start": 60.1,
+        "text": "This whole process is ridiculous.",
+        "textdich": "Quá trình này thật lố bịch."
+    },
+    {
+        "start": 62.5,
+        "text": "The crew member is trying to help.",
+        "textdich": "Thành viên phi hành đoàn đang cố giúp đỡ."
+    },
+    {
+        "start": 64.4,
+        "text": "I've been waiting for ages.",
+        "textdich": "Tôi đã chờ lâu lắm rồi."
+    },
+    {
+        "start": 66.3,
+        "text": "Explain the problem without being rude.",
+        "textdich": "Giải thích vấn đề mà không thô lỗ."
+    },
+    {
+        "start": 70.5,
+        "text": "It's probably a routine announcement.",
+        "textdich": "Nó có thể là một thông báo thông thường."
+    },
+    {
+        "start": 72.5,
+        "text": "That alarm may signal a real emergency.",
+        "textdich": "Báo động đó có thể báo hiệu khẩn cấp."
+    },
+    {
+        "start": 75.0,
+        "text": "Where should we go? Follow the crew to",
+        "textdich": "Chúng ta nên đi đâu đây?"
+    },
+    {
+        "start": 76.9,
+        "text": "the muster station.",
+        "textdich": "Trạm tập trung."
+    },
+    {
+        "start": 80.6,
+        "text": "Do we really need this drill?",
+        "textdich": "Chúng ta có thật sự cần cái khoan này không?"
+    },
+    {
+        "start": 82.2,
+        "text": "Yes, every passenger must attend.",
+        "textdich": "Phải, mọi hành khách phải tham dự."
+    },
+    {
+        "start": 84.6,
+        "text": "Even experienced travelers?",
+        "textdich": "Ngay cả những du khách có kinh nghiệm?"
+    },
+    {
+        "start": 86.1,
+        "text": "Absolutely. Emergencies can happen",
+        "textdich": "Hoàn toàn có thể xảy ra."
+    },
+    {
+        "start": 88.4,
+        "text": "without warning.",
+        "textdich": "mà không báo trước."
+    },
+    {
+        "start": 90.3,
+        "text": "Hurry up. Dinner starts soon.",
+        "textdich": "Nhanh lên, bữa tối sẽ sớm bắt đầu."
+    },
+    {
+        "start": 92.3,
+        "text": "Slow down. The floor can be slippery.",
+        "textdich": "Chậm lại, sàn nhà trơn quá."
+    },
+    {
+        "start": 94.8,
+        "text": "I don't want to arrive late.",
+        "textdich": "Tôi không muốn đến muộn."
+    },
+    {
+        "start": 96.4,
+        "text": "Being safe matters more than being",
+        "textdich": "Trở nên an toàn không chỉ quan trọng"
+    },
+    {
+        "start": 97.9,
+        "text": "first.",
+        "textdich": "Đầu tiên."
+    },
+    {
+        "start": 100.4,
+        "text": "This angle makes a better photo.",
+        "textdich": "Góc này làm cho một bức ảnh tốt hơn."
+    },
+    {
+        "start": 102.4,
+        "text": "Step back. You're leaning too far.",
+        "textdich": "Lùi lại, anh đang nghiêng quá xa."
+    },
+    {
+        "start": 104.8,
+        "text": "I can keep my balance.",
+        "textdich": "Tôi có thể giữ thăng bằng."
+    },
+    {
+        "start": 106.8,
+        "text": "Please don't risk a serious fall.",
+        "textdich": "Xin đừng mạo hiểm một cú ngã nghiêm trọng."
+    },
+    {
+        "start": 110.3,
+        "text": "Hold on. I need a better view.",
+        "textdich": "Chờ đã, tôi cần tầm nhìn tốt hơn."
+    },
+    {
+        "start": 112.2,
+        "text": "Get down. That railing isn't a platform.",
+        "textdich": "Cúi xuống, đường ray đó không phải là nền tảng."
+    },
+    {
+        "start": 114.5,
+        "text": "It's only for one quick picture.",
+        "textdich": "Chỉ là một bức ảnh ngắn thôi."
+    },
+    {
+        "start": 116.1,
+        "text": "You could fall overboard. Move away.",
+        "textdich": "Anh có thể té xuống biển, tránh ra."
+    },
+    {
+        "start": 120.7,
+        "text": "I know way back.",
+        "textdich": "Tôi biết đường về."
+    },
+    {
+        "start": 122.29,
+        "text": "The crew has closed that route.",
+        "textdich": "Phi hành đoàn đã phong tỏa lộ trình."
+    },
+    {
+        "start": 124.69,
+        "text": "It looks safe to me.",
+        "textdich": "Nó có vẻ an toàn với tôi."
+    },
+    {
+        "start": 126.09,
+        "text": "Please follow their directions. They",
+        "textdich": "Xin hãy làm theo hướng dẫn của họ."
+    },
+    {
+        "start": 127.69,
+        "text": "know the conditions.",
+        "textdich": "Biết điều kiện."
+    },
+    {
+        "start": 130.59,
+        "text": "Your child is heading toward the pool.",
+        "textdich": "Con anh đang hướng về hồ bơi."
+    },
+    {
+        "start": 132.69,
+        "text": "I thought they were beside me.",
+        "textdich": "Tôi tưởng họ ở bên cạnh tôi."
+    },
+    {
+        "start": 134.29,
+        "text": "Please keep them within reach.",
+        "textdich": "Xin hãy giữ họ trong tầm tay."
+    },
+    {
+        "start": 136.29,
+        "text": "You're right. I'll stay with them.",
+        "textdich": "Anh nói đúng, tôi sẽ ở lại với họ."
+    },
+    {
+        "start": 140.19,
+        "text": "I'll leave my bag here briefly.",
+        "textdich": "Tôi sẽ để túi xách lại đây một chút."
+    },
+    {
+        "start": 141.99,
+        "text": "That doorway must remain clear.",
+        "textdich": "Cánh cửa đó phải an toàn."
+    },
+    {
+        "start": 143.89,
+        "text": "It's only blocking part of it.",
+        "textdich": "Nó chỉ chặn một phần của nó."
+    },
+    {
+        "start": 146.09,
+        "text": "Move it now. Everyone needs that exit.",
+        "textdich": "Mọi người cần lối ra đó."
+    },
+    {
+        "start": 150.39,
+        "text": "I'll just grab one small plate. Everyone",
+        "textdich": "Tôi sẽ lấy một đĩa nhỏ."
+    },
+    {
+        "start": 152.79,
+        "text": "here is waiting in line.",
+        "textdich": "Đây là hàng chờ."
+    },
+    {
+        "start": 154.69,
+        "text": "I didn't notice the queue. Please join",
+        "textdich": "Tôi không để ý việc xếp hàng."
+    },
+    {
+        "start": 156.89,
+        "text": "the back and wait your turn.",
+        "textdich": "Lùi lại và chờ đến lượt mình."
+    },
+    {
+        "start": 160.19,
+        "text": "I can barely hear you here.",
+        "textdich": "Tôi hầu như không nghe thấy anh ở đây."
+    },
+    {
+        "start": 162.09,
+        "text": "This lounge is meant to stay quiet.",
+        "textdich": "Phòng nghỉ này là để giữ yên lặng."
+    },
+    {
+        "start": 163.99,
+        "text": "I I I'll finish the call quickly.",
+        "textdich": "Tôi sẽ nhanh chóng hoàn thành cuộc gọi."
+    },
+    {
+        "start": 165.69,
+        "text": "Please step outside to continue it.",
+        "textdich": "Xin hãy bước ra ngoài để tiếp tục."
+    },
+    {
+        "start": 170.59,
+        "text": "That door was louder than I expected.",
+        "textdich": "Cánh cửa đó to hơn tôi tưởng."
+    },
+    {
+        "start": 172.49,
+        "text": "People are sleeping in nearby cabins.",
+        "textdich": "Mọi người đang ngủ trong những căn nhà gỗ gần đó."
+    },
+    {
+        "start": 174.49,
+        "text": "The door closes by itself.",
+        "textdich": "Cánh cửa tự đóng."
+    },
+    {
+        "start": 176.29,
+        "text": "Hold it gently until it shuts.",
+        "textdich": "Giữ nó nhẹ nhàng cho đến khi nó đóng cửa."
+    },
+    {
+        "start": 180.39,
+        "text": "I think this is my seat.",
+        "textdich": "Tôi nghĩ đây là chỗ ngồi của tôi."
+    },
+    {
+        "start": 182.19,
+        "text": "Check your ticket before sitting down.",
+        "textdich": "Kiểm tra vé trước khi ngồi xuống."
+    },
+    {
+        "start": 183.99,
+        "text": "My ticket says row 12. We're in row 14.",
+        "textdich": "Vé của tôi nói hàng 12, chúng tôi ở hàng 14."
+    },
+    {
+        "start": 187.29,
+        "text": "Let's move.",
+        "textdich": "Đi thôi."
+    },
+    {
+        "start": 190.29,
+        "text": "Excuse me. I need to get through.",
+        "textdich": "Xin lỗi, tôi cần đi qua."
+    },
+    {
+        "start": 192.69,
+        "text": "Pushing could make someone lose balance.",
+        "textdich": "Đẩy có thể làm cho một người mất thăng bằng."
+    },
+    {
+        "start": 194.79,
+        "text": "We're going to miss the group.",
+        "textdich": "Chúng ta sẽ lỡ mất."
+    },
+    {
+        "start": 196.69,
+        "text": "Stay calm. The line is moving.",
+        "textdich": "Bình tĩnh, đường dây đang di chuyển."
+    },
+    {
+        "start": 200.39,
+        "text": "I'll leave my bag here.",
+        "textdich": "Tôi sẽ để túi xách ở đây."
+    },
+    {
+        "start": 202.39,
+        "text": "Don't leave valuables unattended in",
+        "textdich": "Đừng để đồ quý giá vô đây."
+    },
+    {
+        "start": 204.09,
+        "text": "public.",
+        "textdich": "Công khai."
+    },
+    {
+        "start": 204.69,
+        "text": "I'll only be gone a minute.",
+        "textdich": "Tôi chỉ đi có một phút thôi."
+    },
+    {
+        "start": 206.09,
+        "text": "Take them with you to be safe.",
+        "textdich": "Đem chúng theo để an toàn."
+    },
+    {
+        "start": 210.29,
+        "text": "Let's keep discussing our plans.",
+        "textdich": "Hãy tiếp tục thảo luận về kế hoạch của chúng ta."
+    },
+    {
+        "start": 212.29,
+        "text": "The captain is making an announcement.",
+        "textdich": "Thuyền trưởng đang thông báo."
+    },
+    {
+        "start": 214.29,
+        "text": "We already know today's schedule.",
+        "textdich": "Chúng ta đã biết lịch trình hôm nay rồi."
+    },
+    {
+        "start": 216.29,
+        "text": "Other guests may need this information.",
+        "textdich": "Những vị khách khác có thể cần thông tin này."
+    },
+    {
+        "start": 218.69,
+        "text": "We already talk talk over",
+        "textdich": "Chúng ta đã nói chuyện rồi."
+    },
+    {
+        "start": 220.19,
+        "text": "This song sounds great in here.",
+        "textdich": "Bài hát này nghe hay đấy."
+    },
+    {
+        "start": 222.19,
+        "text": "The volume is disturbing our neighbors.",
+        "textdich": "Tập này làm phiền hàng xóm chúng tôi."
+    },
+    {
+        "start": 224.49,
+        "text": "I didn't realize it carried so far.",
+        "textdich": "Tôi không nhận ra nó đã đi quá xa."
+    },
+    {
+        "start": 226.29,
+        "text": "Use headphones or turn it down.",
+        "textdich": "Dùng tai nghe hoặc vặn nó xuống."
+    },
+    {
+        "start": 230.29,
+        "text": "I can't find my cabin card.",
+        "textdich": "Tôi không tìm thấy thẻ cabin của tôi."
+    },
+    {
+        "start": 232.39,
+        "text": "Check the holder on your beach bag.",
+        "textdich": "Kiểm tra cái túi bãi biển của anh đi."
+    },
+    {
+        "start": 234.49,
+        "text": "I completely forgot I put it there.",
+        "textdich": "Tôi quên mất là đã để nó ở đó."
+    },
+    {
+        "start": 236.69,
+        "text": "Keep it somewhere easy to reach.",
+        "textdich": "Giữ nó ở nơi dễ với tới."
+    },
+    {
+        "start": 240.29,
+        "text": "Can I flush this wipe?",
+        "textdich": "Tôi có thể xả nước vào cái khăn này không?"
+    },
+    {
+        "start": 241.59,
+        "text": "No. No.",
+        "textdich": "Không."
+    },
+    {
+        "start": 242.69,
+        "text": "Wipes can damage the plumbing.",
+        "textdich": "Nước có thể làm hư đường ống nước."
+    },
+    {
+        "start": 244.29,
+        "text": "Even the ones labeled flushable?",
+        "textdich": "Thậm chí cả những cái có nhãn là dễ xả?"
+    },
+    {
+        "start": 246.59,
+        "text": "Put it in the bathroom bin instead.",
+        "textdich": "Thay vào đó hãy để nó trong nhà vệ sinh."
+    },
+    {
+        "start": 250.09,
+        "text": "The ocean breeze feels wonderful.",
+        "textdich": "Gió biển thật tuyệt vời."
+    },
+    {
+        "start": 252.69,
+        "text": "Close the balcony door, please.",
+        "textdich": "Làm ơn đóng cửa ban công."
+    },
+    {
+        "start": 254.69,
+        "text": "I wanted some fresh air.",
+        "textdich": "Tôi muốn hít thở không khí trong lành."
+    },
+    {
+        "start": 256.29,
+        "text": "Open it while you're there, then shut it",
+        "textdich": "Hãy mở nó khi bạn ở đó, sau đó đóng nó lại."
+    },
+    {
+        "start": 257.89,
+        "text": "securely.",
+        "textdich": "Được an toàn."
+    },
+    {
+        "start": 260.49,
+        "text": "The floor is getting wetter.",
+        "textdich": "Sàn nhà ướt hơn rồi."
+    },
+    {
+        "start": 262.49,
+        "text": "We should report the leak immediately.",
+        "textdich": "Chúng ta nên báo cáo vụ rò rỉ ngay."
+    },
+    {
+        "start": 264.89,
+        "text": "Maybe it will stop on its own.",
+        "textdich": "Có lẽ nó sẽ tự dừng lại."
+    },
+    {
+        "start": 266.89,
+        "text": "Let's call maintenance before it",
+        "textdich": "Hãy gọi bảo trì trước khi nó"
+    },
+    {
+        "start": 267.89,
+        "text": "spreads.",
+        "textdich": "lây lan."
+    },
+    {
+        "start": 270.19,
+        "text": "These towels look freshly delivered.",
+        "textdich": "Mấy cái khăn này trông mới giao."
+    },
+    {
+        "start": 272.39,
+        "text": "They belong to someone else's cabin.",
+        "textdich": "Chúng thuộc về ngôi nhà của người khác."
+    },
+    {
+        "start": 274.49,
+        "text": "I thought they were extra supplies.",
+        "textdich": "Tôi tưởng đó là đồ dự trữ."
+    },
+    {
+        "start": 276.19,
+        "text": "Ask your cabin attendant for your own.",
+        "textdich": "Hỏi tiếp viên của anh đi."
+    },
+    {
+        "start": 280.29,
+        "text": "I'll cover this detector for a minute.",
+        "textdich": "Tôi sẽ kiểm tra cái máy dò này trong một phút."
+    },
+    {
+        "start": 282.19,
+        "text": "Don't touch or disable that device.",
+        "textdich": "Đừng chạm vào hay tắt thiết bị đó."
+    },
+    {
+        "start": 284.69,
+        "text": "The alarm might go off.",
+        "textdich": "Báo động có thể phát ra."
+    },
+    {
+        "start": 286.79,
+        "text": "Switch off the appliance and alert the",
+        "textdich": "Tắt các thiết bị và báo động"
+    },
+    {
+        "start": 288.49,
+        "text": "crew.",
+        "textdich": "Phi hành đoàn."
+    },
+    {
+        "start": 290.39,
+        "text": "Which cabin is ours again?",
+        "textdich": "Căn nhà gỗ nào là của chúng ta?"
+    },
+    {
+        "start": 292.19,
+        "text": "Check the number on your key card.",
+        "textdich": "Kiểm tra số trên thẻ của anh đi."
+    },
+    {
+        "start": 294.09,
+        "text": "Right. We're on deck seven.",
+        "textdich": "Chúng ta đang ở boong số 7."
+    },
+    {
+        "start": 296.29,
+        "text": "Follow the signs to our cabin.",
+        "textdich": "Theo biển hiệu đến cabin của chúng ta."
+    },
+    {
+        "start": 300.69,
+        "text": "Are you leaving the door open?",
+        "textdich": "Anh để cửa mở đấy à?"
+    },
+    {
+        "start": 302.49,
+        "text": "I thought it had closed behind me.",
+        "textdich": "Tôi nghĩ nó đã đóng cửa sau lưng tôi."
+    },
+    {
+        "start": 304.29,
+        "text": "Let's check it before we go.",
+        "textdich": "Hãy kiểm tra trước khi đi."
+    },
+    {
+        "start": 306.09,
+        "text": "Good idea. Always make sure it's shut.",
+        "textdich": "Lúc nào cũng phải chắc chắn là nó đóng cửa."
+    },
+    {
+        "start": 310.19,
+        "text": "These rolls look freshly baked.",
+        "textdich": "Những cuộn giấy này trông mới mẻ quá."
+    },
+    {
+        "start": 312.39,
+        "text": "Use the serving tongs, please.",
+        "textdich": "Làm ơn dùng cái kẹp phục vụ."
+    },
+    {
+        "start": 314.39,
+        "text": "I didn't see them beside the basket.",
+        "textdich": "Tôi không thấy chúng bên cạnh cái giỏ."
+    },
+    {
+        "start": 316.29,
+        "text": "Shared food needs clean serving",
+        "textdich": "Thức ăn chia sẻ cần được phục vụ sạch sẽ"
+    },
+    {
+        "start": 318.09,
+        "text": "utensils.",
+        "textdich": "Vũ khí."
+    },
+    {
+        "start": 320.39,
+        "text": "I'll use this plate again.",
+        "textdich": "Tôi sẽ dùng lại cái đĩa này."
+    },
+    {
+        "start": 321.99,
+        "text": "Please take a clean plate each time.",
+        "textdich": "Xin hãy lấy đĩa sạch mỗi lần."
+    },
+    {
+        "start": 324.39,
+        "text": "It's easier to carry this one.",
+        "textdich": "Mang cái này dễ hơn."
+    },
+    {
+        "start": 325.99,
+        "text": "The clean plate station is right there.",
+        "textdich": "Đài phát thanh sạch sẽ ở ngay đó."
+    },
+    {
+        "start": 330.39,
+        "text": "My eyes were bigger than my appetite.",
+        "textdich": "Mắt tôi to hơn cả khẩu vị của tôi."
+    },
+    {
+        "start": 332.39,
+        "text": "Take a smaller portion next time.",
+        "textdich": "Lần sau hãy lấy một phần nhỏ hơn."
+    },
+    {
+        "start": 334.39,
+        "text": "I wanted to try everything.",
+        "textdich": "Tôi muốn thử mọi thứ."
+    },
+    {
+        "start": 336.29,
+        "text": "You can always come back for more.",
+        "textdich": "Lúc nào anh cũng có thể quay lại lấy thêm."
+    },
+    {
+        "start": 340.39,
+        "text": "I'll take some of everything.",
+        "textdich": "Tôi sẽ lấy hết mọi thứ."
+    },
+    {
+        "start": 342.29,
+        "text": "Start with smaller portions.",
+        "textdich": "Bắt đầu với những phần nhỏ hơn."
+    },
+    {
+        "start": 344.39,
+        "text": "I want to try every dish.",
+        "textdich": "Tôi muốn thử mọi món ăn."
+    },
+    {
+        "start": 346.19,
+        "text": "You can come back for more.",
+        "textdich": "Anh có thể quay lại để lấy thêm."
+    },
+    {
+        "start": 348.89,
+        "text": "This bit.",
+        "textdich": "Cái này."
+    },
+    {
+        "start": 350.49,
+        "text": "That dessert looks safe for me.",
+        "textdich": "Món tráng miệng đó có vẻ an toàn đối với tôi."
+    },
+    {
+        "start": 352.19,
+        "text": "Check the allergy label before choosing.",
+        "textdich": "Kiểm tra nhãn hiệu dị ứng trước khi chọn."
+    },
+    {
+        "start": 354.36,
+        "text": "[music]",
+        "textdich": "[âm nhạc]"
+    },
+    {
+        "start": 354.79,
+        "text": "I can't tell what's inside.",
+        "textdich": "Tôi không biết có gì bên trong."
+    },
+    {
+        "start": 356.59,
+        "text": "Ask the staff about the ingredients",
+        "textdich": "Hỏi nhân viên về nguyên liệu"
+    },
+    {
+        "start": 358.09,
+        "text": "first.",
+        "textdich": "Đầu tiên."
+    },
+    {
+        "start": 360.39,
+        "text": "This spoon is already in my hand.",
+        "textdich": "Cái thìa này đã nằm trong tay tôi rồi."
+    },
+    {
+        "start": 362.19,
+        "text": "Use the utensil assigned to each dish.",
+        "textdich": "Dùng ống tiểu được chỉ định cho mỗi món ăn."
+    },
+    {
+        "start": 364.99,
+        "text": "Does it",
+        "textdich": "Làm đi."
+    },
+    {
+        "start": 365.5,
+        "text": "make a difference?",
+        "textdich": "Tạo ra sự khác biệt?"
+    },
+    {
+        "start": 366.6,
+        "text": "It helps prevent cross contact between",
+        "textdich": "Nó giúp ngăn chặn liên lạc giữa"
+    },
+    {
+        "start": 368.89,
+        "text": "foods.",
+        "textdich": "Thức ăn."
+    },
+    {
+        "start": 370.6,
+        "text": "I'll just grab the dessert quickly.",
+        "textdich": "Tôi sẽ lấy món tráng miệng nhanh thôi."
+    },
+    {
+        "start": 372.6,
+        "text": "Please wait behind those guests.",
+        "textdich": "Xin hãy chờ phía sau những vị khách đó."
+    },
+    {
+        "start": 374.6,
+        "text": "The line looks much shorter here.",
+        "textdich": "Đường dây ở đây có vẻ ngắn hơn nhiều."
+    },
+    {
+        "start": 376.6,
+        "text": "Everyone deserves the same fair turn.",
+        "textdich": "Tất cả mọi người đều xứng đáng có cùng một lối đi công bằng."
+    },
+    {
+        "start": 380.5,
+        "text": "That dish looks delicious.",
+        "textdich": "Món đó trông ngon quá."
+    },
+    {
+        "start": 382.5,
+        "text": "Ask before taking food from their plate.",
+        "textdich": "Hỏi trước khi lấy thức ăn từ đĩa của họ."
+    },
+    {
+        "start": 384.8,
+        "text": "I thought they were finished.",
+        "textdich": "Tôi tưởng họ đã xong rồi."
+    },
+    {
+        "start": 386.19,
+        "text": "Let them decide what to share.",
+        "textdich": "Hãy để họ quyết định chia sẻ cái gì."
+    },
+    {
+        "start": 390.3,
+        "text": "This plate has been here for hours.",
+        "textdich": "Biển số xe này đã ở đây hàng giờ rồi."
+    },
+    {
+        "start": 392.1,
+        "text": "Choose fresh food instead.",
+        "textdich": "Thay vào đó hãy chọn thức ăn tươi."
+    },
+    {
+        "start": 393.89,
+        "text": "But I just stepped away.",
+        "textdich": "Nhưng tôi chỉ bước đi."
+    },
+    {
+        "start": 395.69,
+        "text": "Food left unattended may not be safe.",
+        "textdich": "Thức ăn để lại có thể không an toàn."
+    },
+    {
+        "start": 400.19,
+        "text": "The buffet smells amazing. Let's eat.",
+        "textdich": "Bữa tiệc này thơm quá, ăn thôi."
+    },
+    {
+        "start": 402.5,
+        "text": "Wash your hands before handling food.",
+        "textdich": "Rửa tay trước khi cầm đồ ăn."
+    },
+    {
+        "start": 404.6,
+        "text": "I used sanitizer earlier today.",
+        "textdich": "Hôm nay tôi đã dùng nước vệ sinh."
+    },
+    {
+        "start": 406.19,
+        "text": "Clean them again before you start",
+        "textdich": "Lau sạch chúng lần nữa trước khi bắt đầu"
+    },
+    {
+        "start": 407.3,
+        "text": "eating.",
+        "textdich": "ăn."
+    },
+    {
+        "start": 410.8,
+        "text": "Wait for me.",
+        "textdich": "Chờ tôi với."
+    },
+    {
+        "start": 412.5,
+        "text": "Don't run. The deck is slippery.",
+        "textdich": "Đừng chạy, bộ bài trơn quá."
+    },
+    {
+        "start": 414.6,
+        "text": "I'm only trying to catch up.",
+        "textdich": "Tôi chỉ muốn bắt kịp thôi."
+    },
+    {
+        "start": 416.0,
+        "text": "Walk carefully. Someone could get hurt.",
+        "textdich": "Đi cẩn thận, ai đó có thể bị thương."
+    },
+    {
+        "start": 420.1,
+        "text": "I'll bring this glass into the pool.",
+        "textdich": "Để tôi đem cái ly này vô hồ bơi."
+    },
+    {
+        "start": 422.0,
+        "text": "The pool rules prohibit glass",
+        "textdich": "Luật cấm thủy tinh trong bể bơi"
+    },
+    {
+        "start": 423.39,
+        "text": "containers.",
+        "textdich": "Vật chứa."
+    },
+    {
+        "start": 424.6,
+        "text": "I didn't notice that sign.",
+        "textdich": "Tôi không để ý cái biển hiệu đó."
+    },
+    {
+        "start": 426.19,
+        "text": "Leave it at the bar before swimming.",
+        "textdich": "Để nó ở quán bar trước khi bơi."
+    },
+    {
+        "start": 430.6,
+        "text": "Your child is in the water.",
+        "textdich": "Con anh đang ở dưới nước."
+    },
+    {
+        "start": 432.39,
+        "text": "I can see them from here.",
+        "textdich": "Tôi có thể thấy chúng từ đây."
+    },
+    {
+        "start": 434.3,
+        "text": "Please stay close enough to help.",
+        "textdich": "Xin hãy ở đủ gần để giúp đỡ."
+    },
+    {
+        "start": 436.6,
+        "text": "You're right. I'll get in beside them.",
+        "textdich": "Anh nói đúng, tôi sẽ vào bên cạnh họ."
+    },
+    {
+        "start": 440.39,
+        "text": "I'll go down however I like.",
+        "textdich": "Tôi sẽ đi theo bất cứ cách nào tôi thích."
+    },
+    {
+        "start": 442.1,
+        "text": "Follow the attendance instructions on",
+        "textdich": "Làm theo hướng dẫn của cử tọa"
+    },
+    {
+        "start": 443.6,
+        "text": "this slide.",
+        "textdich": "slide này."
+    },
+    {
+        "start": 444.6,
+        "text": "The position looks uncomfortable.",
+        "textdich": "Vị trí này có vẻ không thoải mái."
+    },
+    {
+        "start": 446.3,
+        "text": "The rules are there to prevent injuries.",
+        "textdich": "Luật lệ ở đó để tránh thương vong."
+    },
+    {
+        "start": 450.39,
+        "text": "Ready for a surprise splash?",
+        "textdich": "Sẵn sàng cho một trận đấu bất ngờ chưa?"
+    },
+    {
+        "start": 452.39,
+        "text": "Don't push me near the pool.",
+        "textdich": "Đừng đẩy tôi gần hồ bơi."
+    },
+    {
+        "start": 454.3,
+        "text": "I was only trying to joke.",
+        "textdich": "Tôi chỉ muốn đùa thôi."
+    },
+    {
+        "start": 455.8,
+        "text": "That joke could cause a serious injury.",
+        "textdich": "Trò đùa đó có thể gây ra một chấn thương nghiêm trọng."
+    },
+    {
+        "start": 460.19,
+        "text": "The waves make swimming exciting.",
+        "textdich": "Sóng biển làm cho việc bơi trở nên thú vị."
+    },
+    {
+        "start": 462.0,
+        "text": "The sea is rough and the deck is wet.",
+        "textdich": "Biển động và boong tàu ướt."
+    },
+    {
+        "start": 464.19,
+        "text": "The pool still looks open.",
+        "textdich": "Hồ bơi vẫn còn mở."
+    },
+    {
+        "start": 465.8,
+        "text": "Let's follow the cruise safety warning.",
+        "textdich": "Hãy theo dõi cảnh báo an toàn trên du thuyền."
+    },
+    {
+        "start": 470.19,
+        "text": "The water looks perfect over there.",
+        "textdich": "Nước ở đó có vẻ hoàn hảo."
+    },
+    {
+        "start": 472.3,
+        "text": "That swimming area is restricted.",
+        "textdich": "Khu vực bơi lội đó bị giới hạn."
+    },
+    {
+        "start": 474.8,
+        "text": "I don't see anyone using it.",
+        "textdich": "Tôi không thấy ai dùng nó cả."
+    },
+    {
+        "start": 476.3,
+        "text": "Stay inside the designated pool area.",
+        "textdich": "Hãy ở trong khu vực hồ bơi đã được chỉ định."
+    },
+    {
+        "start": 480.39,
+        "text": "I'm going for a quick swim.",
+        "textdich": "Tôi sẽ đi bơi một chút."
+    },
+    {
+        "start": 482.3,
+        "text": "You've been drinking. Stay out of the",
+        "textdich": "Anh đã uống nhiều rồi."
+    },
+    {
+        "start": 483.8,
+        "text": "pool.",
+        "textdich": "Bể bơi."
+    },
+    {
+        "start": 484.89,
+        "text": "I feel fine.",
+        "textdich": "Tôi thấy khỏe."
+    },
+    {
+        "start": 486.19,
+        "text": "Alcohol affects your",
+        "textdich": "Rượu ảnh hưởng đến bạn"
+    },
+    {
+        "start": 487.1,
+        "text": "balance. Let's sit down.",
+        "textdich": "ngồi xuống nào."
+    },
+    {
+        "start": 490.2,
+        "text": "Watch this dive.",
+        "textdich": "Nhìn cú lặn này."
+    },
+    {
+        "start": 491.5,
+        "text": "Stop. This pool is too shallow.",
+        "textdich": "Dừng lại, cái hồ này cạn quá."
+    },
+    {
+        "start": 494.0,
+        "text": "I thought it was deeper.",
+        "textdich": "Tôi tưởng nó sâu hơn."
+    },
+    {
+        "start": 495.2,
+        "text": "Use the steps and enter carefully.",
+        "textdich": "Dùng các bậc thang và vào cẩn thận."
+    },
+    {
+        "start": 500.4,
+        "text": "The pool looks calm tonight.",
+        "textdich": "Tối nay bể bơi có vẻ yên tĩnh."
+    },
+    {
+        "start": 502.1,
+        "text": "It's closed. We can't swim now.",
+        "textdich": "Đóng cửa rồi, chúng ta không thể bơi bây giờ."
+    },
+    {
+        "start": 504.7,
+        "text": "I'll only stay for a minute.",
+        "textdich": "Tôi chỉ ở lại một chút thôi."
+    },
+    {
+        "start": 506.1,
+        "text": "Come on. The staff have closed this",
+        "textdich": "Thôi nào, các nhân viên đã đóng cửa rồi."
+    },
+    {
+        "start": 507.8,
+        "text": "area.",
+        "textdich": "Khu vực."
+    },
+    {
+        "start": 510.1,
+        "text": "Great. Now you know how to behave on a",
+        "textdich": "Tuyệt, bây giờ anh đã biết cách cư xử với một"
+    },
+    {
+        "start": 511.8,
+        "text": "cruise.",
+        "textdich": "du lịch."
+    },
+    {
+        "start": 512.2,
+        "text": "I'll always respect the rules and other",
+        "textdich": "Tôi sẽ luôn tôn trọng luật lệ và quy tắc khác."
+    },
+    {
+        "start": 513.9,
+        "text": "passengers. Subscribe to Daily English",
+        "textdich": "Hành khách."
+    },
+    {
+        "start": 515.4,
+        "text": "Voices for more essential travel",
+        "textdich": "Tiếng nói cho những chuyến đi quan trọng hơn"
+    },
+    {
+        "start": 517.0,
+        "text": "English. Tell us in the comments.",
+        "textdich": "Nói cho chúng tôi biết trong lời bình luận."
+    }
+]
