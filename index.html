@@ -35,8 +35,7 @@ html{
   html{background-image:none}   /* chế độ tối giữ nền xanh đá */
 }
   
-/*html{background:var(--bg); -webkit-text-size-adjust:100%}   /* phủ cả vùng kéo nảy và thanh hệ thống */
-html,body{margin:0}*/
+html,body{margin:0}
 body{
   color:var(--ink);
   font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
@@ -54,7 +53,7 @@ h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif; margin:0; padding:12px 1
  /* .video{padding:12px var(--pad-x) 8px; background:var(--bg)}*/
 
 .video:not(.vert){position:sticky; top:env(safe-area-inset-top,0); z-index:5}   /* video ngang dính trên cùng khi cuộn; Shorts thì không */
-#v{position:relative; width:100%; max-width:100%; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:0; overflow:hidden}
+#v{position:relative; width:100%; max-width:720px; margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:0; overflow:hidden}
 .video.vert #v{aspect-ratio:9/16; width:min(100%, calc(var(--short-h) * 9 / 16))}
 #v iframe,#v #player{position:absolute; inset:0; width:100%; height:100%; border:0}
 .poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; background:#000}
@@ -156,6 +155,13 @@ select:disabled{opacity:.6}
 /* Giữ toàn bộ nội dung rộng tối đa 720px và nằm giữa, menu ngang bằng khung video */
 body{max-width:720px; margin:0 auto}
   
+/* iPhone xoay ngang: video tràn hết chiều ngang màn hình */
+@media (orientation:landscape) and (max-height:500px){
+  body{max-width:none; padding-left:0; padding-right:0}
+  .video:not(.vert){position:relative; top:0}   /* không dính, để còn cuộn xuống xem phụ đề */
+  #v{max-width:none}
+  section{margin-left:calc(var(--pad-x) + env(safe-area-inset-left)); margin-right:calc(var(--pad-x) + env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body>
