@@ -162,6 +162,13 @@ body{max-width:720px; margin:0 auto}
   #v{max-width:none}
   section{margin-left:calc(var(--pad-x) + env(safe-area-inset-left)); margin-right:calc(var(--pad-x) + env(safe-area-inset-right))}
 }
+.editkenh {
+  display: flex;
+  justify-content: flex-end; /* Đẩy toàn bộ nội dung bên trong sang phải */
+}
+
+</style>
+
 </style>
 </head>
 <body>
@@ -183,12 +190,6 @@ body{max-width:720px; margin:0 auto}
     <div id="spd">🔊<button id="rm" type="button" aria-label="Đọc chậm hơn">−</button><b id="rv">1.0×</b><button id="rp" type="button" aria-label="Đọc nhanh hơn">+</button></div>
     <button id="toggle" type="button" aria-expanded="false">Mở rộng</button>
   </div>
-  <!-- Đọc phụ đề bằng tiếng Việt: EN/VI, ẩn/hiện chữ Việt, tốc độ đọc -->
-  <!--<div class="vibar">
-    <button id="lang" type="button" title="Phụ đề + giọng đọc tiếng Việt (tắt tiếng video gốc)"><span class="on" data-m="en">EN</span> / <span data-m="vi">VI</span></button>
-    <button id="eye" type="button" title="Hiện/ẩn chữ tiếng Việt (vẫn đọc khi ẩn)">🙈 VI</button>
-    <div id="spd">🔊<button id="rm" type="button" aria-label="Đọc chậm hơn">−</button><b id="rv">1.0×</b><button id="rp" type="button" aria-label="Đọc nhanh hơn">+</button></div>
-  </div>-->
   <div id="subs"><div class="msg">Phụ đề sẽ hiện ở đây. Chạm vào giờ để tua, chạm vào một từ để tra nghĩa.</div></div>
 </section>
 
@@ -257,6 +258,12 @@ body{max-width:720px; margin:0 auto}
   </div>
   <div id="aiPanel" aria-live="polite"></div>
 </section>
+<!-- Mở app laysubchohuaanshoang.streamlit.app để edit kenh_yt.json  -->
+<div class="editkenh">
+  <a href="https://edit-kenh-jst89.streamlit.app/" target="_blank" rel="noopener noreferrer">.</a>
+</div>
+<!---->
+
 
 <script>
 const WORKER = "https://sub-proxy.huaanshoang.workers.dev"; // URL Worker của bạn
