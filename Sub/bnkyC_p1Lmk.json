@@ -1,0 +1,1322 @@
+[
+    {
+        "start": 3.56,
+        "text": "أمي، لقد عدتِ.",
+        "textdich": "Mẹ về rồi."
+    },
+    {
+        "start": 5.96,
+        "text": "أوه، أنا لستُ أمكِ يا صغيرتي.",
+        "textdich": "Mẹ không phải mẹ con, con yêu."
+    },
+    {
+        "start": 9.64,
+        "text": "لكن لديكِ وجهها.",
+        "textdich": "Nhưng anh có khuôn mặt của cô ấy."
+    },
+    {
+        "start": 12.01,
+        "text": "هل أنتِ هنا بمفردكِ تماماً؟",
+        "textdich": "Cô đến đây một mình à?"
+    },
+    {
+        "start": 18.76,
+        "text": "أنا أنتظر حافلة الخامسة.",
+        "textdich": "Tôi đang đợi chiếc xe buýt thứ năm."
+    },
+    {
+        "start": 24.87,
+        "text": "انتظري.",
+        "textdich": "Đợi đã."
+    },
+    {
+        "start": 26.61,
+        "text": "من أعطاكِ ذلك القرط؟",
+        "textdich": "Ai đưa cho anh cái khuyên tai đó?"
+    },
+    {
+        "start": 29.14,
+        "text": "أمي.",
+        "textdich": "Mẹ."
+    },
+    {
+        "start": 30.57,
+        "text": "أمكِ؟ وأين الآخر؟",
+        "textdich": "Còn người kia đâu?"
+    },
+    {
+        "start": 32.63,
+        "text": "يوجد واحد فقط. لطالما كان هناك واحد فقط",
+        "textdich": "Chỉ có một thôi."
+    },
+    {
+        "start": 36.72,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 44.81,
+        "text": "مهلاً، لديكِ واحد أيضاً.",
+        "textdich": "Này, anh cũng có một cái đấy."
+    },
+    {
+        "start": 48.63,
+        "text": "أملك هذا منذ أن كنتُ طفلة. أنا أيضاً",
+        "textdich": "Tôi đã có nó từ khi còn nhỏ."
+    },
+    {
+        "start": 52.02,
+        "text": "أملك واحداً فقط.",
+        "textdich": "Tôi chỉ có một thôi."
+    },
+    {
+        "start": 53.43,
+        "text": "هذا مضحك. الأقراط تأتي في زوج.",
+        "textdich": "Đôi bông tai đến từ một người chồng."
+    },
+    {
+        "start": 57.0,
+        "text": "نعم، هذا صحيح.",
+        "textdich": "Phải, đúng vậy."
+    },
+    {
+        "start": 58.67,
+        "text": "أنتِ تشبهينها تماماً.",
+        "textdich": "Cô trông giống hệt cô ấy."
+    },
+    {
+        "start": 61.84,
+        "text": "هل تودين رؤيتها؟",
+        "textdich": "Anh có muốn gặp cổ không?"
+    },
+    {
+        "start": 64.57,
+        "text": "من هذه؟",
+        "textdich": "Ai vậy?"
+    },
+    {
+        "start": 66.22,
+        "text": "هذه أمي.",
+        "textdich": "Đây là mẹ tôi."
+    },
+    {
+        "start": 67.48,
+        "text": "اششش. ما اسمها؟",
+        "textdich": "Shh, tên cô ấy là gì?"
+    },
+    {
+        "start": 70.74,
+        "text": "آنا.",
+        "textdich": "Anna."
+    },
+    {
+        "start": 72.11,
+        "text": "لماذا تبكين؟",
+        "textdich": "Sao em lại khóc?"
+    },
+    {
+        "start": 80.39,
+        "text": "متى كانت آخر مرة أكلتِ فيها؟",
+        "textdich": "Lần cuối anh ăn là khi nào?"
+    },
+    {
+        "start": 83.07,
+        "text": "في المدرسة. كان جَزراً.",
+        "textdich": "Ở trường, nó là rễ cây."
+    },
+    {
+        "start": 92.5,
+        "text": "لماذا تدخرين النصف؟",
+        "textdich": "Sao anh lại hút một nửa?"
+    },
+    {
+        "start": 94.28,
+        "text": "إنه للآنسة روث. إنها تعتني بي.",
+        "textdich": "Dành cho cô Ruth."
+    },
+    {
+        "start": 98.75,
+        "text": "نحن دائماً نقتسم النصف.",
+        "textdich": "Chúng tôi luôn chia nhau một nửa."
+    },
+    {
+        "start": 102.02,
+        "text": "ليلي، أين أمكِ الآن؟",
+        "textdich": "Lily, mẹ cháu đâu rồi?"
+    },
+    {
+        "start": 107.38,
+        "text": "تقول الآنسة روث إنها في الجنة.",
+        "textdich": "Cô Ruth nói cô ấy đang ở trên thiên đường."
+    },
+    {
+        "start": 111.16,
+        "text": "إذاً، لماذا تنتظرين الحافلة؟",
+        "textdich": "Vậy tại sao anh lại chờ xe buýt?"
+    },
+    {
+        "start": 115.23,
+        "text": "لأنها كانت تأتي للمنزل عليها دائماً.",
+        "textdich": "Vì cô ấy luôn về nhà với cô ấy."
+    },
+    {
+        "start": 120.8,
+        "text": "ربما لا أحد في الحافلة.",
+        "textdich": "Có thể không có ai trên xe buýt."
+    },
+    {
+        "start": 124.77,
+        "text": "هيا، أرجوكِ اشترِ لنفسكِ معطفاً دافئاً.",
+        "textdich": "Thôi nào, làm ơn mua cho mình một cái áo ấm."
+    },
+    {
+        "start": 129.96,
+        "text": "لا، شكراً لكِ.",
+        "textdich": "Không, cảm ơn."
+    },
+    {
+        "start": 132.02,
+        "text": "ألستِ تشعرين بالبرد؟",
+        "textdich": "Anh không lạnh sao?"
+    },
+    {
+        "start": 133.94,
+        "text": "قليلاً. لكن أمي قالت إن الناس حين",
+        "textdich": "Một chút, nhưng mẹ tôi nói rằng khi mọi người..."
+    },
+    {
+        "start": 137.24,
+        "text": "يعطونكِ مالاً دون مقابل، فهم يريدون",
+        "textdich": "Họ cho anh tiền vô ích, họ muốn thế."
+    },
+    {
+        "start": 139.9,
+        "text": "شيئاً.",
+        "textdich": "Một cái gì đó."
+    },
+    {
+        "start": 144.46,
+        "text": "هل تعرفين كم تساوي قيمة هذا القرط؟",
+        "textdich": "Anh có biết cái khuyên tai này đáng giá bao nhiêu không?"
+    },
+    {
+        "start": 147.5,
+        "text": "أمي كانت تعرف. ولم تَبِعه. ولا حتى عندما",
+        "textdich": "Mẹ tôi biết, và bà không bán nó."
+    },
+    {
+        "start": 152.72,
+        "text": "كنا جائعتين.",
+        "textdich": "Chúng tôi đang đói."
+    },
+    {
+        "start": 154.17,
+        "text": "إذاً ماذا يمكنني أن أقدم لكِ؟",
+        "textdich": "Vậy tôi có thể giúp gì cho anh?"
+    },
+    {
+        "start": 160.55,
+        "text": "هل يمكنكِ فقط انتظار الحافلة معي غداً؟",
+        "textdich": "Anh có thể chờ xe buýt với em ngày mai được không?"
+    },
+    {
+        "start": 164.71,
+        "text": "هذا كل ما تريدينه؟",
+        "textdich": "Đó là tất cả những gì anh muốn?"
+    },
+    {
+        "start": 166.94,
+        "text": "الوحدة مملة.",
+        "textdich": "CTU chán lắm."
+    },
+    {
+        "start": 179.07,
+        "text": "استقللتِ الحافلة؟ أنتِ تملكين 11 فندقاً",
+        "textdich": "Anh đi xe buýt, anh sở hữu 11 khách sạn."
+    },
+    {
+        "start": 182.76,
+        "text": "يا كلير.",
+        "textdich": "Này, Claire."
+    },
+    {
+        "start": 183.78,
+        "text": "تعطلت سيارتي.",
+        "textdich": "Xe tôi bị hỏng."
+    },
+    {
+        "start": 187.65,
+        "text": "كانت مجرد حافلة يا فيكتور.",
+        "textdich": "Chỉ là một chiếc xe buýt thôi, Victor."
+    },
+    {
+        "start": 191.77,
+        "text": "فقط وقّعي هنا.",
+        "textdich": "Ký vào đây."
+    },
+    {
+        "start": 194.74,
+        "text": "يحتاجه المحامي في الصباح.",
+        "textdich": "Luật sư cần nó vào sáng mai."
+    },
+    {
+        "start": 197.55,
+        "text": "وصيتي؟",
+        "textdich": "Di chúc của tôi?"
+    },
+    {
+        "start": 199.97,
+        "text": "لماذا الآن؟",
+        "textdich": "Tại sao lại là lúc này?"
+    },
+    {
+        "start": 202.06,
+        "text": "لأن ثروتكِ تتجاوز المليار دولار وليس",
+        "textdich": "Bởi vì vận may của bạn là hơn một tỷ đô la, không phải là một tỷ đô la."
+    },
+    {
+        "start": 204.86,
+        "text": "لديكِ عائلة.",
+        "textdich": "Anh có một gia đình."
+    },
+    {
+        "start": 207.76,
+        "text": "إذا حدث لكِ أي شيء، سيؤول كل شيء لي.",
+        "textdich": "Nếu có chuyện gì xảy ra với anh, mọi thứ sẽ đến với em."
+    },
+    {
+        "start": 213.09,
+        "text": "الأمر أبسط هكذا.",
+        "textdich": "Đơn giản hơn."
+    },
+    {
+        "start": 215.73,
+        "text": "قابلتُ فتاة صغيرة اليوم.",
+        "textdich": "Hôm nay tôi đã gặp một cô bé."
+    },
+    {
+        "start": 218.79,
+        "text": "كانت تضع قرطي.",
+        "textdich": "Cô ấy đang đeo bông tai của tôi."
+    },
+    {
+        "start": 221.97,
+        "text": "قرطكِ في أذنكِ.",
+        "textdich": "Cái khuyên tai của anh."
+    },
+    {
+        "start": 224.55,
+        "text": "الآخر. وأمها تملك وجهي.",
+        "textdich": "Đứa còn lại, và mẹ nó đang giữ mặt tôi."
+    },
+    {
+        "start": 234.04,
+        "text": "ابتعدي عنهن. هن يردْن مالكِ فقط.",
+        "textdich": "Họ chỉ muốn tiền của anh."
+    },
+    {
+        "start": 237.55,
+        "text": "عنهن؟ قلتُ فتاة صغيرة واحدة.",
+        "textdich": "Tôi nói là một cô bé."
+    },
+    {
+        "start": 245.19,
+        "text": "أياً كان من أرسلها، وقّعي الآن يا عزيزتي",
+        "textdich": "Bất cứ ai gửi nó, hãy ký ngay, em yêu."
+    },
+    {
+        "start": 249.1,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 249.25,
+        "text": "عرضتُ عليها المال يا فيكتور.",
+        "textdich": "Tôi đã đề nghị cô ấy tiền, Victor."
+    },
+    {
+        "start": 252.81,
+        "text": "وقالت لا.",
+        "textdich": "Không đâu."
+    },
+    {
+        "start": 255.67,
+        "text": "كلير، الورقة.",
+        "textdich": "Claire, giấy."
+    },
+    {
+        "start": 262.34,
+        "text": "غداً.",
+        "textdich": "Ngày mai."
+    },
+    {
+        "start": 266.23,
+        "text": "لقد جئتِ حقاً.",
+        "textdich": "Anh thật sự đã đến."
+    },
+    {
+        "start": 268.02,
+        "text": "لقد وعدتُ، أليس كذلك؟",
+        "textdich": "Tôi đã hứa, phải không?"
+    },
+    {
+        "start": 270.15,
+        "text": "الكبار يعدون كثيراً. اششش. ها هي قادمة.",
+        "textdich": "Trưởng lão đang đếm rất nhiều."
+    },
+    {
+        "start": 294.49,
+        "text": "إنها ليست فيها.",
+        "textdich": "Cô ấy không có trong đó."
+    },
+    {
+        "start": 297.53,
+        "text": "لا يا صغيرتي.",
+        "textdich": "Không, cưng à."
+    },
+    {
+        "start": 299.61,
+        "text": "لا بأس. أحب فقط أن أتحقق.",
+        "textdich": "Không sao, tôi chỉ muốn kiểm tra thôi."
+    },
+    {
+        "start": 303.48,
+        "text": "منذ متى وأنتِ تتحققين؟",
+        "textdich": "Anh điều tra bao lâu rồi?"
+    },
+    {
+        "start": 306.67,
+        "text": "منذ تساقط الثلج.",
+        "textdich": "Từ khi tuyết rơi."
+    },
+    {
+        "start": 309.22,
+        "text": "كل يوم؟",
+        "textdich": "Mỗi ngày?"
+    },
+    {
+        "start": 310.52,
+        "text": "ليس أيام الأحد. لا توجد حافلات أيام",
+        "textdich": "Không phải chủ nhật, không xe buýt."
+    },
+    {
+        "start": 314.45,
+        "text": "الأحد.",
+        "textdich": "Chủ nhật."
+    },
+    {
+        "start": 315.18,
+        "text": "هل يمكنني مرافقتك للمنزل؟",
+        "textdich": "Tôi đưa cô về nhà được không?"
+    },
+    {
+        "start": 317.86,
+        "text": "إنه هناك مباشرة.",
+        "textdich": "Hắn ở ngay đó."
+    },
+    {
+        "start": 322.75,
+        "text": "لكن الآنسة روث لا تحب الغرباء.",
+        "textdich": "Nhưng cô Ruth không thích người lạ."
+    },
+    {
+        "start": 329.0,
+        "text": "آنا؟",
+        "textdich": "Anna?"
+    },
+    {
+        "start": 331.2,
+        "text": "لا.",
+        "textdich": "Không."
+    },
+    {
+        "start": 332.54,
+        "text": "لا، لقد دفنت آنا.",
+        "textdich": "Không, tôi đã chôn Anna."
+    },
+    {
+        "start": 335.33,
+        "text": "أنا آسفة. اسمي كلير.",
+        "textdich": "Tôi xin lỗi, tên tôi là Claire."
+    },
+    {
+        "start": 339.25,
+        "text": "كلير. إذًا، لقد أتيتِ الآن.",
+        "textdich": "Claire, giờ con ở đây rồi à."
+    },
+    {
+        "start": 344.57,
+        "text": "هل تعرفينني؟",
+        "textdich": "Anh có biết tôi không?"
+    },
+    {
+        "start": 346.87,
+        "text": "أعرف أنكِ تركتِها تموت.",
+        "textdich": "Tôi biết anh đã để cô ấy chết."
+    },
+    {
+        "start": 349.13,
+        "text": "من؟ أنا...أنا لا أفهم.",
+        "textdich": "Tôi không hiểu."
+    },
+    {
+        "start": 352.48,
+        "text": "جاءت إلى بابكِ.",
+        "textdich": "Cô ấy đến trước cửa nhà anh."
+    },
+    {
+        "start": 357.37,
+        "text": "كانت مريضة، وأنتِ طردتِها.",
+        "textdich": "Cô ấy bị bệnh, và anh sa thải cô ấy."
+    },
+    {
+        "start": 362.07,
+        "text": "لم أرها قط. لم أرَ أحداً قط. من كانت؟",
+        "textdich": "Tôi chưa bao giờ thấy cô ấy."
+    },
+    {
+        "start": 366.82,
+        "text": "لا تجرئي على التلاعب معي.",
+        "textdich": "Đừng có lôi kéo tôi."
+    },
+    {
+        "start": 369.05,
+        "text": "الآنسة روث، إنها لطيفة. لقد بكت عند رؤية",
+        "textdich": "Cô Ruth, cô ấy rất dễ thương."
+    },
+    {
+        "start": 373.24,
+        "text": "الصورة.",
+        "textdich": "Bức tranh."
+    },
+    {
+        "start": 374.12,
+        "text": "ألا تعرفين حقاً؟",
+        "textdich": "Anh thật sự không biết sao?"
+    },
+    {
+        "start": 375.98,
+        "text": "أعرف ماذا؟",
+        "textdich": "Tôi biết gì?"
+    },
+    {
+        "start": 377.48,
+        "text": "آنا كانت أختكِ. توأمكِ.",
+        "textdich": "Anna là em gái anh."
+    },
+    {
+        "start": 388.12,
+        "text": "كنت أعلم أنني مُتبناة.",
+        "textdich": "Tôi biết mình được nhận nuôi."
+    },
+    {
+        "start": 390.81,
+        "text": "لم يخبرني أحد بوجود اثنتين منا.",
+        "textdich": "Không ai nói với tôi là có hai người chúng tôi."
+    },
+    {
+        "start": 394.0,
+        "text": "لم تملك والدتكِ سوى زوج أقراط واحد. أعطت",
+        "textdich": "Mẹ con chỉ có một đôi bông tai."
+    },
+    {
+        "start": 397.51,
+        "text": "كل طفلة قرطاً واحداً.",
+        "textdich": "Mỗi đứa trẻ đều có một cái khuyên tai."
+    },
+    {
+        "start": 404.15,
+        "text": "عائلة ثرية أخذتكِ.",
+        "textdich": "Một gia đình giàu có đã bắt anh."
+    },
+    {
+        "start": 409.6,
+        "text": "لم يأخذ أحد آنا.",
+        "textdich": "Không ai bắt Anna cả."
+    },
+    {
+        "start": 413.43,
+        "text": "كيف عثرت عليّ؟",
+        "textdich": "Làm sao anh tìm được tôi?"
+    },
+    {
+        "start": 416.36,
+        "text": "مجلة في العيادة.",
+        "textdich": "Một tạp chí trong phòng khám."
+    },
+    {
+        "start": 419.75,
+        "text": "وجهها هي على الغلاف ترتدي قرطها.",
+        "textdich": "Mặt cô ấy dính trên bìa và đeo bông tai."
+    },
+    {
+        "start": 424.12,
+        "text": "وجاءت إليّ؟",
+        "textdich": "Và cô ấy tìm đến tôi?"
+    },
+    {
+        "start": 427.06,
+        "text": "كانت تحتضر.",
+        "textdich": "Cô ấy đang hấp hối."
+    },
+    {
+        "start": 429.04,
+        "text": "لم ترد مالكِ. أرادت أن يكون لـ ليلي أحد",
+        "textdich": "Cô ấy muốn có một đêm của ai đó."
+    },
+    {
+        "start": 432.83,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 438.31,
+        "text": "عادت للمنزل وقالت: أختي لا تريد رؤيتي.",
+        "textdich": "Cô ấy về nhà và nói, \"Em gái tôi không muốn gặp tôi.\""
+    },
+    {
+        "start": 443.67,
+        "text": "لم أقل ذلك أبداً.",
+        "textdich": "Tôi chưa bao giờ nói vậy."
+    },
+    {
+        "start": 449.01,
+        "text": "روث، أقسم لكِ.",
+        "textdich": "Ruth, anh thề."
+    },
+    {
+        "start": 453.21,
+        "text": "إذًا من قال ذلك؟",
+        "textdich": "Ai nói thế?"
+    },
+    {
+        "start": 458.56,
+        "text": "كيف كانت؟",
+        "textdich": "Thế nào?"
+    },
+    {
+        "start": 460.71,
+        "text": "كانت تقسم كل شيء لنصفين. النصف الأكبر",
+        "textdich": "Cô ấy chia đôi mọi thứ ra làm hai."
+    },
+    {
+        "start": 464.02,
+        "text": "كان دائماً لشخص آخر.",
+        "textdich": "Nó luôn dành cho người khác."
+    },
+    {
+        "start": 469.51,
+        "text": "أحتاج لزوجي. سيعرف ماذا يفعل.",
+        "textdich": "Tôi cần chồng tôi."
+    },
+    {
+        "start": 473.48,
+        "text": "فيكتور؟ هل يمكنك المجيء؟ أرجوك. كانت لدي",
+        "textdich": "Viktor, anh đi cùng được không?"
+    },
+    {
+        "start": 477.97,
+        "text": "أخت.",
+        "textdich": "Em gái."
+    },
+    {
+        "start": 483.57,
+        "text": "بالطبع يا حبيبتي.",
+        "textdich": "Tất nhiên rồi, em yêu."
+    },
+    {
+        "start": 486.81,
+        "text": "أنا في طريقي إليكِ.",
+        "textdich": "Tôi đang trên đường đến chỗ anh."
+    },
+    {
+        "start": 490.14,
+        "text": "أخت؟",
+        "textdich": "Em gái?"
+    },
+    {
+        "start": 494.82,
+        "text": "آه يا حبيبتي، لم أكن أعلم.",
+        "textdich": "Oh, em yêu, anh không biết."
+    },
+    {
+        "start": 500.08,
+        "text": "أنت الرجل الذي جعل أمي تبكي.",
+        "textdich": "Ông là người đã làm cho mẹ tôi khóc."
+    },
+    {
+        "start": 503.38,
+        "text": "ماذا قلتِ يا ليلي؟",
+        "textdich": "Em nói gì vậy, Lily?"
+    },
+    {
+        "start": 505.84,
+        "text": "يا عزيزتي، لم نلتقِ من قبل.",
+        "textdich": "Em yêu, chúng ta chưa từng gặp nhau."
+    },
+    {
+        "start": 508.6,
+        "text": "بلى، التقينا. لديك باب أسود كبير",
+        "textdich": "Vâng, chúng tôi đã gặp nhau."
+    },
+    {
+        "start": 514.0,
+        "text": "وشجرتان مستديرتان كالمصاصات.",
+        "textdich": "Và hai cái cây tròn, giống như cắt."
+    },
+    {
+        "start": 517.91,
+        "text": "فيكتور، كيف تعرف بابنا؟",
+        "textdich": "Victor, sao anh biết cánh cửa của chúng tôi?"
+    },
+    {
+        "start": 528.47,
+        "text": "إنها مجرد طفلة.",
+        "textdich": "Nó chỉ là một đứa trẻ."
+    },
+    {
+        "start": 531.14,
+        "text": "إنها مشوشة.",
+        "textdich": "Cô ấy đang bối rối."
+    },
+    {
+        "start": 533.37,
+        "text": "تلك الطفلة لا تكذب.",
+        "textdich": "Đứa trẻ đó không nói dối."
+    },
+    {
+        "start": 535.36,
+        "text": "لقد تأخر الوقت يا كلير. سأكون في السيارة",
+        "textdich": "Muộn rồi, Claire."
+    },
+    {
+        "start": 538.61,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 539.42,
+        "text": "أنا لست مشوشة.",
+        "textdich": "Tôi không bối rối."
+    },
+    {
+        "start": 544.42,
+        "text": "هل تتذكرين متى كان ذلك؟",
+        "textdich": "Anh còn nhớ lúc đó không?"
+    },
+    {
+        "start": 547.58,
+        "text": "كان يوم ميلادي.",
+        "textdich": "Hôm nay là sinh nhật tôi."
+    },
+    {
+        "start": 550.87,
+        "text": "كنت في الخامسة.",
+        "textdich": "Lúc đó tôi 5 tuổi."
+    },
+    {
+        "start": 553.48,
+        "text": "أنتِ هادئة جداً.",
+        "textdich": "Anh im lặng quá."
+    },
+    {
+        "start": 556.61,
+        "text": "آنا رحلت يا عزيزتي. دعيها ترقد بسلام.",
+        "textdich": "Anna đi rồi, con yêu."
+    },
+    {
+        "start": 573.0,
+        "text": "لم أخبره باسمها أبداً.",
+        "textdich": "Tôi chưa bao giờ nói tên cô ấy."
+    },
+    {
+        "start": 577.08,
+        "text": "ميلاد ليلي، العام الماضي، الباب الأمامي",
+        "textdich": "Sinh nhật Lily, năm ngoái, cửa trước."
+    },
+    {
+        "start": 580.82,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 595.51,
+        "text": "كلير، ماذا حدث لشعركِ؟",
+        "textdich": "Claire, chuyện gì xảy ra với tóc con vậy?"
+    },
+    {
+        "start": 597.98,
+        "text": "أنا لست كلير. اسمي آنا.",
+        "textdich": "Tôi không phải Claire."
+    },
+    {
+        "start": 602.18,
+        "text": "أظن أنني أختها.",
+        "textdich": "Tôi nghĩ tôi là em gái cô ấy."
+    },
+    {
+        "start": 605.51,
+        "text": "أختها؟",
+        "textdich": "Em gái cô ta?"
+    },
+    {
+        "start": 607.68,
+        "text": "هل هي في المنزل؟ ليس لدي الكثير من الوقت",
+        "textdich": "Tôi không có nhiều thời gian."
+    },
+    {
+        "start": 611.36,
+        "text": ".",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 611.78,
+        "text": "إنها تعرف عنكِ.",
+        "textdich": "Cô ấy biết về anh."
+    },
+    {
+        "start": 613.98,
+        "text": "كلير لا تريد رؤيتكِ.",
+        "textdich": "Claire không muốn gặp anh."
+    },
+    {
+        "start": 616.89,
+        "text": "قالت ذلك؟",
+        "textdich": "Cô ấy nói thế à?"
+    },
+    {
+        "start": 618.51,
+        "text": "خذي هذا.",
+        "textdich": "Cầm lấy."
+    },
+    {
+        "start": 622.08,
+        "text": "10 آلاف دولار ولا تعودي.",
+        "textdich": "10.000 đô và đừng quay lại."
+    },
+    {
+        "start": 626.05,
+        "text": "لا أريد المال.",
+        "textdich": "Tôi không cần tiền."
+    },
+    {
+        "start": 630.99,
+        "text": "أريد أختي.",
+        "textdich": "Tôi muốn em gái tôi."
+    },
+    {
+        "start": 634.47,
+        "text": "أمي، لماذا تبكين؟",
+        "textdich": "Mẹ, sao mẹ lại khóc?"
+    },
+    {
+        "start": 636.77,
+        "text": "إنه مجرد هواء، يا صغيرتي.",
+        "textdich": "Chỉ là không khí thôi mà cưng."
+    },
+    {
+        "start": 642.53,
+        "text": "كلير، إذا رأيتِ هذا يوماً، فاسمها ليلي.",
+        "textdich": "Claire, nếu em thấy cái này, tên cô ấy là Lily."
+    },
+    {
+        "start": 649.11,
+        "text": "إنها تخاف من الظلام.",
+        "textdich": "Cô ấy sợ bóng tối."
+    },
+    {
+        "start": 652.77,
+        "text": "إنه أنا. لدينا مشكلة.",
+        "textdich": "Là tôi đây."
+    },
+    {
+        "start": 658.84,
+        "text": "إذا علمت كلير أن لديها أختاً، سأخسر نصف",
+        "textdich": "Nếu Claire biết cô ấy có em gái, tôi sẽ mất một nửa."
+    },
+    {
+        "start": 662.57,
+        "text": "كل شيء.",
+        "textdich": "Mọi thứ."
+    },
+    {
+        "start": 666.35,
+        "text": "لقد استيقظتِ مبكراً.",
+        "textdich": "Anh dậy sớm thế."
+    },
+    {
+        "start": 670.33,
+        "text": "سمعت صوت أختي الليلة الماضية.",
+        "textdich": "Tối qua tôi đã nghe giọng chị tôi."
+    },
+    {
+        "start": 674.24,
+        "text": "عن ماذا تتحدثين؟",
+        "textdich": "Anh đang nói gì vậy?"
+    },
+    {
+        "start": 676.46,
+        "text": "كاميرا الباب، يا فيكتور.",
+        "textdich": "Máy quay cửa, Victor."
+    },
+    {
+        "start": 679.66,
+        "text": "إنها تسجل كل شيء.",
+        "textdich": "Cô ấy đang ghi lại mọi thứ."
+    },
+    {
+        "start": 682.16,
+        "text": "كلير، اسمعي.",
+        "textdich": "Claire, nghe này."
+    },
+    {
+        "start": 684.17,
+        "text": "كنت أحميكِ.",
+        "textdich": "Tôi đang bảo vệ cô."
+    },
+    {
+        "start": 685.65,
+        "text": "لا.",
+        "textdich": "Không."
+    },
+    {
+        "start": 686.99,
+        "text": "كنت تحمي مالي.",
+        "textdich": "Anh đang bảo vệ tiền của tôi."
+    },
+    {
+        "start": 688.41,
+        "text": "كانت غريبة وتمد يدها لطلب المساعدة.",
+        "textdich": "Cô ấy kỳ lạ và giơ tay xin giúp đỡ."
+    },
+    {
+        "start": 694.42,
+        "text": "مدت يدها لتعيده إليك.",
+        "textdich": "Cô ta đã đưa tay ra để trả lại cho anh."
+    },
+    {
+        "start": 698.66,
+        "text": "كنت ستعطيها النصف.",
+        "textdich": "Anh sẽ cho cô ấy một nửa."
+    },
+    {
+        "start": 701.05,
+        "text": "كنت سأعطيها كل شيء.",
+        "textdich": "Tôi đã định cho cô ấy mọi thứ."
+    },
+    {
+        "start": 712.86,
+        "text": "عاشت لأربعة أشهر أخرى.",
+        "textdich": "Cô ấy sống thêm 4 tháng nữa."
+    },
+    {
+        "start": 715.97,
+        "text": "أربعة أشهر، يا فيكتور. كان بإمكاني",
+        "textdich": "Bốn tháng, Victor."
+    },
+    {
+        "start": 719.23,
+        "text": "الإمساك بيدها.",
+        "textdich": "Nắm tay cô ấy."
+    },
+    {
+        "start": 720.58,
+        "text": "أنا العائلة الوحيدة التي لديكِ.",
+        "textdich": "Tôi là gia đình duy nhất mà anh có."
+    },
+    {
+        "start": 723.96,
+        "text": "لا.",
+        "textdich": "Không."
+    },
+    {
+        "start": 726.14,
+        "text": "لدي ابنة أخت.",
+        "textdich": "Tôi có một đứa cháu gái."
+    },
+    {
+        "start": 728.82,
+        "text": "ارحل بحلول الظهيرة.",
+        "textdich": "Đến trưa thì đi."
+    },
+    {
+        "start": 745.1,
+        "text": "هل اكتشفتِ الأمر؟ هل كنت مشوشة؟",
+        "textdich": "Anh đã tìm ra chưa?"
+    },
+    {
+        "start": 748.24,
+        "text": "لا. كنتِ الوحيدة التي تقول الحقيقة.",
+        "textdich": "Anh là người duy nhất nói sự thật."
+    },
+    {
+        "start": 751.96,
+        "text": "هل كنتِ بالداخل عندما أتينا؟",
+        "textdich": "Anh có ở trong đó khi chúng tôi tới không?"
+    },
+    {
+        "start": 754.28,
+        "text": "لا. لم أكن أعلم.",
+        "textdich": "Tôi không biết."
+    },
+    {
+        "start": 758.0,
+        "text": "لم يخبرني أحد.",
+        "textdich": "Không ai nói với tôi cả."
+    },
+    {
+        "start": 760.97,
+        "text": "هل كان بإمكانك إنقاذ أمي؟",
+        "textdich": "Anh có thể cứu mẹ tôi không?"
+    },
+    {
+        "start": 770.27,
+        "text": "لا أعلم، لكنني كنت سأحاول.",
+        "textdich": "Tôi không biết, nhưng tôi định thử."
+    },
+    {
+        "start": 776.35,
+        "text": "أظن أنني غاضبة منك قليلاً.",
+        "textdich": "Em nghĩ em hơi giận anh."
+    },
+    {
+        "start": 780.82,
+        "text": "لا بأس.",
+        "textdich": "Không sao đâu."
+    },
+    {
+        "start": 783.66,
+        "text": "يمكنك أن تغضبي بقدر ما تشائين.",
+        "textdich": "Anh có thể tức giận bao nhiêu tùy thích."
+    },
+    {
+        "start": 788.91,
+        "text": "هل ستذهبين إذا غضبت؟",
+        "textdich": "Anh sẽ đi nếu anh nổi giận chứ?"
+    },
+    {
+        "start": 791.53,
+        "text": "لا.",
+        "textdich": "Không."
+    },
+    {
+        "start": 792.52,
+        "text": "أنا أخت أمك.",
+        "textdich": "Em là em gái của mẹ anh."
+    },
+    {
+        "start": 794.45,
+        "text": "أنا خالتك.",
+        "textdich": "Ta là dì của con."
+    },
+    {
+        "start": 796.93,
+        "text": "سأكون هنا غداً.",
+        "textdich": "Ngày mai tôi sẽ ở đây."
+    },
+    {
+        "start": 799.33,
+        "text": "في الخامسة؟",
+        "textdich": "5 giờ?"
+    },
+    {
+        "start": 805.81,
+        "text": "في الخامسة.",
+        "textdich": "5 giờ."
+    },
+    {
+        "start": 810.98,
+        "text": "جئتِ وسط الثلج؟",
+        "textdich": "Anh đã tới trong tuyết à?"
+    },
+    {
+        "start": 814.42,
+        "text": "إنها الساعة الخامسة.",
+        "textdich": "Bây giờ là 5 giờ."
+    },
+    {
+        "start": 818.2,
+        "text": "احتفظت لكِ بالنصف.",
+        "textdich": "Tôi giữ cho anh một nửa."
+    },
+    {
+        "start": 821.11,
+        "text": "النصف؟",
+        "textdich": "Một nửa?"
+    },
+    {
+        "start": 823.69,
+        "text": "لي أنا؟",
+        "textdich": "Tôi á?"
+    },
+    {
+        "start": 825.79,
+        "text": "لم أعد غاضبة سوى قليلاً الآن.",
+        "textdich": "Tôi chỉ hơi giận thôi."
+    },
+    {
+        "start": 830.37,
+        "text": "ستكونين وحدك في هذا المنزل الكبير.",
+        "textdich": "Anh sẽ ở một mình trong ngôi nhà lớn này."
+    },
+    {
+        "start": 833.41,
+        "text": "وقع، يا فيكتور.",
+        "textdich": "Ký đi, Victor."
+    },
+    {
+        "start": 835.45,
+        "text": "وماذا عن تلك؟ ما هذه؟",
+        "textdich": "Cái đó thì sao?"
+    },
+    {
+        "start": 837.8,
+        "text": "وصيتي الجديدة. أنتِ لستِ فيها. لدي منزل",
+        "textdich": "Anh không có trong đó."
+    },
+    {
+        "start": 841.67,
+        "text": "كبير جداً، وهو هادئ جداً.",
+        "textdich": "Rất lớn, và anh ta rất im lặng."
+    },
+    {
+        "start": 844.26,
+        "text": "هل تسألينني شيئاً؟",
+        "textdich": "Anh đang hỏi tôi điều gì à?"
+    },
+    {
+        "start": 848.62,
+        "text": "أسألكِ إن كنتِ ترغبين في العيش معي.",
+        "textdich": "Tôi hỏi anh có muốn sống với tôi không."
+    },
+    {
+        "start": 854.36,
+        "text": "هل يمكن للآنسة روث أن تأتي أيضاً؟",
+        "textdich": "Cô Ruth có thể đi cùng không?"
+    },
+    {
+        "start": 857.27,
+        "text": "الآنسة روث تأتي أولاً. لا أستطيع حتى",
+        "textdich": "Cô Ruth đứng đầu."
+    },
+    {
+        "start": 861.13,
+        "text": "خياطة زر.",
+        "textdich": "Một cái nút may vá."
+    },
+    {
+        "start": 862.53,
+        "text": "أنا أكبر من أن أنتقل.",
+        "textdich": "Tôi quá già để đi."
+    },
+    {
+        "start": 865.27,
+        "text": "أرجوكِ؟ نحن نقسم دائماً بالتساوي.",
+        "textdich": "Chúng ta luôn chia đều."
+    },
+    {
+        "start": 870.55,
+        "text": "هذه الطفلة.",
+        "textdich": "Đứa bé này."
+    },
+    {
+        "start": 873.73,
+        "text": "لكن إذا انتقلت، كيف ستجدني أمي؟",
+        "textdich": "Nhưng nếu tôi di chuyển, làm sao mẹ tôi tìm được tôi?"
+    },
+    {
+        "start": 878.06,
+        "text": "سنأخذها معنا. وهناك موقف حافلات خارج باب",
+        "textdich": "Chúng tôi sẽ đưa cô ấy đi cùng, và có một trạm xe buýt ở ngoài cửa."
+    },
+    {
+        "start": 882.14,
+        "text": "منزلي مباشرة.",
+        "textdich": "Nhà của tôi là thẳng."
+    },
+    {
+        "start": 885.65,
+        "text": "هل تتوقف حافلة الساعة الخامسة هناك؟",
+        "textdich": "5 giờ xe buýt có dừng ở đó không?"
+    },
+    {
+        "start": 889.62,
+        "text": "كل يوم.",
+        "textdich": "Mỗi ngày."
+    },
+    {
+        "start": 891.39,
+        "text": "ما الأمر يا ليلي؟",
+        "textdich": "Khỏe không, Lily?"
+    },
+    {
+        "start": 893.12,
+        "text": "في المرة الأخيرة، أغلق المتجر في وجهنا.",
+        "textdich": "Lần trước, hắn đã đóng cửa tiệm trước mặt chúng ta."
+    },
+    {
+        "start": 895.78,
+        "text": "أعلم. لذا هذه المرة، افتحيه أنتِ.",
+        "textdich": "Vậy lần này, anh mở nó ra."
+    },
+    {
+        "start": 899.32,
+        "text": "هيا، يا صغيرتي.",
+        "textdich": "Coi nào, cưng."
+    },
+    {
+        "start": 902.43,
+        "text": "من ينام هنا؟",
+        "textdich": "Ai ngủ ở đây?"
+    },
+    {
+        "start": 904.73,
+        "text": "أنتِ.",
+        "textdich": "Anh."
+    },
+    {
+        "start": 905.85,
+        "text": "أنا فقط؟ أين يذهب الآخرون؟",
+        "textdich": "Những người khác đi đâu?"
+    },
+    {
+        "start": 911.9,
+        "text": "هذه الخزانة أكبر من مطبخي.",
+        "textdich": "Cái tủ này lớn hơn nhà bếp của tôi."
+    },
+    {
+        "start": 915.77,
+        "text": "أحضرت لكِ مصباحاً ليلياً. أخبرتني أمك",
+        "textdich": "Tôi mang cho anh một cái đèn ngủ."
+    },
+    {
+        "start": 919.54,
+        "text": "أنكِ لا تحبين الظلام.",
+        "textdich": "Anh không thích bóng tối."
+    },
+    {
+        "start": 922.78,
+        "text": "هل أخبرتكِ أمي؟",
+        "textdich": "Mẹ đã nói với con chưa?"
+    },
+    {
+        "start": 924.47,
+        "text": "نعم. لقد فعلت.",
+        "textdich": "Phải, đúng vậy."
+    },
+    {
+        "start": 933.62,
+        "text": "أتريدين خلعه قبل النوم؟",
+        "textdich": "Anh muốn cởi ra trước khi đi ngủ không?"
+    },
+    {
+        "start": 937.32,
+        "text": "لا، لقد وعدت أمي.",
+        "textdich": "Không, tôi đã hứa với mẹ tôi."
+    },
+    {
+        "start": 940.55,
+        "text": "بماذا وعدتِها؟",
+        "textdich": "Anh đã hứa gì với cô ấy?"
+    },
+    {
+        "start": 948.54,
+        "text": "أن أرتديه كل يوم. عديني بذلك.",
+        "textdich": "Tôi đeo nó mỗi ngày."
+    },
+    {
+        "start": 952.58,
+        "text": "لماذا يا أمي؟",
+        "textdich": "Tại sao, Mẹ?"
+    },
+    {
+        "start": 954.36,
+        "text": "لكي يتمكن أحدهم من العثور عليك.",
+        "textdich": "Để ai đó có thể tìm ra anh."
+    },
+    {
+        "start": 962.06,
+        "text": "وعندها وجدتِني أنتِ.",
+        "textdich": "Và rồi anh tìm thấy tôi."
+    },
+    {
+        "start": 965.38,
+        "text": "لا يا عزيزتي. أنتِ من وجدتِني.",
+        "textdich": "Không, em yêu, em tìm thấy anh rồi."
+    },
+    {
+        "start": 970.74,
+        "text": "لديها ثلاث سيارات. لماذا تستقل الحافلة",
+        "textdich": "Cô ấy có 3 chiếc xe."
+    },
+    {
+        "start": 974.96,
+        "text": "إذن؟",
+        "textdich": "Thì sao?"
+    },
+    {
+        "start": 975.81,
+        "text": "لأنها وعدت فتاة صغيرة.",
+        "textdich": "Vì cô ấy đã hứa với một cô bé."
+    },
+    {
+        "start": 979.34,
+        "text": "هل هذا الجميع؟",
+        "textdich": "Có phải tất cả không?"
+    },
+    {
+        "start": 980.96,
+        "text": "ليلي.",
+        "textdich": "Lily."
+    },
+    {
+        "start": 982.0,
+        "text": "لا بأس.",
+        "textdich": "Không sao đâu."
+    },
+    {
+        "start": 984.4,
+        "text": "أحب فقط أن أتأكد.",
+        "textdich": "Tôi chỉ muốn chắc chắn."
+    },
+    {
+        "start": 988.11,
+        "text": "خالتي كلير، لقد عدتِ.",
+        "textdich": "Dì Claire, dì về rồi à."
+    },
+    {
+        "start": 996.32,
+        "text": "سأعود دائماً.",
+        "textdich": "Tôi sẽ luôn quay lại."
+    },
+    {
+        "start": 999.18,
+        "text": "انظري.",
+        "textdich": "Nhìn kìa."
+    },
+    {
+        "start": 1001.22,
+        "text": "هناك اثنان.",
+        "textdich": "Có hai người."
+    },
+    {
+        "start": 1002.87,
+        "text": "بالطبع هما كذلك.",
+        "textdich": "Tất nhiên rồi."
+    },
+    {
+        "start": 1005.17,
+        "text": "الأقراط تأتي دائماً في زوج.",
+        "textdich": "Đôi bông tai luôn đến với một người chồng."
+    },
+    {
+        "start": 1027.31,
+        "text": "إذا أعجبتكم قصتنا، اشتركوا في القناة.",
+        "textdich": "Nếu bạn thích câu chuyện của chúng tôi, hãy tham gia vào kênh truyền hình."
+    },
+    {
+        "start": 1030.98,
+        "text": "سأكون هنا بانتظاركم. في الخامسة.",
+        "textdich": "Anh sẽ ở đây chờ em."
+    }
+]
